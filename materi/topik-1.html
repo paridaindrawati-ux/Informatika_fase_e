@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GANTI: judul tab browser -->
+  <title>Judul Materi | E-Belajar Informatika - Fase E</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="bilah">
+    <div class="wadah">
+      <a class="tombol" href="../index.html">&larr; Kembali ke Beranda</a>
+      <button type="button" class="tombol-tema" data-tombol-tema>Mode gelap</button>
+    </div>
+  </header>
+
+  <main class="baca">
+    <!-- GANTI: elemen, pertemuan, judul, dan pengantar -->
+    <span class="label">Elemen &middot; Pertemuan ke-...</span>
+    <h1>Judul Materi</h1>
+    <p>Tulis pengantar singkat di sini: apa yang akan dipelajari dan mengapa penting.</p>
+
+    <div class="kotak">
+      <p><strong>Tujuan pembelajaran</strong></p>
+      <ul>
+        <li>Peserta didik mampu menjelaskan ...</li>
+        <li>Peserta didik mampu menerapkan ...</li>
+      </ul>
+    </div>
+
+    <nav aria-label="Daftar isi">
+      <p><strong>Daftar isi</strong></p>
+      <ol>
+        <li><a href="#bagian-a">Konsep dasar</a></li>
+        <li><a href="#bagian-b">Contoh penerapan</a></li>
+        <li><a href="#latihan">Latihan</a></li>
+        <li><a href="#rangkuman">Rangkuman</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="bagian-a">A. Konsep dasar</h2>
+    <p>Tulis penjelasan materi. Buat paragraf pendek agar nyaman dibaca di HP.</p>
+
+    <!-- Gambar: simpan di assets/images/ lalu ubah nama file di bawah -->
+    <figure>
+      <img src="../assets/images/contoh-ipo.svg" alt="Diagram alur: input, proses, output" width="600" height="140">
+      <figcaption>Gambar 1. Alur input, proses, dan output.</figcaption>
+    </figure>
+
+    <div class="kotak penting">
+      <p><strong>Perlu diingat:</strong> tulis satu gagasan kunci di sini.</p>
+    </div>
+
+    <h2 id="bagian-b">B. Contoh penerapan</h2>
+    <div class="tabel">
+      <table>
+        <thead><tr><th>Bagian</th><th>Contoh perangkat</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td>Input</td><td>Papan ketik, layar sentuh</td><td>Memasukkan data</td></tr>
+          <tr><td>Proses</td><td>CPU</td><td>Mengolah data</td></tr>
+          <tr><td>Output</td><td>Monitor, pengeras suara</td><td>Menampilkan hasil</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="latihan">Latihan</h2>
+    <details>
+      <summary>1. Sebutkan dua contoh perangkat input.</summary>
+      <p>Contoh jawaban: papan ketik dan mikrofon.</p>
+    </details>
+    <details>
+      <summary>2. Apa tugas utama CPU?</summary>
+      <p>Contoh jawaban: menjalankan instruksi untuk mengolah data.</p>
+    </details>
+
+    <h2 id="rangkuman">Rangkuman</h2>
+    <ul>
+      <li>Poin penting pertama.</li>
+      <li>Poin penting kedua.</li>
+    </ul>
+  </main>
+
+  <!-- Navigasi antar-materi diisi otomatis dari daftar-materi.js -->
+  <nav class="nav-materi" data-nav-materi aria-label="Navigasi antar-materi">
+    <a href="../index.html">Lihat semua materi</a>
+  </nav>
+
+  <footer class="kaki">
+    <p>SMA Negeri 2 Tanjung Raja &middot; Penyusun: Herman Jaya &amp; Parida Indrawati</p>
+  </footer>
+
+  <script src="../assets/js/daftar-materi.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

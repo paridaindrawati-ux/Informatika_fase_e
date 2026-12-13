@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LD9-TM26 Digitalisasi Budaya Indonesia: Komunikasi dan Kolaborasi di Ruang Digital</title>
+<meta name="description" content="Materi interaktif LD9-TM26 Informatika Kelas X (Fase E): konsep digitalisasi budaya Indonesia dalam konteks Society 5.0, contoh konten budaya yang telah didigitalisasi, dan merancang kolaborasi digital untuk mempromosikan budaya. Lengkap dengan diagnostik, simulator, latihan, dan refleksi.">
+<meta name="theme-color" content="#1F4E79">
+<meta name="author" content="Parida Indrawati, S.Pd., SMA Negeri 2 Tanjung Raja">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Crect x='6' y='7' width='10' height='13' rx='1.5' fill='%2378B0F0'/%3E%3Crect x='12' y='11' width='10' height='13' rx='1.5' fill='%2362C885'/%3E%3Crect x='17' y='15' width='10' height='11' rx='1.5' fill='%23F28F52'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fs:11pt;
+  --bg:#F1F5FA;--surface:#FFFFFF;--fg:#17222E;--muted:#4F5E6E;--line:#D1DBE6;--line2:#B0BFCF;
+  --navy:#1F4E79;--accent:#C9561A;--blue:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--gold:#9A5F08;--purple:#6B3FA0;
+  --doc:#1F5FA8;--sheet:#1D7A3C;--slide:#C9561A;
+  --t-navy:#E6EFF8;--t-orange:#FDEBDD;--t-blue:#DCEBFA;--t-green:#DDF2E3;--t-purple:#EDE3F7;--t-bad:#FBE3DF;--t-gold:#FFF3D6;
+  --t-doc:#DCE9F8;--t-sheet:#DDF2E3;--t-slide:#FDEBDD;
+  --head:#E5EBF1;--btn:#1F4E79;--btn-fg:#FFFFFF;--hero:#1F4E79;--hero2:#16395B;--hero-fg:#FFFFFF;--hero-sub:#CFE0F1;
+  --code-bg:#E9EEF4;--focus:#E8702A;--shadow:0 2px 12px rgba(20,40,70,.09);
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+    --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+    --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+    --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+    --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+    --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+  --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+  --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+  --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+  --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+  --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:62px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px));overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:var(--font);text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem;color:var(--hero-fg)}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+h3{font-size:1.1rem;color:var(--navy);margin:1rem 0 .4rem}
+h4{font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 .6rem}
+b,strong{font-weight:700}
+small,.small{font-size:.88rem;color:var(--muted)}
+a{color:var(--blue)}
+code,.k{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--code-bg);color:var(--navy);padding:0 .3rem;border-radius:4px;white-space:nowrap}
+kbd{font-family:inherit;font-size:.86rem;font-weight:700;background:var(--surface);border:1.5px solid var(--line2);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--navy);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+li{margin:.2rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-fg);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:24px max(14px,env(safe-area-inset-left,0px)) 20px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.hero .txt{max-width:560px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(340px,38%);pointer-events:none;z-index:0}
+@media (max-width:700px){.hart{opacity:.28;width:70%;right:-30px;top:60px}}
+.eyebrow{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub);margin:0 0 .4rem;padding-right:50px}
+.hero .tp{margin:.7rem 0 0;color:var(--hero-fg);font-size:1.04rem}
+.hero .sub{color:var(--hero-sub);margin-top:.5rem;font-size:.94rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:999px;padding:1px 11px}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tools button{min-height:42px;padding:0 14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tools button:hover{background:rgba(255,255,255,.24)}
+.heroprog{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.heroprog .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.heroprog .bar{background:rgba(255,255,255,.25);margin-top:6px}
+.heroprog .bar i{background:#FFC857}
+.thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:var(--hero-fg);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.thm .ic{width:20px;height:20px}
+.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.blink{animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:0 max(14px,env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--navy)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
+main{padding-top:16px}
+section.pane[hidden]{display:none}
+section.pane{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== kartu & komponen dasar ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.card.itp{border-left:6px solid var(--navy)}
+.card.lab{border-left:6px solid var(--accent)}
+.card.doc{border-left:6px solid var(--doc)}.card.sheet{border-left:6px solid var(--sheet)}.card.slide{border-left:6px solid var(--slide)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ttl{display:flex;gap:10px;align-items:center}
+.ibub{width:40px;height:40px;border-radius:12px;background:var(--t-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.ibub .ic{width:23px;height:23px}
+.ibub.o{background:var(--t-orange);color:var(--accent)}.ibub.g{background:var(--t-green);color:var(--good)}.ibub.p{background:var(--t-purple);color:var(--purple)}.ibub.d{background:var(--t-doc);color:var(--doc)}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--t-navy);color:var(--navy)}
+.pill.ok{background:var(--t-green);color:var(--good)}.pill.o{background:var(--t-orange);color:var(--accent)}.pill.d{background:var(--t-doc);color:var(--doc)}
+.btn{min-height:42px;background:var(--btn);color:var(--btn-fg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line2)}
+.btn.small{min-height:38px;padding:0 11px;font-size:.9rem}
+.btn.warn{background:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--good);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tablebox{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;min-width:300px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--head)}
+table.t td.n{text-align:right}table.t td.c{text-align:center}
+.callout{border-left:5px solid var(--accent);background:var(--t-orange);padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0}
+.callout.blue{border-left-color:var(--blue);background:var(--t-blue)}
+.callout.green{border-left-color:var(--good);background:var(--t-green)}
+.callout.gold{border-left-color:var(--gold);background:var(--t-gold)}
+.callout.purple{border-left-color:var(--purple);background:var(--t-purple)}
+.callout b.h{display:block;margin-bottom:2px}
+.callout>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c,var(--navy));border-radius:11px;padding:10px 12px;background:var(--surface)}
+.kc>b{display:block;color:var(--c,var(--navy));margin-bottom:2px}
+.kc p{margin:0;font-size:.96rem}
+.kc .ex{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+.c-blue{--c:var(--doc)}.c-green{--c:var(--sheet)}.c-gold{--c:var(--gold)}.c-red{--c:var(--bad)}.c-orange{--c:var(--slide)}.c-navy{--c:var(--navy)}.c-purple{--c:var(--purple)}
+
+/* accordion */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-weight:700;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.body{padding:10px 14px 12px}
+details.acc>.body>*:first-child{margin-top:0}details.acc>.body>*:last-child{margin-bottom:0}
+details.ans{border-left:5px solid var(--good);background:var(--t-green)}
+details.ans .ic{color:var(--good)}
+details.ref{border-left:5px solid var(--blue);background:var(--t-blue)}
+details.ref .ic{color:var(--blue)}
+.accbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}
+
+/* peta konsep (HTML) */
+.cmap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cm-root{text-align:center;background:var(--navy);color:var(--surface);border-radius:12px;padding:10px;font-weight:700}
+.cm-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cm-b{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.cm-b h4{color:var(--c)}
+.cm-b ul{margin:.3rem 0 .4rem;padding-left:1.1rem}
+.cm-b a{font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* peta pikiran SVG */
+.svgbox{margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.svgbox.min svg{min-width:600px}
+.svgbox text{font:600 13px var(--font);fill:var(--fg);text-anchor:middle}
+.svgbox text.s{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.svgbox text.h{font-weight:800}
+.mm .ln{fill:none;stroke-width:2.5;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mm .nd{cursor:pointer;outline:none}
+.mm .nd rect{stroke-width:2;fill:var(--surface);transition:fill .2s,transform .2s}
+.mm .nd text{font-size:12.5px;pointer-events:none}
+.mm .nd:hover rect,.mm .nd:focus-visible rect{fill:var(--t-gold)}
+.mm .nd.on rect{fill:var(--t-orange);stroke-width:3}
+.mm .dim{opacity:.28}
+.mm .nd.main rect{fill:var(--c);stroke:var(--c)}
+.mm .nd.main text{fill:#fff;font-weight:800;font-size:13.5px}
+.mm .root circle{fill:var(--navy);stroke:var(--accent);stroke-width:4}
+.mm .root text{fill:#fff;font-weight:800;font-size:13.5px}
+.mminfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:9px 13px;min-height:4.6em}
+.mminfo b.t{color:var(--navy)}
+
+/* anatomi jendela */
+.win .wbg{fill:var(--surface);stroke:var(--line2);stroke-width:2}
+.win .wbar{fill:var(--c0,var(--doc))}
+.win .wtab{fill:var(--head)}
+.win .wrib{fill:var(--t-navy);stroke:var(--line)}
+.win .wpg{fill:#fff;stroke:var(--line2)}
+.win .wgray{fill:var(--head)}
+.win .wln{stroke:var(--line2);stroke-width:3;stroke-linecap:round}
+.win .wtx{font:600 10.5px var(--font);fill:var(--fg);text-anchor:start}
+.win .wtx.c{text-anchor:middle}
+.win .wtx.r{text-anchor:end}
+.win .wtx.w{fill:#fff}
+.win .wtx.g{fill:var(--muted);font-weight:500}
+.win .cell{fill:var(--surface);stroke:var(--line2)}
+.win .hdr{fill:var(--head);stroke:var(--line2)}
+.win .hs{cursor:pointer;outline:none}
+.win .hs rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:5;transition:.2s}
+.win .hs:hover rect.hit,.win .hs:focus-visible rect.hit{fill:rgba(232,112,42,.15);stroke:var(--accent)}
+.win .hs.on rect.hit{fill:rgba(232,112,42,.22);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.win .bdg{fill:var(--accent)}
+.win .bdgt{font:800 11px var(--font);fill:#fff;text-anchor:middle}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:40px;padding:0 13px;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.seg button.d[aria-pressed="true"]{background:var(--doc);border-color:var(--doc);color:#fff}
+.seg button.s[aria-pressed="true"]{background:var(--sheet);border-color:var(--sheet);color:#fff}
+.seg button.p[aria-pressed="true"]{background:var(--slide);border-color:var(--slide);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"].d,[data-theme="dark"] .seg button[aria-pressed="true"].s,[data-theme="dark"] .seg button[aria-pressed="true"].p{color:#0F141B}
+.dayinfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 13px;min-height:5em}
+.dayinfo b.t{color:var(--navy)}
+.tag{display:inline-block;font-size:.76rem;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:4px}
+.tag.d{background:var(--t-doc);color:var(--doc)}.tag.s{background:var(--t-sheet);color:var(--sheet)}.tag.p{background:var(--t-slide);color:var(--slide)}
+
+/* tiga pilar */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.pil{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:13px;padding:12px 14px;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.pil:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pil .big{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pil .big svg{width:46px;height:46px;flex:none}
+.pil h4{color:var(--c)}
+.pil ul{padding-left:1.1rem;margin:.3rem 0}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.step{border:1.5px solid var(--navy);border-radius:11px;padding:8px;background:var(--t-navy);text-align:center;font-size:.94rem}
+.step .n{width:27px;height:27px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.step b{display:block;color:var(--navy)}
+.step.o{border-color:var(--accent);background:var(--t-orange)}.step.o .n{background:var(--accent)}.step.o b{color:var(--accent)}
+.step.g{border-color:var(--good);background:var(--t-green)}.step.g .n{background:var(--good)}.step.g b{color:var(--good)}
+.flowsvg .arr{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;animation:dash 1.2s linear infinite;stroke-linecap:round}
+.flowsvg .box{stroke-width:3;fill:var(--surface)}
+.flowsvg text{font:700 13px var(--font);fill:var(--fg);text-anchor:middle}
+.flowsvg text.s{font:500 11.5px var(--font);fill:var(--muted)}
+
+/* timeline TM */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.tl .tm{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface);position:relative}
+.tl .tm.now{border-color:var(--accent);background:var(--t-orange)}
+.tl .tm b.n{display:inline-block;background:var(--navy);color:var(--surface);border-radius:8px;padding:0 9px;margin-bottom:4px}
+.tl .tm.now b.n{background:var(--accent);color:#fff}
+
+/* perbandingan */
+.cmpgrid th.hd{white-space:nowrap}
+table.t td.yes{color:var(--good);font-weight:700}
+table.t td.no{color:var(--bad);font-weight:700}
+
+/* tipe data / chips */
+.dataraw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dataraw span{background:var(--t-navy);border:1.5px solid var(--navy);border-radius:8px;padding:2px 12px;font-weight:700}
+.info{display:none;background:var(--t-green);border:2px solid var(--good);border-radius:10px;padding:8px 12px;margin-top:6px}
+.info.show{display:block}
+.status{margin:8px 0;padding:8px 12px;border-radius:9px;background:var(--t-navy);display:grid;gap:2px;min-height:3.2em}
+.msg{margin-top:6px;padding:7px 11px;border-radius:9px;background:var(--t-bad);display:none}
+.msg.show{display:block}.msg.okk{background:var(--t-green)}
+.note{background:var(--t-orange);border:2px dashed var(--accent);border-radius:10px;padding:10px 12px;font-style:italic}
+
+/* kartu hafalan */
+.fc{perspective:1000px;margin:10px 0}
+.fcard{position:relative;display:block;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;text-align:center;background:none;border:0;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);overflow:auto}
+.face.front{background:var(--surface)}
+.face.front .term{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.face.back{background:var(--navy);color:var(--surface);transform:rotateY(180deg)}
+.face .hint{font-size:.86rem;color:var(--muted)}
+.face.back .ex{font-size:.92rem;opacity:.92}
+.fcnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fcnav .btn{flex:1 1 90px}
+
+/* ===== praktik umum ===== */
+.fld{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.fld label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fld input,.fld select,.in-t{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--fg)}
+textarea.in-t{min-height:80px;width:100%;padding:8px 10px;line-height:1.5;resize:vertical}
+.tin{width:100%;min-width:0;min-height:40px;border:1.5px solid var(--line2);border-radius:6px;padding:0 8px;background:var(--surface);text-align:left}
+.tin.ok{border-color:var(--good);background:var(--t-green)}.tin.no{border-color:var(--bad);background:var(--t-bad)}
+.bar{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .35s}
+.chal{list-style:none;padding:0;margin:8px 0}
+.chal li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);transition:background .25s,border-color .25s}
+.chal .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:.25s}
+.chal .ck .ic{width:14px;height:14px;stroke-width:3.5}
+.chal li.done{background:var(--t-green);border-color:var(--good)}
+.chal li.done .ck{background:var(--good);border-color:var(--good);color:#fff;transform:scale(1.1)}
+.chal li.bonus .tx::before{content:"\2605  ";color:var(--gold)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.donebadge{display:none}.card.isdone .donebadge{display:inline-block}
+
+/* editor dokumen */
+.dtool{display:flex;gap:4px;flex-wrap:wrap;background:var(--t-doc);border:1px solid var(--line2);border-radius:10px 10px 0 0;padding:6px;border-bottom:0}
+.dtool button{min-width:40px;min-height:38px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.dtool button:hover{border-color:var(--doc)}
+.dtool button.act{background:var(--doc);color:#fff;border-color:var(--doc)}
+.dtool .sp{width:1px;background:var(--line2);margin:2px 3px}
+.dpage{background:var(--head);border:1px solid var(--line2);border-radius:0 0 10px 10px;padding:12px;max-height:520px;overflow:auto}
+.dpaper{background:#fff;color:#111;min-height:340px;max-width:620px;margin:0 auto;padding:22px 26px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:11pt;line-height:1.5;outline:none}
+.dpaper:focus{box-shadow:0 0 0 3px var(--focus),0 2px 10px rgba(0,0,0,.2)}
+.dpaper h1{font-size:1.6rem;color:#1F3864;margin:0 0 .5rem}
+.dpaper h2{font-size:1.25rem;color:#2F5496;margin:.8rem 0 .3rem}
+.dpaper table{border-collapse:collapse;width:100%;margin:.5rem 0}
+.dpaper td,.dpaper th{border:1px solid #888;padding:4px 8px}
+.dpaper p{color:#111}
+.dstat{display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);padding:5px 4px}
+
+/* spreadsheet */
+.fbar{display:flex;gap:6px;align-items:center;margin:6px 0}
+.fbar .nb{width:76px;text-align:center;font-weight:700;color:var(--sheet);min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);padding:0 4px}
+.fbar .fx{font-weight:800;font-style:italic;color:var(--sheet);padding:0 4px}
+.fbar input.fi{flex:1;min-width:0;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;padding:0 9px;background:var(--surface);font-family:Consolas,"Liberation Mono",monospace;font-size:.95rem}
+.sheetbox{overflow:auto;border:1px solid var(--line2);border-radius:8px;background:var(--surface);max-height:420px;-webkit-overflow-scrolling:touch}
+table.sh{border-collapse:collapse;font-size:.94rem;width:100%}
+table.sh th{background:var(--head);border:1px solid var(--line2);font-weight:700;color:var(--muted);padding:2px 6px;position:sticky;top:0;z-index:1;min-width:76px}
+table.sh th.rh{position:sticky;left:0;z-index:2;min-width:34px;width:34px;text-align:center}
+table.sh th.on{background:var(--t-sheet);color:var(--sheet)}
+table.sh td{border:1px solid var(--line);padding:0;height:34px}
+table.sh td input{width:100%;height:100%;min-height:32px;border:0;background:transparent;padding:0 7px;color:var(--fg);outline:none}
+table.sh td.sel{outline:3px solid var(--sheet);outline-offset:-2px;background:var(--t-sheet)}
+table.sh td.num input{text-align:right}
+table.sh td.err input{color:var(--bad);font-weight:700}
+table.sh td.hdrc input{font-weight:700}
+table.sh td.fm input{color:var(--navy)}
+.chartbox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);margin-top:8px}
+.chartbox svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+.chartbox .b{transition:height .4s,y .4s}
+.chartbox text{font:600 11px var(--font);fill:var(--fg)}
+
+/* slide editor */
+.sgrid>*,.labgrid>*{min-width:0}
+.sgrid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+@media (max-width:640px){.sgrid{grid-template-columns:1fr}}
+.film{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:2px}
+@media (max-width:640px){.film{flex-direction:row;max-height:none;overflow-x:auto}}
+.thumb{flex:none;width:120px;aspect-ratio:16/9;border:2px solid var(--line2);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#fff;padding:0}
+.thumb.on{border-color:var(--slide);box-shadow:0 0 0 2px var(--t-slide)}
+.thumb .no{position:absolute;left:3px;top:2px;font-size:.7rem;font-weight:800;background:var(--slide);color:#fff;border-radius:4px;padding:0 4px;z-index:2}
+.thumb{container-type:inline-size}.thumb .sl{position:absolute;inset:0}
+.stage{aspect-ratio:16/9;width:100%;border:1px solid var(--line2);border-radius:8px;overflow:hidden;position:relative;container-type:inline-size}
+.sl{--bg1:#fff;--fg1:#1b2430;--ac1:#C9561A;background:var(--bg1);color:var(--fg1);width:100%;height:100%;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;font-family:Calibri,Carlito,"Segoe UI",sans-serif;position:relative}
+.sl.th-biru{--bg1:#EAF1FB;--fg1:#10294a;--ac1:#1F5FA8}
+.sl.th-hijau{--bg1:#E8F5EC;--fg1:#10361e;--ac1:#1D7A3C}
+.sl.th-gelap{--bg1:#16212e;--fg1:#f1f5f9;--ac1:#FFC857}
+.sl .stt{font-size:6.4cqw;font-weight:800;color:var(--ac1);line-height:1.15;margin:0 0 2.5cqw}
+.sl.lay-judul{text-align:center;align-items:center}
+.sl.lay-judul .stt{font-size:8.5cqw}
+.sl .ssub{font-size:3.6cqw;opacity:.9}
+.sl ul{margin:0;padding-left:5cqw;font-size:3.9cqw;line-height:1.4}
+.sl li{margin:.6cqw 0}
+.sl.lay-dua .cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+.sl .bar2{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:var(--ac1)}
+.sl.lay-judul .bar2{width:100%;height:1.8cqw;top:auto;bottom:0}
+.sl .pic{width:100%;aspect-ratio:4/3;border-radius:1.5cqw;background:var(--ac1);opacity:.85;display:grid;place-items:center;color:#fff;font-size:3.2cqw;font-weight:700}
+.sshow{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}
+.sshow.on{display:flex}
+.sshow .stage{width:min(96vw,calc(96vh * 16 / 9));border:0;border-radius:0}
+.sshow .ctl{color:#fff;margin-top:10px;display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap;justify-content:center}
+.sshow .ctl button{min-height:42px;min-width:44px;border-radius:8px;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:0 12px}
+.tr-pudar{animation:trp .6s ease}.tr-geser{animation:trg .5s ease}.tr-zoom{animation:trz .5s ease}
+@keyframes trp{from{opacity:0}to{opacity:1}}
+@keyframes trg{from{transform:translateX(100%)}to{transform:none}}
+@keyframes trz{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.anim-muncul li{opacity:0;animation:trp .5s forwards}
+.anim-muncul li:nth-child(1){animation-delay:.3s}.anim-muncul li:nth-child(2){animation-delay:.8s}.anim-muncul li:nth-child(3){animation-delay:1.3s}.anim-muncul li:nth-child(4){animation-delay:1.8s}.anim-muncul li:nth-child(5){animation-delay:2.3s}.anim-muncul li:nth-child(6){animation-delay:2.8s}.anim-muncul li:nth-child(n+7){animation-delay:3.2s}
+
+/* skenario */
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.sc .tx{font-weight:700;margin-bottom:6px}
+.sc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.sc .bt button{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sc .bt button.d:hover{border-color:var(--doc)}.sc .bt button.s:hover{border-color:var(--sheet)}.sc .bt button.p:hover{border-color:var(--slide)}
+.sc .why{display:none;margin-top:6px;font-size:.94rem}
+.sc.ok{border-color:var(--good);background:var(--t-green)}.sc.no{border-color:var(--bad);background:var(--t-bad)}
+.sc.ok .why,.sc.no .why{display:block}
+.sc .bt button.right{border-color:var(--good);background:var(--t-green)}.sc .bt button.wrong{border-color:var(--bad);background:var(--t-bad)}
+
+/* pintasan */
+.keyq{text-align:center;padding:16px 10px;border:2px dashed var(--line2);border-radius:14px;background:var(--surface)}
+.keyq .act{font-size:1.25rem;font-weight:800;color:var(--navy)}
+.keyq .combo{margin-top:8px;display:flex;gap:6px;justify-content:center;min-height:42px}
+.keyq .combo kbd{font-size:1.1rem;padding:3px 12px}
+.keyq.ok{border-color:var(--good);background:var(--t-green)}.keyq.no{border-color:var(--bad);background:var(--t-bad);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* kuis */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:10px;background:var(--surface)}
+.q.ok{border-color:var(--good);background:var(--t-green)}.q.no{border-color:var(--bad);background:var(--t-bad)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .lv{font-size:.74rem;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px;background:var(--t-navy);color:var(--navy);vertical-align:1px}
+.q .op{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:4px 10px;margin:4px 0}
+.q .op .l{width:27px;height:27px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:700;flex:none}
+.q .op:hover:not(:disabled){border-color:var(--blue)}
+.q .op.right{border-color:var(--good);background:var(--t-green)}.q .op.wrong{border-color:var(--bad);background:var(--t-bad)}
+.q .op:disabled{cursor:default;opacity:1;color:inherit}
+.q .op[aria-pressed="true"]{border-color:var(--blue);background:var(--t-blue)}
+.q .op.right[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.q .op.wrong[aria-pressed="true"]{border-color:var(--bad);background:var(--t-bad)}
+.q .fb{display:none;margin-top:6px;font-size:.95rem}.q .fb.show{display:block}
+.q .fld{margin:4px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.mrow>span{flex:1 1 220px}.mrow select{flex:1 1 200px}
+select.msel{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+select.msel.okf{border-color:var(--good);background:var(--t-green)}select.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.ar{display:flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:var(--t-navy);border-radius:9px;padding:3px 6px;margin:4px 0}
+.ar .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.ar .nm{flex:1;font-weight:600}
+.ar button{min-width:42px;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:700;color:var(--navy)}
+.ar.ok{border-color:var(--good);background:var(--t-green)}.ar.bad{border-color:var(--bad);background:var(--t-bad)}
+.rub .chal li{cursor:pointer}
+.timer{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub[hidden]{display:none}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.jump a{min-height:38px;display:inline-flex;align-items:center;padding:0 13px;border:1.5px solid var(--line2);border-radius:19px;background:var(--surface);color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jump a:hover{border-color:var(--navy)}
+
+/* refleksi */
+.prog{display:grid;gap:10px}
+.prog .r{display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center}
+@media (max-width:520px){.prog .r{grid-template-columns:1fr 1fr 48px}}
+.rate{display:grid;gap:8px;margin:8px 0}
+.rate .rw{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.rate .ch{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate .ch label{flex:1 1 90px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1.5px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:700;text-align:center;font-size:.9rem;padding:0 6px}
+.rate .ch input{position:absolute;opacity:0;pointer-events:none}
+.rate .ch label:has(input:checked){background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.rate .ch label:has(input:focus-visible){outline:3px solid var(--focus)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.stat{background:var(--t-blue);border-radius:11px;padding:8px 11px}
+.stat small{display:block}.stat b{font-size:1.2rem;color:var(--navy)}
+.src{display:grid;gap:8px}
+.src .it{border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--surface)}
+.src .it a{font-weight:700;overflow-wrap:anywhere}
+.src .it small{display:block;margin-top:2px}
+.search{display:flex;gap:6px;align-items:center;margin:6px 0}
+.search input{flex:1;min-height:42px;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--surface)}
+
+.toast{width:max-content;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--navy);color:var(--surface);padding:9px 16px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--surface);display:none;place-items:center;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0}
+#top.on{display:grid}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+footer b{color:var(--navy)}
+.noscript{background:var(--t-bad);padding:12px;margin:12px 0;border-radius:8px}
+
+/* animasi muncul */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  nav.tabs,.tools,#top,#rbar,.btnrow,.toast,.heroprog,.accbar,.fld,.hart,.thm,.dtool,.fbar{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  h1,.hero .tp,.hero .sub,.eyebrow{color:#000}
+  .card,details.acc{break-inside:avoid;box-shadow:none}
+  section.pane[hidden]{display:block!important}
+  .sub[hidden]{display:block!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .svgbox{overflow:visible}
+  details.acc:not([open])>.body{display:block}
+}
+
+/* ===== TM2: OLE ===== */
+.lnkflow{animation:dash 1.4s linear infinite}
+.mini{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 10px;min-width:0}
+.mini.sheet{border-top:5px solid var(--sheet)}.mini.doc{border-top:5px solid var(--doc)}.mini.slide{border-top:5px solid var(--slide)}.mini.dlg{border-top:5px solid var(--gold)}
+.mh{font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mh.gold{color:var(--gold);justify-content:center}
+.mini small{display:block;color:var(--muted);margin-top:4px}
+.st{font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--t-green);color:var(--good)}
+.st:empty{display:none}.st.bad{background:var(--t-bad);color:var(--bad)}.st.warn{background:var(--t-gold);color:var(--gold)}
+.cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(120px,.6fr) minmax(0,1.1fr);gap:10px;align-items:stretch;outline:none}
+.cpgrid:focus-visible{box-shadow:0 0 0 3px var(--focus);border-radius:12px}
+.olegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.olegrid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr) minmax(0,1.3fr);gap:10px;margin:8px 0;align-items:start}
+@media (max-width:760px){.cpgrid,.olegrid,.olegrid3{grid-template-columns:1fr}}
+table.mt{border-collapse:collapse;width:100%;font-size:.94rem}
+table.mt th{background:var(--head);border:1px solid var(--line2);padding:3px 7px;text-align:left}
+table.mt td{border:1px solid var(--line);padding:3px 7px}
+table.mt td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.mt tr.pick td{background:var(--t-sheet);outline:2px solid var(--sheet);outline-offset:-2px}
+table.mt tr.rowb{cursor:pointer}
+table.mt tr.rowb:focus-visible{outline:3px solid var(--focus)}
+table.mt tr.tot td{font-weight:800;background:var(--head)}
+table.mt.ed input{width:76px;min-height:32px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);text-align:right;padding:0 6px}
+table.mt.ed input.flash,.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--focus)}}
+.clipcol{border:2px dashed var(--gold);border-radius:12px;padding:8px;background:var(--t-gold);display:flex;flex-direction:column}
+.clipbox{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;min-height:90px;font-size:.92rem;color:var(--muted)}
+.clipbox .ci{width:100%;background:var(--surface);border:1.5px solid var(--gold);border-radius:8px;padding:2px 6px;color:var(--fg);font-weight:600}
+.clipbox .k{font-weight:800;color:var(--gold)}
+.cpdoc{min-height:120px;background:#fff;color:#111;border-radius:6px;padding:8px 10px;font-size:.94rem;box-shadow:inset 0 0 0 1px var(--line2)}
+.cpdoc .ln{padding:1px 0;border-bottom:1px dotted #bbb;animation:pop .35s ease}
+.cpdoc .ph{color:#777;font-style:italic}
+@keyframes pop{from{background:#FFF3D6;transform:translateX(-6px)}to{background:transparent;transform:none}}
+.oledoc{background:#fff;color:#111;border-radius:6px;padding:10px 12px;min-height:150px;box-shadow:inset 0 0 0 1px var(--line2);font-size:.94rem}
+.oledoc .hd{font-weight:800;color:#1F3864;margin-bottom:4px}
+.oledoc .none{color:#777;font-style:italic}
+.oleobj{border:2px solid #999;border-radius:8px;padding:6px 8px;margin:8px 0;position:relative;cursor:pointer;background:#fff}
+.oleobj.e{border-color:var(--bad)}.oleobj.l{border-color:#1D7A3C}.oleobj.x{border-color:#999;border-style:dashed}
+.oleobj:focus-visible{outline:3px solid var(--focus)}
+.oleobj .tg{display:inline-flex;gap:6px;align-items:center;font-size:.76rem;font-weight:800;border-radius:999px;padding:0 9px;margin-bottom:4px}
+.oleobj.e .tg{background:#FBE3DF;color:#9C2A1A}.oleobj.l .tg{background:#DDF2E3;color:#1D7A3C}.oleobj.x .tg{background:#eee;color:#555}
+.oleobj .tg.stale{background:#FFF3D6;color:#7A4B00;margin-left:4px}
+.oleobj .eb{position:absolute;right:6px;top:6px;min-height:30px;border:1.5px solid #999;border-radius:6px;background:#fff;color:#222;font-size:.8rem;font-weight:700;padding:0 8px}
+.oleobj table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:2px}
+.oleobj td,.oleobj th{border:1px solid #999;padding:1px 6px;color:#111}
+.oleobj td.n{text-align:right}
+.oleobj th{background:#e9eef4;text-align:left}
+.oleobj tr.tot td{font-weight:800;background:#f1f1f1}
+.oleobj input{width:64px;min-height:28px;text-align:right;border:1.5px solid #1F4E79;border-radius:5px;color:#111;background:#fff}
+.oleobj .err{color:#B8321F;font-weight:800;padding:8px 4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:4px}
+.bars i{flex:1;background:var(--sheet);border-radius:3px 3px 0 0;position:relative;min-width:12px;transition:height .4s}
+.oleobj.e .bars i{background:#C9561A}
+.bars i::after{content:attr(data-l);position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:.62rem;color:#555;white-space:nowrap}
+.bars{margin-bottom:16px}
+.icobox{display:flex;gap:8px;align-items:center;font-weight:700;color:#1D7A3C}
+.icobox svg{width:34px;height:34px;stroke:#1D7A3C;fill:none;stroke-width:1.8}
+.sizebar{display:grid;gap:6px;margin:8px 0}
+.sizebar .sr{display:grid;grid-template-columns:130px 1fr 70px;gap:8px;align-items:center;font-size:.9rem}
+.sizebar .tr{background:var(--head);border-radius:6px;height:14px;overflow:hidden}
+.sizebar .tr i{display:block;height:100%;background:var(--doc);transition:width .5s}
+.oleslide{background:#fff;color:#111;border-radius:6px;min-height:190px;padding:8px 12px;box-shadow:inset 0 0 0 1px var(--line2);overflow:visible;font-size:.9rem}
+.oleslide .st1{font-weight:800;color:var(--slide);font-size:1.05rem;margin-bottom:4px}
+.oleslide .objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.oleslide .oleobj{margin:0;font-size:.82rem}
+.mini.dlg label{display:flex;flex-direction:column;gap:2px;font-weight:700;margin:4px 0}
+.mini.dlg label.rd{flex-direction:row;align-items:center;gap:6px;font-weight:600;min-height:34px}
+.mini.dlg input[type=checkbox],.mini.dlg input[type=radio]{width:18px;height:18px}
+.mini.dlg select,.fld select{min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);padding:0 6px;max-width:100%}
+.fs{display:grid;gap:6px;font-size:.92rem}
+.fs .fo{border:1.5px solid var(--line2);border-radius:8px;padding:4px 8px;background:var(--surface)}
+.fs .fo b{display:block}
+.fs .fi2{display:flex;gap:6px;align-items:center;padding-left:6px;font-family:Consolas,"Liberation Mono",monospace;font-size:.88rem}
+.fs .fi2.hl{color:var(--good);font-weight:800}
+.lnkbox{font-family:Consolas,"Liberation Mono",monospace;font-size:.9rem;background:var(--code-bg);border-radius:8px;padding:6px 9px;margin-bottom:6px;overflow-wrap:anywhere}
+
+/* ===== TM3: mail merge dan daftar isi ===== */
+.mmex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:760px){.mmex{grid-template-columns:1fr}}
+.mmbox{border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:#111;padding:8px 12px;font-size:.94rem}
+.mmbox p{margin:6px 0;color:#111}
+.mmh{font-weight:800;color:var(--navy);font-size:.88rem;margin-bottom:2px}
+.mf{background:#FFF3D6;border:1.5px solid #E0A81B;border-radius:5px;padding:0 4px;color:#7A4B00;font-weight:700;white-space:nowrap}
+.mv{background:#DDF2E3;border-radius:5px;padding:0 4px;color:#14532D;font-weight:700}
+.mmletter{line-height:1.7}
+.mmletter select{min-height:32px;border:1.5px solid #E0A81B;border-radius:5px;background:#FFF3D6;color:#7A4B00;font-weight:700;max-width:100%;padding:0 4px}
+.mmletter select.ok{border-color:#1D7A3C;background:#DDF2E3;color:#14532D}
+.mmletter select.no{border-color:#B8321F;background:#FBE3DF;color:#9C2A1A}
+.mmletter p{margin:6px 0;color:#111}
+.mmout{border:2px solid var(--good);border-radius:12px;background:var(--t-green);padding:8px 12px;margin:8px 0;font-size:.92rem}
+.mmout ol{margin:4px 0 0 18px;padding:0}
+.mmout li.bad{color:#9C2A1A;font-weight:700}
+.m2 td,.m2 th{white-space:nowrap}
+.m2 td.cl{cursor:pointer}
+.m2 td.cl:hover{background:var(--t-gold)}
+.m2 td.cl:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.m2 td.flag,.m2 th.flag{outline:3px solid var(--accent);outline-offset:-3px;background:var(--t-gold)}
+.m2 td.hit{background:var(--t-green);outline:3px solid var(--good);outline-offset:-3px}
+.m2 td.fa{background:var(--t-bad);outline:3px solid var(--bad);outline-offset:-3px}
+.m2 tr.titr td{font-weight:800;background:var(--t-navy);text-align:center}
+.m2 tr.blk td{height:28px}
+.m2 th.cl{cursor:pointer}
+.m2out{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 12px;margin:8px 0;font-size:.92rem}
+.m2out ol{margin:4px 0 0 18px;padding:0}
+.m2out li.bad{color:var(--bad);font-weight:700}
+.m2out li.ok{color:var(--good)}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;border:1.5px solid var(--line2);border-radius:12px;background:var(--head);padding:8px;margin:8px 0}
+.ribbon button{min-height:54px;flex:1 1 112px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);font-weight:700;font-size:.88rem;padding:4px 6px;line-height:1.2}
+.ribbon button.dis{opacity:.55}
+.ribbon button.done{border-color:var(--good);background:var(--t-green)}
+.ribbon button.decoy{border-style:dashed}
+.ribbon button:focus-visible{outline:3px solid var(--focus)}
+.m3steps{margin:4px 0 0 20px;padding:0;font-size:.94rem}
+.m3steps li{margin:2px 0;color:var(--muted)}
+.m3steps li.on{color:var(--good);font-weight:800}
+.toc-doc .pr{display:grid;grid-template-columns:132px 1fr 46px;gap:6px;align-items:start;border-bottom:1px dotted #bbb;padding:3px 0}
+.toc-doc select{min-height:32px;border:1.5px solid #1F4E79;border-radius:5px;background:#fff;color:#111;font-size:.82rem;max-width:100%}
+.toc-doc .pt{color:#111;font-size:.9rem}
+.toc-doc .pt.h1{font:800 1.12rem Calibri,Carlito,sans-serif;color:#1F4E79}
+.toc-doc .pt.h2{font:800 1rem Calibri,Carlito,sans-serif;color:#2E75B6;padding-left:10px}
+.toc-doc .pt.h3{font:700 .94rem Calibri,Carlito,sans-serif;color:#2E75B6;padding-left:20px}
+.toc-doc .pg{font-size:.78rem;color:#666;text-align:right}
+.toc-box{min-height:150px}
+.toc-box .te{display:flex;gap:4px;align-items:baseline;color:#111;font-size:.92rem;padding:1px 0}
+.toc-box .te .tt{flex:none;max-width:78%}
+.toc-box .te i{flex:1;border-bottom:1.5px dotted #777;min-width:12px;transform:translateY(-3px)}
+.toc-box .te.l1{font-weight:800}.toc-box .te.l2{padding-left:14px}.toc-box .te.l3{padding-left:28px}
+.toc-box .none{color:#777;font-style:italic}
+.toc-box .err{color:#B8321F;font-weight:800}
+.mini.dlg .m3steps li{list-style:decimal}
+.lbl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lbl{border:1.5px dashed #888;border-radius:6px;padding:4px 8px;font-size:.86rem;color:#111;background:#fff}
+@media (max-width:520px){#m1Tbl th,#m1Tbl td{padding:3px 4px;font-size:.84rem;white-space:nowrap}}
+
+/* ===== TM19: mesin, lapisan ===== */
+.win .hs ellipse.hit{fill:transparent;stroke:transparent;stroke-width:3;transition:.2s}
+.win .hs:hover ellipse.hit,.win .hs:focus-visible ellipse.hit{fill:rgba(232,112,42,.13);stroke:var(--accent)}
+.win .hs.on ellipse.hit{fill:rgba(232,112,42,.18);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+.mprog{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 6px;border-radius:8px;border:1px solid transparent}
+.prow.cur{background:var(--t-gold);border-color:var(--gold)}
+.prow .pn{width:22px;text-align:right;font-weight:800;color:var(--muted)}
+.prow select,.prow input{min-height:36px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);padding:0 6px;font:inherit}
+.prow .pd{width:84px}
+.prow select.po{min-width:132px}
+.mmem{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.mmem .mc{border:1.5px solid var(--purple);background:var(--t-purple);border-radius:8px;padding:4px 2px;text-align:center}
+.mmem .mc small{display:block;font-weight:800;color:var(--purple)}
+.mmem .mc b{display:block;font-size:1.05rem}
+.mmem .mc.emp b{font-weight:500;color:var(--muted);font-size:.82rem}
+.mmem .mc.flash{animation:flash 1s ease 2}
+.mregs{display:flex;gap:8px;flex-wrap:wrap}
+.mregs .reg{flex:1 1 110px;border:1.5px solid var(--good);background:var(--t-green);border-radius:8px;padding:6px 8px;text-align:center}
+.mregs .reg.out{border-color:var(--slide);background:var(--t-slide)}
+.mregs .reg small{display:block;font-weight:700;color:var(--muted)}
+.mregs .reg b{font-size:1.3rem}
+.m3steps li.on{color:var(--good);font-weight:800}
+.m3steps li.cur{color:var(--fg);font-weight:800}
+.sc select{min-height:40px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+
+/* ===== TM20: penjadwal, status proses, multitasking ===== */
+.gantt{display:flex;min-height:56px;margin:10px 0 30px;position:relative;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface)}
+.gempty{padding:16px;color:var(--muted);align-self:center}
+.gseg{position:relative;min-width:2px;display:flex;align-items:center;justify-content:center;border-right:1.5px solid rgba(0,0,0,.28);color:#1a1a1a;font-weight:800;font-size:12px}
+.gseg:first-child{border-radius:7px 0 0 7px}
+.gseg.idle{background:repeating-linear-gradient(45deg,var(--line) 0 5px,var(--surface) 5px 10px)}
+.gseg b{overflow:hidden;white-space:nowrap;padding:0 2px}
+.gseg i{position:absolute;left:-1px;bottom:-21px;font:600 10.5px var(--font);color:var(--muted);font-style:normal}
+.gend{position:absolute;right:0;bottom:-21px;font:600 10.5px var(--font);color:var(--muted)}
+.stn{cursor:pointer;outline:none}.stn .box{transition:.2s}
+.stn:hover .box,.stn:focus-visible .box,.stn.on .box{fill:var(--t-gold);stroke-width:4}
+.tkrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:3px;margin:8px 0}
+.tk{height:30px;border-radius:5px;border:1px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#1a1a1a}
+.tk.idle{background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--surface) 4px 8px);border-style:dashed}
+.rng{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.rng input[type=range]{flex:1;min-width:140px}
+.rng b{min-width:56px}
+.prow .pnm{width:104px}.prow .pda,.prow .pdb{width:84px}
+.mprog .pn{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
+.phead{display:flex;gap:6px;padding:0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.phead span:nth-child(1){width:30px}.phead span:nth-child(2){width:104px}.phead span:nth-child(3),.phead span:nth-child(4){width:84px}
+
+/* ===== TM21: manajer sumber daya ===== */
+.rmapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.rmapp{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border:2px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.rmapp[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.rmapp .sw{width:16px;height:34px;border-radius:5px;border:1px solid rgba(0,0,0,.3);flex:none}
+.rmapp .in{display:flex;flex-direction:column;flex:1;min-width:0}.rmapp small{color:var(--muted);font-size:11.5px}
+.rmapp .go{font-weight:800;color:var(--accent)}
+.tk.os{background:var(--ink,#1F4E79);color:#fff;border-style:solid}
+.rmbar{display:flex;align-items:center;gap:8px;margin:4px 0}.rmbar .nm{width:110px;font-weight:700;font-size:13px}
+.rmbar .bar{flex:1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.rmbar .bar i{display:block;height:100%}
+
+</style>
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("ld9tm26.theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+<symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5l4 2.5-4 2.5z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 21c3-5 6-8 11-10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+
+<div id="rbar"></div>
+<div class="wrap">
+<header class="hero" id="mulai"><div class="in">
+<svg class="hart" viewBox="0 0 400 300" aria-hidden="true">
+  <g stroke="#FDEBDD" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"><path d="M200 150L90 70M200 150L310 70M200 150L90 230M200 150L310 230"/></g>
+  <circle cx="200" cy="150" r="52" fill="#1F4E79" stroke="#78B0F0" stroke-width="4"/><text x="200" y="146" fill="#fff" style="font:800 18px Calibri,Carlito,sans-serif;text-anchor:middle">Budaya</text><text x="200" y="168" fill="#fff" style="font:800 18px Calibri,Carlito,sans-serif;text-anchor:middle">digital</text>
+  <g style="font:800 13px Calibri,Carlito,sans-serif;text-anchor:middle"><rect x="40" y="46" width="100" height="48" rx="12" fill="#9CC8F2"/><text x="90" y="76" fill="#10243a">Dokumentasi</text><rect x="260" y="46" width="100" height="48" rx="12" fill="#9EDDB4"/><text x="310" y="76" fill="#0d3b22">Pelestarian</text><rect x="40" y="206" width="100" height="48" rx="12" fill="#F8B98A"/><text x="90" y="236" fill="#3a1d08">Kolaborasi</text><rect x="260" y="206" width="100" height="48" rx="12" fill="#D2B5EE"/><text x="310" y="236" fill="#2e0f4d">Promosi</text></g>
+  <text x="200" y="282" style="font:800 12px Calibri,Carlito,sans-serif;fill:#FFC857;text-anchor:middle">Dijaga, dibagikan, dibanggakan</text>
+  <g fill="#FFC857"><circle cx="372" cy="22" r="5" class="blink"/><circle cx="20" cy="20" r="4"/><circle cx="378" cy="282" r="4"/></g>
+</svg>
+<button class="thm" id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<div class="txt">
+<div class="eyebrow">Informatika · Fase E · Kelas X · Literasi Digital (LD9)</div>
+<h1>LD9-TM26 · Digitalisasi Budaya Indonesia</h1>
+<p class="tp"><b>Tujuan pembelajaran:</b> memahami penerapan digitalisasi budaya Indonesia melalui komunikasi dan kolaborasi di ruang digital.</p>
+<div class="sub">Mulai dari <b>Diagnostik</b>, lanjut ke <b>Materi</b>, coba <b>Ruang praktik</b> (Studio Warisan Kita, teknik digitalisasi, hormati budaya, tujuan digitalisasi, rancang kolaborasi budaya), kerjakan <b>Latihan</b>, lalu isi <b>Refleksi</b>. <b>Halaman ini bekerja tanpa internet</b>; hanya tautan di tab Sumber yang butuh internet.</div>
+<div class="heroprog" aria-live="polite"><div class="row"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 19</span></div><div class="bar"><i id="hpBar"></i></div></div>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="Bagian halaman"><div class="in" id="tabs" role="tablist">
+<button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Diagnostik</button>
+<button role="tab" data-t="materi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Materi</button>
+<button role="tab" data-t="praktik" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>Ruang praktik</button>
+<button role="tab" data-t="latihan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Latihan</button>
+<button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Refleksi</button>
+<button role="tab" data-t="sumber" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Sumber</button>
+</div></nav>
+<noscript><div class="noscript">Halaman ini memakai JavaScript untuk bagian interaktif. Aktifkan JavaScript di browser.</div></noscript>
+
+<main>
+<!-- ===================== DIAGNOSTIK ===================== -->
+<section class="pane" id="p-diagnostik">
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-slide"/></svg></span><h2 style="margin:0">Skenario: Tim Warisan Kita mendigitalkan kerajinan daerah</h2></div>
+<div class="svgbox"><svg viewBox="0 0 560 210" role="img" aria-label="Alur digitalisasi budaya dari budaya lokal, dokumentasi, penyimpanan, publikasi, hingga manfaat dan umpan balik kepada komunitas" style="max-width:640px">
+<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F5"/><stop offset="1" stop-color="#EAF6FC"/></linearGradient><marker id="ahd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1F4E79"/></marker></defs>
+<rect width="560" height="210" rx="14" fill="url(#gsky)"/>
+<g style="font:800 12px Calibri,Carlito,sans-serif;text-anchor:middle">
+<rect x="16" y="50" width="92" height="52" rx="12" fill="#F2DA8C"/><text x="62" y="73" fill="#3d3000">Budaya lokal</text><text x="62" y="90" fill="#3d3000" style="font-weight:600;font-size:11px">dan perajin</text>
+<rect x="122" y="50" width="92" height="52" rx="12" fill="#9EDDB4"/><text x="168" y="73" fill="#0d3b22">Dokumentasi</text><text x="168" y="90" fill="#0d3b22" style="font-weight:600;font-size:11px">foto dan wawancara</text>
+<rect x="228" y="50" width="92" height="52" rx="12" fill="#9CC8F2"/><text x="274" y="73" fill="#10243a">Simpan</text><text x="274" y="90" fill="#10243a" style="font-weight:600;font-size:11px">dan metadata</text>
+<rect x="334" y="50" width="104" height="52" rx="12" fill="#F8B98A"/><text x="386" y="73" fill="#3a1d08">Publikasi</text><text x="386" y="90" fill="#3a1d08" style="font-weight:600;font-size:11px">dan promosi</text>
+<rect x="452" y="50" width="92" height="52" rx="12" fill="#D2B5EE"/><text x="498" y="73" fill="#2e0f4d">Manfaat</text><text x="498" y="90" fill="#2e0f4d" style="font-weight:600;font-size:11px">dan umpan balik</text></g>
+<g stroke="#1F4E79" stroke-width="3" fill="none"><path d="M110 76h10" marker-end="url(#ahd)"/><path d="M216 76h10" marker-end="url(#ahd)"/><path d="M322 76h10" marker-end="url(#ahd)"/><path d="M440 76h10" marker-end="url(#ahd)"/><path d="M498 108v34H62v-30" stroke-dasharray="6 5" marker-end="url(#ahd)"/></g>
+<text x="280" y="166" style="font:700 12px Calibri,Carlito,sans-serif;fill:#1F4E79;text-anchor:middle">dilanjutkan bersama komunitas</text>
+<text x="280" y="192" style="font:700 12px Calibri,Carlito,sans-serif;fill:#b3261e;text-anchor:middle">apakah sudah ada izin, akurasi, dan manfaat bagi komunitas?</text>
+</svg></div>
+<p>Tim Warisan Kita <b>SMA Negeri 2 Tanjung Raja</b> (program Adiwiyata) ingin memperkenalkan kerajinan khas Sumatera Selatan, misalnya songket dan anyaman purun yang ramah lingkungan, kepada dunia lewat internet. Mereka memotret kain dan anyaman di tempat perajin, merekam sebagian proses menenun, lalu mengunggahnya. Tim belum sempat bertanya apa saja yang boleh dipublikasikan, makna motif ditulis berdasarkan dugaan, dan foto disimpan di satu ponsel saja.</p>
+<ol><li>Mana langkah tim yang <b>sudah tepat</b>, dan mana yang <b>perlu diperbaiki</b>?</li><li>Bagaimana tim dapat <b>mendigitalkan, melestarikan, dan mempromosikan</b> budaya itu bersama komunitasnya?</li></ol>
+<div class="callout gold"><b class="h">Catatan</b><p>Nama tim dan kejadiannya fiktif dan hanya untuk latihan. Pertanyaan pemandu: <b>bagaimana budaya Indonesia dapat didigitalkan, dilestarikan, dan dipromosikan lewat komunikasi dan kolaborasi di ruang digital?</b></p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">Ingat kembali bekalmu</h2></div>
+<p class="small">Catatan singkat dari pengalaman dan materi sebelumnya. Baca dulu, lalu jawab pertanyaan diagnostik di bawah.</p>
+<div class="callout blue"><b class="h">Dari LD6 (konten digital)</b><p>Pada modul sebelumnya kamu belajar <b>memproduksi dan mendiseminasikan konten</b> secara etis: benar, berhak, hormat, aman privasi, dan pantas. Pegangan itu dipakai lagi hari ini.</p></div>
+<div class="callout blue"><b class="h">Dari kehidupan sehari-hari</b><p>Kamu mungkin sudah melihat batik, wayang, atau tari daerah di layar ponsel. Hari ini kita bertanya: <b>bagaimana budaya itu sampai ke sana, dan siapa yang menjaganya?</b></p></div>
+<div class="callout gold"><b class="h">Catatan</b><p>Diagnostik ini <b>tidak dinilai</b>. Tujuannya agar kamu dan guru tahu bagian mana yang perlu diperkuat.</p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><h2 style="margin:0">Pertanyaan diagnostik</h2></div>
+<p class="small">Lima pertanyaan pengetahuan awal, lalu tiga pertanyaan <b>survei</b> (tidak ada jawaban benar atau salah).</p>
+<div id="diagBox"></div><div class="msg" id="diagRes"></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="diagRst">Ulangi diagnostik</button><button class="btn small" type="button" data-tab="materi">Lanjut ke Materi</button></div>
+</div>
+</section>
+
+<!-- ===================== MATERI ===================== -->
+<section class="pane" id="p-materi" hidden>
+<div class="card rv" id="tujuan"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Mulai dari pertanyaan</h2></div>
+<ul><li>Apa yang berubah ketika tarian, kain, atau cerita rakyat dari satu desa dapat dilihat siapa saja di dunia?</li><li>Apa bedanya <b>menyimpan</b> budaya dengan <b>menjaga</b> budaya, dan siapa yang berhak memutuskan apa yang dipublikasikan?</li><li>Bagaimana kita bekerja bersama komunitas budaya agar digitalisasi memberi manfaat bagi mereka?</li></ul>
+<nav class="jump" aria-label="Navigasi cepat materi"><a data-go="itp1">ITP-1 Konsep digitalisasi budaya</a><a data-go="itp2">ITP-2 Contoh budaya digital</a><a data-go="itp3">ITP-3 Merancang kolaborasi</a><a data-go="peta">Peta pikiran</a><a data-go="kartu">Kartu istilah</a><a data-go="rangkuman">Rangkuman</a></nav></div>
+
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Tujuan dan indikator</h2></div>
+<div class="tablebox"><table class="t">
+<tr><th>Capaian (CP)</th><td>Murid mampu memahami penerapan digitalisasi budaya Indonesia.</td></tr>
+<tr><th>TP · TM26</th><td><b>Memahami penerapan digitalisasi budaya Indonesia melalui komunikasi dan kolaborasi di ruang digital.</b></td></tr>
+</table></div>
+<div class="tablebox"><table class="t"><tr><th>ITP</th><th>Murid mampu…</th><th>Ada di</th></tr>
+<tr><td><b>1</b></td><td>menjelaskan konsep digitalisasi budaya Indonesia dalam konteks Society 5.0.</td><td>Materi A · Praktik 1, 2, 4 · Latihan</td></tr>
+<tr><td><b>2</b></td><td>mengidentifikasi contoh konten budaya Indonesia yang telah didigitalisasi.</td><td>Materi B · Praktik 2, 3 · Latihan</td></tr>
+<tr><td><b>3</b></td><td>merancang gagasan kolaborasi digital untuk mempromosikan budaya Indonesia.</td><td>Materi C · Praktik 5 · Refleksi</td></tr></table></div>
+<h3>Posisi modul ini dalam rangkaian literasi digital</h3>
+<div class="tl"><div class="tm"><b class="n">LD6 · Konten digital</b><p style="margin:0">Produksi, diseminasi, partisipasi, dan kolaborasi konten.</p></div>
+<div class="tm now"><b class="n">LD9 · sekarang</b><p style="margin:0">Digitalisasi budaya Indonesia dan kolaborasi di ruang digital.</p></div>
+<div class="tm"><b class="n">Berikutnya</b><p style="margin:0">Hak kekayaan intelektual (HaKI) dan aspek hukum.</p></div>
+<div class="tm"><b class="n">Seterusnya</b><p style="margin:0">Mengikuti urutan pada ATP.</p></div></div>
+</div>
+
+<details class="acc rv"><summary>Catatan untuk guru: alur Pembelajaran Mendalam, TPACK-STEM, dan asesmen</summary><div class="body">
+<p class="small">Bagian ini boleh dibuka atau ditutup. Isinya usulan; silakan sesuaikan dengan kondisi kelas.</p>
+<div class="tablebox"><table class="t"><tr><th>Pengalaman belajar</th><th>Kegiatan murid</th><th>Fitur halaman</th><th>Waktu</th></tr>
+<tr><td><b>Memahami</b> (berkesadaran)</td><td>Menggali apa itu digitalisasi budaya, jenis budaya berwujud dan takbenda, serta kaitannya dengan Society 5.0 (Buku Siswa Bab 3.D).</td><td>Diagnostik, Materi A, peta pikiran, kartu istilah</td><td>± 25 menit</td></tr>
+<tr><td><b>Mengaplikasi</b> (bermakna)</td><td>Menjalankan Studio Warisan Kita, memilih teknik digitalisasi, menimbang etika terhadap komunitas, mengenali tujuan digitalisasi, dan merancang kolaborasi budaya.</td><td>Materi B dan C, Praktik 1–5</td><td>± 45 menit</td></tr>
+<tr><td><b>Merefleksi</b> (menggembirakan)</td><td>Mengerjakan latihan, menulis jurnal refleksi tentang budaya daerah yang ingin dijaga, dan menyusun komitmen (semangat Adiwiyata dan kearifan lokal).</td><td>Latihan, Refleksi</td><td>± 20 menit</td></tr></table></div>
+<p class="small">Alokasi ATP: 2 JP. Bila waktu terbatas, murid mengerjakan Praktik 1 dan 5 di kelas, sedangkan Praktik 2–4 dan latihan sebagai tugas mandiri. Sangat dianjurkan murid mengamati unsur budaya di lingkungannya sendiri sebelum pertemuan.</p>
+<h3>TPACK-STEM</h3>
+<ul><li><b>Content:</b> digitalisasi budaya, budaya berwujud dan takbenda, teknik dokumentasi, metadata, Society 5.0, kolaborasi, etika terhadap komunitas.</li><li><b>Pedagogy:</b> simulasi keputusan, klasifikasi kasus, proyek mini kolaboratif, dan wawancara narasumber budaya.</li><li><b>Technology:</b> halaman simulator ini; kamera ponsel, perekam suara, aplikasi penyunting, dan berkas bersama pada praktik nyata.</li><li><b>Sains, Teknik, Matematika:</b> resolusi dan ukuran berkas, kapasitas penyimpanan, cadangan data, serta pola geometri motif tradisional.</li></ul>
+<h3>Hubungan dengan berpikir komputasional</h3>
+<ul><li><b>Dekomposisi:</b> membagi digitalisasi menjadi tahap dan peran.</li><li><b>Pengenalan pola:</b> mengenali pola motif dan struktur cerita.</li><li><b>Abstraksi:</b> memilih metadata yang mewakili sebuah koleksi.</li><li><b>Algoritma:</b> urutan langkah dokumentasi, penyimpanan, dan publikasi.</li></ul>
+<h3>Dimensi Profil Lulusan yang relevan</h3>
+<p>Kewargaan (cinta budaya Indonesia dan kebinekaan), kolaborasi, komunikasi, penalaran kritis, kreativitas, serta kepedulian lingkungan (kearifan lokal dan Adiwiyata).</p>
+<h3>Miskonsepsi yang sering muncul</h3>
+<ul><li>“Digitalisasi sama dengan sekadar memfoto.”</li><li>“Sudah ada di internet berarti pasti terlestarikan.”</li><li>“Budaya milik umum, jadi boleh dipakai dan dijual siapa saja.”</li><li>“Digitalisasi menggantikan pelaku budaya.”</li></ul>
+<h3>Diferensiasi dan asesmen</h3>
+<ul><li><b>Remedial:</b> ulangi Praktik 2 dan 4, kartu istilah, serta pilihan ganda dan benar-salah.</li><li><b>Pengayaan:</b> uraian HOTS, Tantangan 90 detik, dan mendokumentasikan satu unsur budaya lokal dengan izin narasumber.</li><li><b>Asesmen:</b> awal (Diagnostik), formatif (Praktik dan Latihan otomatis), sumatif (uraian dengan rubrik, rancangan kolaborasi, dan jurnal refleksi).</li></ul>
+<h3>Catatan teknis</h3>
+<p>Rujukan Buku Siswa Bab 3 subbab D “Budaya Baru di Era Informatika”, termasuk bagian aspek ekonomi produk informatika dan Society 5.0. Buku membahas hal ini secara ringkas; contoh digitalisasi budaya, teknik dokumentasi, dan prinsip etika pada halaman ini bersumber dari rujukan tambahan di tab Sumber. Daftar karya budaya Indonesia di UNESCO mengacu pada portal resmi; mohon dicek ulang bila ada penambahan. Aturan hukum disebut sebagai pengantar, bukan nasihat hukum.</p>
+</div></details>
+
+<!-- PETA PIKIRAN -->
+<div class="card rv" id="peta"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div>
+<p class="small">Ketuk atau tekan Enter pada simpul untuk membaca penjelasannya. Geser ke samping bila layar sempit.</p>
+<div class="svgbox min mm"><svg id="mmSvg" viewBox="0 55 800 450" role="group" aria-label="Peta pikiran produksi dan diseminasi konten digital"></svg></div>
+<div class="mminfo" id="mmInfo" aria-live="polite"><b class="t">Pilih salah satu simpul.</b></div>
+<details class="acc" style="margin-top:10px"><summary>Versi teks peta konsep</summary><div class="body">
+<div class="cmap"><div class="cm-root">Digitalisasi budaya Indonesia</div>
+<div class="cm-br">
+<div class="cm-b c-blue"><h4>Konsep</h4><ul><li>Digitalisasi budaya</li><li>Budaya berwujud dan takbenda</li><li>Society 5.0</li><li>Tujuan</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-green"><h4>Contoh</h4><ul><li>Batik dan wayang daring</li><li>Portal warisan budaya</li><li>Karya budaya di UNESCO</li><li>Museum dan perpustakaan digital</li></ul><a data-go="itp2">ITP-2</a></div>
+<div class="cm-b c-orange"><h4>Kolaborasi</h4><ul><li>Komunitas dan pelaku</li><li>Sekolah dan murid</li><li>Pemerintah dan museum</li><li>Kreator dan UMKM</li></ul><a data-go="itp3">ITP-3</a></div>
+<div class="cm-b c-purple"><h4>Etika</h4><ul><li>Izin komunitas</li><li>Akurasi dan kredit</li><li>Hindari apropriasi</li><li>Manfaat bersama</li></ul><a data-go="itp3">ITP-3</a></div>
+</div></div></div></details>
+</div>
+
+<div class="accbar"><button class="btn ghost small" type="button" id="accOpen">Buka semua pengayaan</button><button class="btn ghost small" type="button" id="accClose">Tutup semua</button></div>
+<!-- ITP 1 -->
+<div class="card itp rv" id="itp1"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">A. Konsep digitalisasi budaya Indonesia dalam konteks Society 5.0</h2></div><button class="btn small" data-paham="1" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Menjaga budaya lewat teknologi</b><p><b>Budaya</b> adalah hasil cipta, rasa, dan karsa masyarakat: benda, kain, bangunan, tarian, musik, bahasa, cerita, makanan, dan pengetahuan yang diwariskan. <b>Digitalisasi budaya</b> adalah proses mendokumentasikan, menyimpan, mengelola, melestarikan, dan menyebarkan unsur budaya dalam bentuk digital agar lebih awet dan mudah diakses, dengan tetap menghormati pemiliknya, yaitu komunitas pendukung budaya itu.</p></div>
+
+<h3>Budaya berwujud dan budaya takbenda</h3>
+<div class="tablebox"><table class="t"><tr><th>Jenis</th><th>Ciri</th><th>Contoh</th></tr>
+<tr><td><b>Berwujud (benda)</b></td><td>Dapat dilihat dan disentuh; bisa rusak oleh usia atau bencana</td><td>Kain songket, keris, naskah kuno, candi, anyaman purun</td></tr>
+<tr><td><b>Takbenda</b></td><td>Berupa praktik, pengetahuan, dan ekspresi yang hidup pada pelakunya</td><td>Tari, gamelan, pantun, cerita rakyat, bahasa daerah, kuliner, pengetahuan tradisional</td></tr></table></div>
+<p class="small">UU No. 5 Tahun 2017 tentang Pemajuan Kebudayaan menyebut sepuluh objek pemajuan kebudayaan: tradisi lisan, manuskrip, adat istiadat, ritus, pengetahuan tradisional, teknologi tradisional, seni, bahasa, permainan rakyat, dan olahraga tradisional. Langkah strategisnya: pelindungan, pengembangan, pemanfaatan, dan pembinaan.</p>
+
+<h3>Mengapa budaya perlu didigitalkan?</h3>
+<div class="tablebox"><table class="t"><tr><th>Tujuan</th><th>Maksudnya</th><th>Contoh</th></tr>
+<tr><td><b>Pelestarian</b></td><td>Menyimpan salinan agar tidak hilang bila yang asli rusak atau pelakunya tiada</td><td>Memindai naskah rapuh; merekam tutur maestro</td></tr>
+<tr><td><b>Akses</b></td><td>Memudahkan siapa pun, di mana pun, untuk mengenal budaya</td><td>Museum virtual dan koleksi daring</td></tr>
+<tr><td><b>Edukasi</b></td><td>Menyediakan bahan belajar yang menarik</td><td>Bahan ajar, kuis, dan video tentang motif tradisional</td></tr>
+<tr><td><b>Promosi dan ekonomi</b></td><td>Memperkenalkan budaya dan membuka peluang bagi pelaku, misalnya UMKM perajin</td><td>Katalog daring perajin, konten wisata budaya</td></tr></table></div>
+
+<h3>Kaitannya dengan Society 5.0</h3>
+<p>Buku Siswa menjelaskan Society 5.0 sebagai masyarakat yang berpusat pada manusia dan menyeimbangkan kemajuan ekonomi dengan penyelesaian masalah sosial, dengan dunia siber dan dunia fisik yang menyatu. Dalam konteks budaya, teknologi dipakai <b>untuk manusia dan komunitasnya</b>: melestarikan identitas, memperluas akses, dan menumbuhkan ekonomi kreatif, bukan sekadar mengumpulkan data.</p>
+<div class="tablebox"><table class="t"><tr><th>Dunia fisik</th><th>Dunia siber</th><th>Manfaat bagi manusia</th></tr>
+<tr><td>Perajin menenun songket di desa</td><td>Foto, video proses, dan katalog daring</td><td>Pesanan baru dan kebanggaan komunitas</td></tr>
+<tr><td>Naskah kuno di perpustakaan</td><td>Salinan digital yang dapat dibaca daring</td><td>Pengetahuan tidak hilang dan dapat dipelajari banyak orang</td></tr>
+<tr><td>Tari di sanggar</td><td>Rekaman dan bahan ajar daring</td><td>Generasi muda dapat belajar dan berlatih</td></tr></table></div>
+
+<h3>Jelajahi: lima tahap digitalisasi budaya</h3>
+<p>Ketuk salah satu tahap untuk membaca apa yang dikerjakan dan apa yang perlu diperhatikan.</p>
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 190" role="group" aria-label="Lima tahap: identifikasi dan izin, dokumentasi, penyimpanan dan metadata, kurasi dan publikasi, pemanfaatan dan umpan balik" style="max-width:720px">
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>
+<path d="M2 36H420" stroke="var(--good)" stroke-width="4" stroke-linecap="round"/><text x="211" y="26" class="h" style="fill:var(--good)">MENGUMPULKAN</text>
+<path d="M449 36H718" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><text x="583" y="26" class="h" style="fill:var(--blue)">MEMBAGIKAN</text>
+<path class="arr" d="M126 98H147" marker-end="url(#ah1)"/><path class="arr" d="M275 98H296" marker-end="url(#ah1)"/><path class="arr" d="M424 98H445" marker-end="url(#ah1)"/><path class="arr" d="M573 98H594" marker-end="url(#ah1)"/>
+<path class="arr" d="M658 130V166H62V130" stroke-dasharray="6 5" marker-end="url(#ah1)"/><text x="360" y="184" class="s">dilanjutkan bersama komunitas</text>
+<g class="stn" data-s="0" tabindex="0" role="button" aria-label="Identifikasi dan izin"><rect class="box" x="0" y="70" width="124" height="58" rx="12" stroke="var(--gold)"/><text x="62" y="96" class="h">1 Identifikasi</text><text x="62" y="114" class="s">dan izin</text></g>
+<g class="stn" data-s="1" tabindex="0" role="button" aria-label="Dokumentasi"><rect class="box" x="149" y="70" width="124" height="58" rx="12" stroke="var(--sheet)"/><text x="211" y="96" class="h">2 Dokumentasi</text><text x="211" y="114" class="s">foto, video, teks</text></g>
+<g class="stn" data-s="2" tabindex="0" role="button" aria-label="Penyimpanan dan metadata"><rect class="box" x="298" y="70" width="124" height="58" rx="12" stroke="var(--doc)"/><text x="360" y="96" class="h">3 Simpan</text><text x="360" y="114" class="s">dan metadata</text></g>
+<g class="stn" data-s="3" tabindex="0" role="button" aria-label="Kurasi dan publikasi"><rect class="box" x="447" y="70" width="124" height="58" rx="12" stroke="var(--slide)"/><text x="509" y="96" class="h">4 Kurasi</text><text x="509" y="114" class="s">dan publikasi</text></g>
+<g class="stn" data-s="4" tabindex="0" role="button" aria-label="Pemanfaatan dan umpan balik"><rect class="box" x="596" y="70" width="124" height="58" rx="12" stroke="var(--purple)"/><text x="658" y="96" class="h">5 Manfaat</text><text x="658" y="114" class="s">dan umpan balik</text></g>
+</svg></div>
+<div class="dayinfo" id="rsInfo" aria-live="polite"><b class="t">Pilih salah satu tahap.</b></div>
+
+<h3>Teknik digitalisasi</h3>
+<div class="tablebox"><table class="t"><tr><th>Teknik</th><th>Cocok untuk</th><th>Catatan</th></tr>
+<tr><td>Foto atau pindai beresolusi tinggi</td><td>Naskah, kain, lukisan, dokumen</td><td>Cahaya merata; sertakan skala warna dan ukuran</td></tr>
+<tr><td>Rekaman audio dan video</td><td>Tari, musik, upacara (bila diizinkan), wawancara</td><td>Rekam utuh; catat nama pelaku dan konteks</td></tr>
+<tr><td>Model 3D dan tur virtual 360°</td><td>Candi, arca, artefak, ruangan museum</td><td>Butuh banyak foto dari berbagai sudut dan perangkat lunak khusus</td></tr>
+<tr><td>Teks digital dan pangkalan data</td><td>Cerita rakyat, istilah, katalog koleksi, aksara daerah</td><td>Beri metadata; aksara daerah memerlukan dukungan standar teks seperti Unicode</td></tr></table></div>
+<div class="callout purple"><b class="h">Miskonsepsi</b><p>“Sudah difoto berarti sudah terlestarikan.” Berkas tanpa <b>metadata</b> (siapa, kapan, di mana, apa maknanya), tanpa <b>cadangan</b>, dan tanpa <b>izin</b> mudah hilang, salah dipahami, atau memicu masalah. Digitalisasi adalah proses berkelanjutan bersama komunitas, bukan sekali jepret.</p></div>
+</div>
+
+<!-- ITP 2 -->
+<div class="card itp rv" id="itp2"><div class="row"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 style="margin:0">B. Contoh konten budaya Indonesia yang telah didigitalisasi</h2></div><button class="btn small" data-paham="2" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Budaya yang bisa dijelajahi</b><p>Banyak lembaga, komunitas, dan perusahaan teknologi telah membuat unsur budaya Indonesia dapat dijelajahi secara daring. Mengenali contohnya membantu kita menilai <b>bentuk digital</b>, <b>manfaat</b>, dan <b>pelaku</b> di balik setiap contoh.</p></div>
+
+<h3>Contoh digitalisasi budaya</h3>
+<div class="tablebox"><table class="t"><tr><th>Contoh</th><th>Bentuk digital</th><th>Manfaat</th></tr>
+<tr><td><b>Batik dan tekstil di Google Arts & Culture</b> (diumumkan Oktober 2020)</td><td>Lebih dari 1.100 tekstil beresolusi sangat tinggi (sekitar 900 batik dan 200 tekstil lain seperti ikat, ulos, songket), 23 cerita kurasi, bahan ajar</td><td>Akses gratis, edukasi, dan sorotan bagi UKM batik; melibatkan Kemendikbud, Museum Tekstil Jakarta, dan Yayasan Batik Indonesia</td></tr>
+<tr><td><b>Wayang di Google Arts & Culture</b> (2020)</td><td>Halaman khusus wayang yang memuat koleksi dan cerita</td><td>Mengenalkan wayang kepada khalayak dunia (hasil kerja sama Kemendikbud dengan Google)</td></tr>
+<tr><td><b>Portal Warisan Budaya Takbenda Indonesia</b></td><td>Pangkalan data karya budaya yang telah ditetapkan, lengkap dengan deskripsi dan lokasi</td><td>Dokumentasi resmi dan rujukan belajar</td></tr>
+<tr><td><b>Pengakuan UNESCO</b></td><td>Pencatatan pada daftar warisan budaya takbenda dunia beserta dokumen dan video pendukung</td><td>Pelindungan dan pengakuan internasional</td></tr>
+<tr><td><b>Dukungan pemerintah</b></td><td>Program digitalisasi warisan budaya nasional, misalnya lewat platform Gerbang Budaya</td><td>Menjadikan data budaya sebagai aset bersama</td></tr>
+<tr><td><b>Karya komunitas dan sekolah</b></td><td>Kanal video, podcast, blog, dan peta budaya lokal buatan murid dan sanggar</td><td>Menghidupkan budaya setempat dan melatih kolaborasi</td></tr></table></div>
+<p class="small">Rincian angka dan tanggal contoh di atas bersumber dari rilis resmi pada tab Sumber; periksa kembali situsnya karena koleksi daring terus bertambah.</p>
+
+<h3>Jelajahi: karya budaya Indonesia di daftar UNESCO</h3>
+<p>Pilih kategori untuk melihat contoh, tahun pencatatan, dan gagasan bentuk digitalnya.</p>
+<div class="seg" id="chSeg" role="group" aria-label="Pilih kategori karya budaya"></div>
+<div class="tablebox"><table class="t" id="chTab"></table></div>
+<div class="dayinfo" id="chInfo" aria-live="polite"></div>
+<p class="small">Daftar ini contoh terpilih, bukan seluruhnya. Karya lain dari Indonesia juga tercatat; lihat portal UNESCO dan portal Warisan Budaya Takbenda di tab Sumber.</p>
+
+<h3>Menilai kualitas konten budaya digital</h3>
+<div class="tablebox"><table class="t"><tr><th>Pertanyaan</th><th>Mengapa penting</th></tr>
+<tr><td>Siapa pembuat dan pemilik budayanya, dan apakah mereka dilibatkan?</td><td>Budaya hidup di komunitas; keterlibatan menjaga keaslian dan keadilan</td></tr>
+<tr><td>Apakah ada keterangan sumber, tahun, daerah, dan makna?</td><td>Metadata membantu orang memahami konteks dan menelusuri sumber</td></tr>
+<tr><td>Apakah kualitas gambar dan suara memadai?</td><td>Dokumentasi buruk sulit dipakai untuk belajar dan riset</td></tr>
+<tr><td>Bagaimana lisensi dan siapa yang memperoleh manfaat?</td><td>Pemakaian ulang harus jelas syaratnya dan adil bagi pelaku</td></tr></table></div>
+</div>
+<!-- ITP 3 -->
+<div class="card itp rv" id="itp3"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">C. Merancang gagasan kolaborasi digital untuk mempromosikan budaya Indonesia</h2></div><button class="btn small" data-paham="3" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Bersama komunitas, bukan tentang komunitas</b><p>Promosi budaya berhasil bila dikerjakan <b>bersama</b> pelaku budaya, sekolah, lembaga, dan kreator. Rancanglah kolaborasi dengan peran yang jelas, bentuk digital yang sesuai, aturan izin dan lisensi, serta manfaat yang dibagi secara adil.</p></div>
+
+<h3>Siapa saja yang berkolaborasi?</h3>
+<div class="tablebox"><table class="t"><tr><th>Pihak</th><th>Peran</th><th>Contoh pada proyek songket dan purun</th></tr>
+<tr><td><b>Komunitas dan pelaku budaya</b></td><td>Pemilik pengetahuan; memberi izin dan koreksi</td><td>Perajin, tokoh adat, sanggar</td></tr>
+<tr><td><b>Sekolah (murid dan guru)</b></td><td>Mendokumentasikan, menyunting, mengelola kanal</td><td>Tim Warisan Kita</td></tr>
+<tr><td><b>Pemerintah, museum, perpustakaan</b></td><td>Pembinaan, arsip, dan pengakuan</td><td>Dinas kebudayaan dan perpustakaan daerah</td></tr>
+<tr><td><b>Kreator dan UMKM</b></td><td>Promosi, desain, dan penjualan yang adil</td><td>Pemilik toko daring dan pembuat konten</td></tr></table></div>
+
+<h3>Lembar rancangan proyek kolaborasi budaya</h3>
+<div class="tablebox"><table class="t"><tr><th>Bagian</th><th>Pertanyaan pemandu</th><th>Contoh</th></tr>
+<tr><td><b>1 Unsur budaya</b></td><td>Apa yang akan didigitalkan dan mengapa penting?</td><td>Anyaman purun (kerajinan ramah lingkungan dari tanaman lahan basah)</td></tr>
+<tr><td><b>2 Mitra</b></td><td>Siapa yang dilibatkan? Siapa pemberi izin?</td><td>Kelompok perajin purun, ketua kelompok, guru pembina</td></tr>
+<tr><td><b>3 Bentuk digital</b></td><td>Foto, video, podcast, katalog, kuis, atau peta budaya?</td><td>Katalog foto dengan keterangan dan video proses 3 menit</td></tr>
+<tr><td><b>4 Dokumentasi dan simpan</b></td><td>Apa yang direkam? Bagaimana metadata dan cadangannya?</td><td>Foto beresolusi baik; nama berkas dan keterangan; simpan di dua tempat</td></tr>
+<tr><td><b>5 Izin dan etika</b></td><td>Apa yang boleh dan tidak boleh dipublikasikan? Bagaimana lisensinya?</td><td>Hanya yang disetujui; nama perajin dicantumkan; lisensi disepakati</td></tr>
+<tr><td><b>6 Publikasi dan promosi</b></td><td>Saluran dan audiens apa?</td><td>Media sosial sekolah, mading digital, dan tautan ke kontak perajin</td></tr>
+<tr><td><b>7 Manfaat bersama</b></td><td>Apa untungnya bagi komunitas?</td><td>Pesanan bagi perajin, bahan ajar bagi sekolah</td></tr>
+<tr><td><b>8 Evaluasi</b></td><td>Bagaimana tahu berhasil dan menerima koreksi?</td><td>Pertemuan umpan balik dengan perajin; jumlah kunjungan dan pesanan</td></tr></table></div>
+
+<h3>Prinsip etis digitalisasi budaya</h3>
+<ul><li><b>Izin dan kepemilikan komunitas:</b> tanyakan dulu apa yang boleh didokumentasikan dan dipublikasikan; bagian yang sakral atau tertutup tidak dipublikasikan tanpa izin pemangku adat.</li><li><b>Akurasi dan kredit:</b> cek makna dan asal-usul pada narasumber; cantumkan nama pelaku, komunitas, dan sumber.</li><li><b>Tidak merendahkan atau menyalahgunakan:</b> jangan mengubah makna sehingga menyinggung, dan jangan mengklaim karya komunitas sebagai milik sendiri.</li><li><b>Manfaat yang adil:</b> bila ada keuntungan, bagikan secara adil dengan pelaku budaya.</li><li><b>Keamanan data:</b> simpan di lebih dari satu tempat dan lindungi data pribadi narasumber.</li></ul>
+<div class="callout gold"><b class="h">Tugas proyek mini</b><p>Pilih satu unsur budaya di lingkunganmu. Lengkapi lembar rancangan di atas bersama kelompok, lalu mintalah satu kelompok lain meninjau aspek izin dan etikanya. Dokumentasi yang sebenarnya hanya dilakukan dengan izin narasumber dan guru.</p></div>
+
+<h3>Pertanyaan refleksi terpandu</h3>
+<ol><li>Unsur budaya apa di daerahmu yang paling ingin kamu jaga, dan mengapa?</li><li>Siapa yang perlu kamu temui lebih dulu sebelum mendokumentasikannya?</li><li>Apa risiko bila budaya didigitalkan tanpa melibatkan komunitasnya?</li><li>Peran apa yang kamu ambil dalam tim kolaborasi?</li></ol>
+<div class="callout green"><b class="h">Kaitan dengan Adiwiyata</b><p>Banyak kearifan lokal berhubungan dengan lingkungan, misalnya kerajinan dari bahan alami seperti purun, pengelolaan lahan basah, dan gotong royong menjaga kebersihan. Mendigitalkannya membantu kampanye lingkungan sekolah sekaligus melestarikan budaya.</p></div>
+</div>
+
+<div class="card rv" id="kartu"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Kartu istilah</h2></div>
+<p class="small">Ketuk kartu untuk membaliknya. Gunakan tombol untuk berpindah. Tombol <b>Acak</b> mengacak urutan kartu.</p>
+<div class="fc"><button class="fcard" id="fcard" type="button" aria-live="polite"><div class="face front"><div class="hint" id="fcNo"></div><div class="term" id="fcTerm"></div><div class="hint">ketuk untuk melihat artinya</div></div><div class="face back"><div id="fcDef"></div><div class="ex" id="fcEx"></div></div></button></div>
+<div class="fcnav"><button class="btn ghost small" type="button" id="fcPrev">Sebelumnya</button><button class="btn ghost small" type="button" id="fcShuf">Acak</button><button class="btn small" type="button" id="fcNext">Berikutnya</button></div>
+</div>
+
+<!-- RANGKUMAN -->
+<div class="card rv" id="rangkuman"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">Rangkuman inti</h2></div>
+<div class="tablebox"><table class="t"><tr><th></th><th>Konsep digitalisasi budaya</th><th>Contoh budaya digital</th><th>Kolaborasi untuk promosi budaya</th></tr>
+<tr><th>Gagasan</th><td>Mendokumentasikan, menyimpan, dan membagikan budaya dalam bentuk digital bersama komunitasnya</td><td>Koleksi daring, portal warisan budaya, pengakuan UNESCO, karya komunitas dan sekolah</td><td>Rancang unsur budaya, mitra, bentuk digital, izin, publikasi, manfaat, dan evaluasi</td></tr>
+<tr><th>Istilah</th><td>Budaya berwujud dan takbenda, metadata, Society 5.0</td><td>Pelestarian, akses, edukasi, promosi dan ekonomi</td><td>Izin komunitas, apropriasi budaya, manfaat adil</td></tr>
+<tr><th>Konsep BK</th><td>Dekomposisi, abstraksi</td><td>Pengenalan pola</td><td>Algoritma, evaluasi</td></tr></table></div>
+<ul><li><b>Digitalisasi budaya</b> adalah proses mendokumentasikan, menyimpan, mengelola, dan menyebarkan unsur budaya secara digital; <b>tujuannya</b> pelestarian, akses, edukasi, serta promosi dan ekonomi.</li><li><b>Budaya berwujud</b> (benda) dan <b>takbenda</b> (tari, musik, bahasa, tradisi lisan, pengetahuan) memerlukan teknik dokumentasi yang berbeda.</li><li>Pada <b>Society 5.0</b>, teknologi melayani manusia dan komunitas, bukan sebaliknya.</li><li>Contoh: koleksi batik dan wayang di Google Arts & Culture, portal Warisan Budaya Takbenda, serta karya budaya Indonesia di daftar UNESCO.</li><li><b>Kolaborasi</b> yang baik melibatkan komunitas, sekolah, lembaga, dan kreator dengan izin, kredit, dan manfaat yang adil.</li></ul>
+<div class="callout blue"><b class="h">Jembatan ke modul berikutnya</b><p>Setelah memahami cara menjaga dan mempromosikan budaya secara digital, kamu siap membahas <b>hak kekayaan intelektual</b>: bagaimana karya, termasuk karya budaya dan perangkat lunak, dilindungi dan dihargai. Lanjutkan sesuai urutan pada ATP.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-tab="praktik">Lanjut ke Ruang praktik</button></div>
+</div>
+</section>
+<!-- ===================== PRAKTIK ===================== -->
+<section class="pane" id="p-praktik" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Ruang praktik</h2></div>
+<p>Lima kegiatan untuk memahami <b>konsep digitalisasi budaya</b>, mengenali <b>contohnya</b>, dan <b>merancang kolaborasi</b> yang etis. Skenarionya Tim Warisan Kita di Sumatera Selatan. Selesaikan <b>misi</b> atau jawab semua situasi; tanda centang muncul otomatis.</p>
+<nav class="jump" aria-label="Navigasi cepat praktik"><a data-go="lab1">1 Studio Warisan Kita</a><a data-go="lab2">2 Teknik digitalisasi</a><a data-go="lab3">3 Hormati budaya</a><a data-go="lab4">4 Tujuan digitalisasi</a><a data-go="lab5">5 Rancang kolaborasi</a></nav></div>
+
+<!-- LAB 1 -->
+<div class="card lab doc rv" id="lab1"><div class="row"><div class="ttl"><span class="ibub d"><svg class="ic" aria-hidden="true"><use href="#i-slide"/></svg></span><h2 style="margin:0">Praktik 1 · Studio Warisan Kita</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Kamu memimpin Tim Warisan Kita yang mendigitalkan tenun songket milik perajin desa. Pada <b>lima tahap</b>, pilih tindakan yang kamu ambil. Empat meter menunjukkan <b>keaslian</b>, <b>izin dan etika</b>, <b>jangkauan</b>, dan <b>manfaat</b> bagi komunitas. Pilihan boleh diganti kapan saja.</p>
+<div id="stBox"></div>
+<div class="olegrid">
+<div class="mini sheet"><div class="mh">Hasil digitalisasi <span class="st">0–100%</span></div><div id="stMeter" aria-live="polite"></div></div>
+<div class="mini doc"><div class="mh">Catatan studio</div><div id="stVerdict" aria-live="polite"><p class="small">Pilih tindakan pada setiap tahap untuk melihat hasilnya.</p></div></div></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="stRst">Mulai ulang</button></div>
+<div class="labgrid"><div><b>Misi</b><ul class="chal" id="l1Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Jalur “pintas” sering menaikkan <b>jangkauan</b> tetapi menurunkan <b>keaslian</b>, <b>izin</b>, dan <b>manfaat</b> bagi pelaku budaya. Digitalisasi yang baik seimbang dan dikerjakan bersama komunitas.</p></div></div></div>
+</div>
+
+<!-- LAB 2 -->
+<div class="card lab sheet rv" id="lab2"><div class="row"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h2 style="margin:0">Praktik 2 · Teknik digitalisasi apa yang cocok?</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Pilih teknik digitalisasi yang paling cocok untuk setiap kebutuhan. Selesai bila semua situasi terjawab benar.</p>
+<div id="q2Box"></div><div class="row"><b id="q2Score">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="q2Rst">Ulangi</button></div>
+</div>
+
+<!-- LAB 3 -->
+<div class="card lab doc rv" id="lab3"><div class="row"><div class="ttl"><span class="ibub d"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 style="margin:0">Praktik 3 · Hormati budaya dan komunitasnya</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Tentukan sikap yang tepat pada setiap situasi: boleh dengan izin dan kredit, perlu izin komunitas dulu, atau tidak pantas dilakukan.</p>
+<div id="q3Box"></div><div class="row"><b id="q3Score">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="q3Rst">Ulangi</button></div>
+</div>
+
+<!-- LAB 4 -->
+<div class="card lab slide rv" id="lab4"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Praktik 4 · Tujuan digitalisasi budaya</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Setiap kegiatan digitalisasi punya tujuan utama. Tentukan tujuan yang paling menonjol pada setiap kegiatan.</p>
+<div id="q4Box"></div><div class="row"><b id="q4Score">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="q4Rst">Ulangi</button></div>
+</div>
+
+<!-- LAB 5 -->
+<div class="card lab rv" id="lab5"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Praktik 5 · Rancang kolaborasi budaya</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Bagian A: untuk setiap unsur budaya, pilih <b>bentuk digital</b> dan <b>mitra utama</b> yang paling tepat. Bagian B: tinjau rancangan proyek dan tandai bagian yang perlu diperbaiki.</p>
+<h3>A. Pilih bentuk digital dan mitra</h3>
+<div class="seg" id="adSeg" role="group" aria-label="Pilih unsur budaya"></div>
+<div class="fld" style="margin-top:8px"><label>Bentuk digital<select id="adFmt"></select></label><label>Mitra utama<select id="adCh"></select></label></div>
+<div class="dayinfo" id="adInfo" aria-live="polite"><b class="t">Pilih unsur budaya, bentuk digital, dan mitra.</b></div>
+<div class="labgrid"><div><b>Misi bagian A</b><ul class="chal" id="l5Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Tanyakan: <b>bentuk digital apa</b> yang paling menunjukkan keunikan unsur ini, dan <b>siapa</b> yang paling memahami serta berhak memberi izin?</p></div></div></div>
+<h3>B. Tinjau rancangan proyek “Warisan Kita”</h3>
+<p class="small">Rancangan berisi enam butir. Tandai tiap butir: <b>aman dipakai</b> atau <b>perlu diperbaiki</b>.</p>
+<div id="q5Box"></div><div class="row"><b id="q5Score">Benar: 0 / 6</b><button class="btn ghost small" type="button" id="q5Rst">Ulangi</button></div>
+</div>
+</section>
+<!-- ===================== LATIHAN ===================== -->
+<section class="pane" id="p-latihan" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Latihan</h2></div>
+<p>Pilih bentuk soal. Label <b>L1</b> memahami, <b>L2</b> mengaplikasi, <b>L3</b> merefleksi. Jawaban diperiksa setelah seluruh soal pada satu bagian selesai dijawab (tekan <b>Periksa</b>), kecuali soal uraian.</p>
+<div class="seg" id="subSeg" role="group" aria-label="Bentuk soal"></div></div>
+<div class="card sub" id="sub-mcq"><h3 style="margin-top:0">Pilihan ganda</h3><p class="small">Pilih satu jawaban untuk setiap soal, lalu tekan Periksa untuk melihat hasil dan penjelasannya.</p><div id="qb-mcq"></div><div class="btnrow"><button class="btn small" type="button" data-chk="mcq">Periksa</button><button class="btn ghost small" type="button" data-rst="mcq">Ulangi</button><b id="sc-mcq" class="score"></b></div></div>
+<div class="card sub" id="sub-multi" hidden><h3 style="margin-top:0">Pilihan ganda kompleks</h3><p class="small">Pilih <b>semua</b> jawaban yang benar, lalu tekan Periksa.</p><div id="qb-multi"></div><div class="btnrow"><button class="btn small" type="button" data-chk="multi">Periksa</button><button class="btn ghost small" type="button" data-rst="multi">Ulangi</button><b id="sc-multi" class="score"></b></div></div>
+<div class="card sub" id="sub-tf" hidden><h3 style="margin-top:0">Benar atau salah</h3><p class="small">Tentukan apakah setiap pernyataan benar atau salah, lalu tekan Periksa.</p><div id="qb-tf"></div><div class="btnrow"><button class="btn small" type="button" data-chk="tf">Periksa</button><button class="btn ghost small" type="button" data-rst="tf">Ulangi</button><b id="sc-tf" class="score"></b></div></div>
+<div class="card sub" id="sub-match" hidden><h3 style="margin-top:0">Menjodohkan</h3><p class="small">Pasangkan setiap butir dengan pilihan yang sesuai, lalu tekan Periksa.</p><div id="qb-match"></div><div class="btnrow"><button class="btn small" type="button" data-chk="match">Periksa</button><button class="btn ghost small" type="button" data-rst="match">Ulangi</button><b id="sc-match" class="score"></b></div></div>
+<div class="card sub" id="sub-short" hidden><h3 style="margin-top:0">Isian singkat</h3><p class="small">Ketik satu kata atau frasa singkat, lalu tekan Periksa atau Enter.</p><div id="qb-short"></div><div class="btnrow"><button class="btn small" type="button" data-chk="short">Periksa</button><button class="btn ghost small" type="button" data-rst="short">Ulangi</button><b id="sc-short" class="score"></b></div></div>
+<div class="card sub" id="sub-order" hidden><h3 style="margin-top:0">Mengurutkan</h3><p class="small">Susun langkah dengan tombol ▲ ▼, lalu tekan Periksa.</p><div id="qb-order"></div><div class="btnrow"><button class="btn small" type="button" data-chk="order">Periksa</button><button class="btn ghost small" type="button" data-rst="order">Acak ulang</button><b id="sc-order" class="score"></b></div></div>
+<div class="card sub" id="sub-uraian" hidden><h3 style="margin-top:0">Soal uraian (termasuk HOTS)</h3><p class="small">Tulis jawabanmu dulu, baru buka kunci dan rubrik. Centang butir rubrik yang sudah kamu penuhi untuk menilai dirimu.</p><div id="qb-uraian"></div></div>
+<div class="card sub" id="sub-tantang" hidden><h3 style="margin-top:0">Tantangan 90 detik</h3><p class="small">Jawab sebanyak mungkin dari soal acak (pilihan ganda dan benar-salah) sebelum waktu habis.</p><div id="qb-tantang"></div></div>
+</section>
+
+<!-- ===================== REFLEKSI ===================== -->
+<section class="pane" id="p-refleksi" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div>
+<p class="small">Catatan ini tersimpan di perangkatmu saja dan tidak dikirim ke mana pun. Gunakan tombol Unduh bila ingin menyerahkannya kepada guru.</p>
+<h3>Pertanyaan refleksi</h3><div id="refBox"></div>
+<h3>Penilaian diri</h3><div class="rate" id="rateBox"></div>
+<h3>Rencana tindak lanjutku</h3><p class="small">Ketuk komitmen yang akan kamu lakukan.</p><div id="protBox"></div>
+<div class="btnrow"><button class="btn" type="button" id="refSave">Simpan refleksi</button><button class="btn ghost" type="button" id="refDl"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Unduh catatan (.txt)</button></div></div>
+<div class="card rv"><h2>Ringkasan kemajuan</h2><div class="prog" id="progBox"></div>
+<div class="callout green" id="progMsg" style="margin-top:12px"><b class="h">Terus semangat</b><p>Kerjakan kegiatan yang belum selesai, lalu kembali ke sini.</p></div>
+<div class="btnrow"><button class="btn ghost" type="button" id="btnPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Cetak</button><button class="btn ghost" type="button" id="btnReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Ulang dari awal</button></div></div>
+</section>
+
+<!-- ===================== SUMBER ===================== -->
+<section class="pane" id="p-sumber" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div>
+<p class="small">Tautan ditemukan melalui pencarian pada 4–11 Desember 2026 dan dapat berubah. Nomor halaman mengacu pada edisi revisi yang digunakan penyusun; periksa kembali pada buku Anda.</p>
+<h3>Buku dan portal resmi Kemendikdasmen</h3>
+<div class="src">
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_X_Rev.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas X (revisi)</a><small>Bab 3 subbab D “Budaya Baru di Era Informatika”: produksi dan diseminasi konten digital, aspek ekonomi produk informatika, dan Society 5.0 (sekitar hlm. 154–156 dan 181–183; mohon dicek pada buku Anda).</small></div>
+<div class="it"><a href="https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BG_KLS_X_Rev.pdf" target="_blank" rel="noopener">Buku Guru Informatika Kelas X (revisi)</a><small>Panduan khusus Bab 3, alur aktivitas plugged dan unplugged.</small></div>
+<div class="it"><a href="https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Informatika-BS-KLS-X.pdf" target="_blank" rel="noopener">Informatika BS KLS X (Pusat Perbukuan)</a><small>Tautan alternatif Buku Siswa pada situs Pusat Perbukuan.</small></div>
+<div class="it"><a href="https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Informatika-BG-KLS-X.pdf" target="_blank" rel="noopener">Informatika BG KLS X (Pusat Perbukuan)</a><small>Tautan alternatif Buku Guru.</small></div>
+<div class="it"><a href="https://rumah.pendidikan.go.id/ruang/murid" target="_blank" rel="noopener">Rumah Pendidikan · Ruang Murid</a><small>Pintu masuk layanan belajar untuk murid: sumber belajar, latihan soal, buku, dan Belajar.id.</small></div>
+<div class="it"><a href="https://murid.kemendikdasmen.go.id/sumber-belajar" target="_blank" rel="noopener">Sumber Belajar Kemendikdasmen</a><small>Portal pembelajaran digital interaktif untuk semua jenjang.</small></div>
+<div class="it"><a href="https://buku.kemendikdasmen.go.id/katalog" target="_blank" rel="noopener">Katalog Buku Kemendikdasmen</a><small>Buku teks dan nonteks resmi dari Pusat Perbukuan.</small></div>
+<div class="it"><a href="https://belajar.id" target="_blank" rel="noopener">Belajar.id</a><small>Akun belajar terpadu untuk layanan pendidikan digital.</small></div>
+</div>
+<h3>Society 5.0 dan kebudayaan</h3>
+<div class="src">
+<div class="it"><a href="https://www8.cao.go.jp/cstp/english/society5_0/index.html" target="_blank" rel="noopener">Society 5.0 · Cabinet Office, Pemerintah Jepang</a><small>Penjelasan resmi Society 5.0 sebagai masyarakat berpusat pada manusia yang menyatukan ruang siber dan ruang fisik (bahasa Inggris).</small></div>
+<div class="it"><a href="https://peraturan.bpk.go.id/details/37642/uu-no-5-tahun-2017" target="_blank" rel="noopener">UU No. 5 Tahun 2017 tentang Pemajuan Kebudayaan · JDIH BPK</a><small>Dasar hukum pemajuan kebudayaan: objek pemajuan kebudayaan dan langkah pelindungan, pengembangan, pemanfaatan, dan pembinaan.</small></div>
+<div class="it"><a href="https://infopublik.id/kategori/nasional-sosial-budaya/952414/kemkomdigi-dukung-digitalisasi-warisan-budaya-nasional-lewat-gerbang-budaya" target="_blank" rel="noopener">Kemkomdigi dukung digitalisasi warisan budaya nasional lewat Gerbang Budaya · InfoPublik</a><small>Berita tentang dukungan pemerintah pada digitalisasi warisan budaya nasional.</small></div>
+</div>
+<h3>Contoh budaya Indonesia yang telah didigitalisasi</h3>
+<div class="src">
+<div class="it"><a href="https://warisanbudaya.kemdikbud.go.id/?ichunesco" target="_blank" rel="noopener">Portal Warisan Budaya Takbenda Indonesia · daftar karya budaya yang tercatat di UNESCO</a><small>Pangkalan data resmi warisan budaya takbenda Indonesia, termasuk daftar karya yang tercatat di UNESCO.</small></div>
+<div class="it"><a href="https://www.indonesia.travel/de-en/travel-ideas/heritage/amazing-meet-these-12-unesco-intangible-cultural-heritages-from-indonesia" target="_blank" rel="noopener">12 UNESCO Intangible Cultural Heritages from Indonesia · Indonesia.Travel</a><small>Gambaran karya budaya Indonesia dan tahun pencatatannya (bahasa Inggris).</small></div>
+<div class="it"><a href="https://blog.google/intl/id-id/company-news/outreach-initiatives/2020_10_hari-batik-nasional-merayakan-batik/" target="_blank" rel="noopener">Hari Batik Nasional dan koleksi tekstil Indonesia · Google Indonesia</a><small>Penjelasan koleksi lebih dari 1.100 tekstil Indonesia di Google Arts & Culture.</small></div>
+<div class="it"><a href="https://artsandculture.google.com/project/wonders-of-indonesia" target="_blank" rel="noopener">Wonders of Indonesia · Google Arts & Culture</a><small>Jelajah budaya dan alam Indonesia secara virtual.</small></div>
+<div class="it"><a href="https://www.thejakartapost.com/life/2020/05/14/google-arts-culture-creates-special-page-on-indonesian-wayang" target="_blank" rel="noopener">Google Arts & Culture creates special page on Indonesian wayang · The Jakarta Post</a><small>Berita halaman khusus wayang (Mei 2020; bahasa Inggris).</small></div>
+<div class="it"><a href="https://www.detik.com/sumbagsel/budaya/d-7692363/7-kerajinan-khas-sumatera-selatan-mulai-songket-hingga-tikar-purun" target="_blank" rel="noopener">7 Kerajinan Khas Sumatera Selatan, mulai songket hingga tikar purun · detikSumbagsel</a><small>Gambaran kerajinan daerah yang dapat menjadi bahan proyek mini.</small></div>
+</div>
+<h3>Pencarian cepat</h3>
+<div class="search"><input type="search" id="srcQ" placeholder="Cari sumber, misalnya: warisan budaya, UNESCO, batik, buku" aria-label="Cari sumber"><span class="small" id="srcN"></span></div>
+</div>
+</section>
+</main>
+
+<footer class="rv">
+<p>Disusun oleh <b>Parida Indrawati, S.Pd.</b><br>Mata pelajaran Informatika<br>SMA Negeri 2 Tanjung Raja</p>
+</footer>
+</div>
+
+<button id="top" type="button" aria-label="Kembali ke atas"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+/* ===== util ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY="ld9tm26.";
+function sget(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(html){var d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2200)}
+function debounce(f,ms){var t;return function(){var a=arguments,s=this;clearTimeout(t);t=setTimeout(function(){f.apply(s,a)},ms)}}
+
+/* ===== tema ===== */
+function curDark(){var a=document.documentElement.getAttribute("data-theme");if(a)return a==="dark";return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}
+function paintThemeIcon(){var u=$("#thm use");if(u)u.setAttribute("href",curDark()?"#i-sun":"#i-moon")}
+$("#thm").addEventListener("click",function(){var t=curDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("ld9tm26.theme",t)}catch(e){}paintThemeIcon()});
+paintThemeIcon();
+
+/* ===== kemajuan ===== */
+var PROG=[
+ {k:"diag",l:"Diagnostik",g:0},{k:"p1",l:"Paham ITP-1",g:0},{k:"p2",l:"Paham ITP-2",g:0},{k:"p3",l:"Paham ITP-3",g:0},{k:"kartu",l:"Kartu istilah",g:0},
+ {k:"lab1",l:"Praktik 1 · Studio Warisan Kita",g:1},{k:"lab2",l:"Praktik 2 · Teknik digitalisasi",g:1},{k:"lab3",l:"Praktik 3 · Hormati budaya",g:1},{k:"lab4",l:"Praktik 4 · Tujuan digitalisasi",g:1},{k:"lab5",l:"Praktik 5 · Rancang kolaborasi budaya",g:1},
+ {k:"mcq",l:"Pilihan ganda",g:2},{k:"multi",l:"Ganda kompleks",g:2},{k:"tf",l:"Benar-salah",g:2},{k:"match",l:"Menjodohkan",g:2},{k:"short",l:"Isian singkat",g:2},{k:"order",l:"Mengurutkan",g:2},{k:"uraian",l:"Uraian",g:2},{k:"tantang",l:"Tantangan 90 detik",g:2},
+ {k:"refleksi",l:"Refleksi",g:3}];
+var GROUPS=["Memahami","Mengaplikasi (praktik)","Latihan","Merefleksi"];
+var done=sget("done",{});
+function updProg(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  $("#hpTxt").textContent=n+" / "+PROG.length;$("#hpBar").style.width=(n/PROG.length*100)+"%";
+  $$("[data-paham]").forEach(function(b){b.setAttribute("aria-pressed",done["p"+b.dataset.paham]?"true":"false");b.textContent=done["p"+b.dataset.paham]?"Sudah paham ✓":"Saya paham"});
+  ["lab1","lab2","lab3","lab4","lab5"].forEach(function(k){var c=$("#"+k);if(c)c.classList.toggle("isdone",!!done[k])});
+  renderProgress();
+}
+function mark(k,msg){if(done[k])return;done[k]=1;sset("done",done);updProg();toast(msg||"Kemajuan tersimpan ✓")}
+function renderProgress(){
+  var box=$("#progBox");if(!box)return;
+  var h="";
+  GROUPS.forEach(function(g,gi){var items=PROG.filter(function(p){return p.g===gi});var c=items.filter(function(p){return done[p.k]}).length;var pc=Math.round(c/items.length*100);
+    h+='<div class="r"><b>'+g+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+c+'/'+items.length+'</span></div>'});
+  box.innerHTML=h;
+  var n=PROG.filter(function(p){return done[p.k]}).length;var m=$("#progMsg");
+  if(m){var left=PROG.filter(function(p){return !done[p.k]}).map(function(p){return p.l});
+    m.innerHTML=n===PROG.length?'<b class="h">Semua kegiatan selesai</b><p>Hebat! Kamu telah menyelesaikan TM26 dan siap melanjutkan ke modul berikutnya pada ATP.</p>':'<b class="h">Terus semangat ('+n+' dari '+PROG.length+')</b><p>Belum selesai: '+esc(left.slice(0,6).join(", "))+(left.length>6?", dan lainnya":"")+'.</p>'}
+}
+$$("[data-paham]").forEach(function(b){b.addEventListener("click",function(){var k="p"+b.dataset.paham;if(done[k]){delete done[k];sset("done",done);updProg()}else mark(k,"Bagus! ITP-"+b.dataset.paham+" ditandai paham")})});
+
+/* ===== tab dan navigasi ===== */
+var TABS=["diagnostik","materi","praktik","latihan","refleksi","sumber"];
+function showTab(t,noscroll){
+  if(TABS.indexOf(t)<0)t="diagnostik";
+  TABS.forEach(function(n){var p=$("#p-"+n);if(p)p.hidden=(n!==t)});
+  $$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  if(!noscroll){var y=$("nav.tabs").offsetTop;window.scrollTo({top:Math.max(0,y-0),behavior:"smooth"})}
+  if(t==="refleksi")renderProgress();
+  revealAll();
+}
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+$$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+function goTo(id){
+  var e=document.getElementById(id);if(!e)return;
+  var p=e.closest("section.pane");if(p&&p.hidden)showTab(p.id.replace("p-",""),true);
+  setTimeout(function(){e.scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+document.addEventListener("click",function(ev){var a=ev.target.closest("[data-go]");if(a){ev.preventDefault();goTo(a.dataset.go)}});
+document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("a[data-go]")){ev.preventDefault();goTo(ev.target.dataset.go)}});
+$$("a[data-go]").forEach(function(a){a.setAttribute("role","button");a.tabIndex=0});
+
+/* ===== progres baca, kembali ke atas, reveal ===== */
+var topBtn=$("#top");
+window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;$("#rbar").style.width=(m>0?h.scrollTop/m*100:0)+"%";topBtn.classList.toggle("on",h.scrollTop>600)},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var io=null;
+function revealAll(){
+  var els=$$(".rv:not(.in)");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(e){io.observe(e)});
+}
+window.addEventListener("beforeprint",function(){$$(".rv").forEach(function(e){e.classList.add("in")})});
+$("#btnPrint").addEventListener("click",function(){window.print()});
+$("#btnReset").addEventListener("click",function(){
+  if(!window.confirm("Hapus semua kemajuan dan catatan di halaman ini?"))return;
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY)===0&&k!==KEY+"theme")localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+});
+$("#accOpen").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=true})});
+$("#accClose").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=false})});
+
+/* ===== pembangun soal pilihan ganda (dipakai diagnostik, latihan, tantangan) ===== */
+var LETTERS=["A","B","C","D","E"];
+function mcEl(q,i,onAns,opts){
+  opts=opts||{};
+  var d=mk('<div class="q"><div class="qt">'+(opts.noNum?'':(i+1)+'. ')+q.q+(q.lv?'<span class="lv">'+q.lv+'</span>':'')+'</div><div class="ops"></div><div class="fb" aria-live="polite"></div></div>');
+  var ops=$(".ops",d),btns=[];
+  function finish(j){
+    if(d.dataset.ans)return;d.dataset.ans="1";
+    var ok=(j===q.a);d.classList.add(ok?"ok":"no");
+    btns.forEach(function(x,k){x.disabled=true;if(k===q.a)x.classList.add("right");else if(k===j)x.classList.add("wrong")});
+    var fb=$(".fb",d);fb.innerHTML=(opts.survey?'':(ok?'<b>Tepat.</b> ':'<b>Belum tepat.</b> '))+(q.w||"");if(q.w||!opts.survey)fb.classList.add("show");
+    onAns&&onAns(i,j,ok);
+    return ok;
+  }
+  q.o.forEach(function(t,j){
+    var b=mk('<button class="op" type="button"'+(opts.defer?' aria-pressed="false"':'')+'><span class="l">'+LETTERS[j]+'</span><span>'+t+'</span></button>');
+    b.addEventListener("click",function(){
+      if(opts.defer){
+        if(d.dataset.ans)return;
+        btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");d.dataset.sel=String(j);return;
+      }
+      finish(j);
+    });
+    btns.push(b);ops.appendChild(b);
+  });
+  if(opts.defer)d.reveal=function(){return !!finish(+d.dataset.sel)};
+  return d;
+}
+
+
+
+/* ===== diagnostik ===== */
+function rot(q,k){var n=q.o.length,o=new Array(n);q.o.forEach(function(t,j){o[(j+k)%n]=t});var a=Array.isArray(q.a)?q.a.map(function(x){return (x+k)%n}):(q.a<0?q.a:(q.a+k)%n);var r={};for(var p in q)r[p]=q[p];r.o=o;r.a=a;return r}
+var DIAG=[
+ {q:"Proses mendokumentasikan, menyimpan, dan menyebarkan unsur budaya dalam bentuk digital disebut …",o:["Digitalisasi budaya","Privatisasi budaya","Modernisasi gedung","Kompresi suara"],a:0,w:"Itu pengertian digitalisasi budaya. Lihat Materi A.",sec:"itp1"},
+ {q:"Contoh budaya takbenda adalah …",o:["Tari, musik, dan tradisi lisan","Candi","Kain songket yang disimpan di lemari","Keris yang dipajang di museum"],a:0,w:"Budaya takbenda berupa praktik dan ekspresi yang hidup pada pelakunya. Lihat Materi A.",sec:"itp1"},
+ {q:"Contoh budaya Indonesia yang telah didigitalkan dan dapat dijelajahi daring adalah …",o:["Koleksi batik dan wayang di Google Arts & Culture","Tumpukan kain yang disimpan di gudang","Kartu pos lama tanpa catatan","Pertunjukan yang tidak pernah direkam"],a:0,w:"Koleksi batik dan wayang telah ditampilkan secara daring. Lihat Materi B.",sec:"itp2"},
+ {q:"Sebelum memublikasikan rekaman ritual adat, langkah yang paling tepat adalah …",o:["Meminta izin komunitas atau pemangku adat","Langsung mengunggah agar viral","Mengubah makna ritual agar menarik","Menjual rekaman tanpa memberi tahu"],a:0,w:"Budaya dimiliki komunitas; izin harus diminta, terutama untuk hal yang sakral. Lihat Materi C.",sec:"itp3"},
+ {q:"Kolaborasi digital untuk mempromosikan budaya sebaiknya …",o:["Melibatkan komunitas, sekolah, lembaga, dan kreator dengan manfaat yang adil","Dikerjakan sepihak tanpa bertanya pelaku budaya","Hanya mengejar jumlah pengikut","Mengklaim karya komunitas sebagai milik sendiri"],a:0,w:"Kolaborasi yang baik menghargai dan menguntungkan semua pihak. Lihat Materi C.",sec:"itp3"}].map(function(q,i){return rot(q,(i*3+1)%4)});
+var SURV=[
+ {q:"Unsur budaya daerah apa yang paling kamu kenal?",o:["Kain dan kerajinan","Tarian dan musik","Makanan khas","Cerita rakyat dan bahasa"]},
+ {q:"Pernahkah kamu melihat budaya Indonesia di media digital (video, museum virtual, situs)?",o:["Sering","Pernah","Jarang","Belum pernah"]},
+ {q:"Seberapa sering kamu bertanya kepada pelaku budaya sebelum membagikan konten budaya?",o:["Selalu","Kadang-kadang","Jarang","Tidak pernah"]}];
+var diagState=sget("diag",{a:{},s:{}});
+
+function buildDiag(){
+  var box=$("#diagBox");box.innerHTML="";
+  var SECN={itp1:"Materi A (konsep digitalisasi budaya)",itp2:"Materi B (contoh budaya digital)",itp3:"Materi C (merancang kolaborasi budaya)"};
+  function recheck(){
+    var n=Object.keys(diagState.a).length;
+    if(n===DIAG.length){
+      var c=0,miss=[];DIAG.forEach(function(q,i){if(diagState.a[i]===q.a)c++;else if(miss.indexOf(q.sec)<0)miss.push(q.sec)});
+      var r=$("#diagRes");r.className="msg show okk";
+      r.innerHTML="<b>Kamu menjawab benar "+c+" dari "+DIAG.length+".</b> "+(miss.length?'Perkuat bagian: '+miss.map(function(s){return '<a data-go="'+s+'" href="#">'+SECN[s]+'</a>'}).join(", ")+".":"Bekalmu sudah baik. Lanjutkan ke Materi untuk memperdalam.");
+      mark("diag","Diagnostik selesai ✓");
+    }
+  }
+  DIAG.forEach(function(q,i){
+    var e=mcEl(q,i,function(i2,j){diagState.a[i2]=j;sset("diag",diagState);recheck()});
+    box.appendChild(e);
+    if(diagState.a[i]!==undefined){var bs=$$(".op",e);if(bs[diagState.a[i]])bs[diagState.a[i]].click()}
+  });
+  box.appendChild(mk('<h3>Survei awal <small>(tidak dinilai)</small></h3>'));
+  SURV.forEach(function(q,i){
+    var qq={q:q.q,o:q.o,a:-1,lv:"survei"};
+    var e=mcEl(qq,DIAG.length+i,function(i2,j){diagState.s[i]=j;sset("diag",diagState)},{survey:true});
+    box.appendChild(e);
+    var o=$$(".op",e);
+    o.forEach(function(b,j){b.addEventListener("click",function(){b.classList.remove("wrong");b.classList.add("sel");e.classList.remove("no");e.classList.add("ok")})});
+    if(diagState.s[i]!==undefined&&o[diagState.s[i]])o[diagState.s[i]].click();
+  });
+}
+buildDiag();
+$("#diagRst").addEventListener("click",function(){diagState={a:{},s:{}};sset("diag",diagState);$("#diagRes").className="msg";buildDiag();toast("Diagnostik diulang")});
+
+
+/* ===== peta pikiran (SVG) ===== */
+var MM=[
+ {id:"kon",label:"Konsep",c:"var(--doc)",ang:-145,span:[-170,-125],d:"Dasar pengertian digitalisasi budaya.",
+  leaf:[["Digitalisasi budaya","Mendokumentasikan, menyimpan, mengelola, dan menyebarkan unsur budaya dalam bentuk digital bersama komunitasnya."],["Berwujud dan takbenda","Benda seperti kain dan naskah, serta praktik seperti tari, bahasa, dan tradisi lisan."],["Society 5.0","Masyarakat berpusat pada manusia; teknologi dipakai untuk melestarikan identitas dan meningkatkan kesejahteraan."],["Tujuan","Pelestarian, akses, edukasi, serta promosi dan ekonomi."]]},
+ {id:"con",label:"Contoh",c:"var(--sheet)",ang:-35,span:[-55,-10],d:"Budaya Indonesia yang sudah dapat dijelajahi secara digital.",
+  leaf:[["Batik dan wayang daring","Koleksi batik dan tekstil serta halaman wayang di Google Arts & Culture (2020)."],["Portal warisan budaya","Pangkalan data Warisan Budaya Takbenda Indonesia."],["Karya budaya di UNESCO","Contoh: wayang, keris, batik, angklung, tari Saman, noken, pinisi, pencak silat, pantun, gamelan."],["Museum dan perpustakaan","Koleksi museum dan perpustakaan yang dapat diakses daring."]]},
+ {id:"kol",label:"Kolaborasi",c:"var(--slide)",ang:35,span:[10,55],d:"Bekerja bersama untuk menjaga dan mempromosikan budaya.",
+  leaf:[["Komunitas dan pelaku","Pemilik pengetahuan yang memberi izin dan koreksi."],["Sekolah dan murid","Mendokumentasikan, menyunting, dan mengelola kanal."],["Pemerintah dan museum","Pembinaan, arsip, dan pengakuan."],["Kreator dan UMKM","Promosi, desain, dan penjualan yang adil."]]},
+ {id:"eti",label:"Etika",c:"var(--purple)",ang:145,span:[125,170],d:"Menghormati budaya dan komunitasnya.",
+  leaf:[["Izin komunitas","Tanyakan apa yang boleh dipublikasikan; hal sakral tidak diunggah tanpa izin."],["Akurasi dan kredit","Cek makna pada narasumber; cantumkan pelaku dan sumber."],["Hindari apropriasi","Jangan mengklaim atau menyalahgunakan karya komunitas."],["Manfaat bersama","Bagikan manfaat secara adil dengan pelaku budaya."]]}];
+
+function polar(a,rx,ry){var r=a*Math.PI/180;return [400+rx*Math.cos(r),280+ry*Math.sin(r)]}
+function buildMM(){
+  var svg=$("#mmSvg"),h="",nodes={};
+  var rootInfo="Digitalisasi budaya adalah proses mendokumentasikan, menyimpan, dan menyebarkan unsur budaya secara digital bersama komunitas pemiliknya. Pada Society 5.0, teknologi melayani manusia: melestarikan identitas, memperluas akses, dan menumbuhkan ekonomi kreatif, dengan izin dan manfaat yang adil.";
+  nodes.root={t:"Digitalisasi budaya Indonesia",d:rootInfo};
+  var lines="",nds="";
+  MM.forEach(function(b){
+    var mp=polar(b.ang,175,125);
+    var steps=b.leaf.length,a0=b.span[0],a1=b.span[1];
+    b.leaf.forEach(function(lf,i){
+      var a=a0+(a1-a0)*i/(steps-1);var p=polar(a,330,240);
+      var w=lf[0].length*6.4+22;var x=Math.max(w/2+6,Math.min(800-w/2-6,p[0])),y=p[1];
+      var id=b.id+i;nodes[id]={t:lf[0],d:lf[1],br:b.id};
+      lines+='<path class="ln" data-br="'+b.id+'" d="M'+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+' Q'+((mp[0]+x)/2).toFixed(1)+' '+((mp[1]+y)/2-8).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'" style="stroke:'+b.c+'"/>';
+      nds+='<g class="nd leaf" data-id="'+id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(lf[0])+'"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-13)+'" width="'+w.toFixed(1)+'" height="26" rx="13" style="stroke:'+b.c+'"/><text x="'+x.toFixed(1)+'" y="'+(y+4.5)+'">'+esc(lf[0])+'</text></g>';
+    });
+    nodes[b.id]={t:b.label,d:b.d,br:b.id};
+    lines='<path class="ln" data-br="'+b.id+'" d="M400 280 Q'+((400+mp[0])/2).toFixed(1)+' '+((280+mp[1])/2).toFixed(1)+' '+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+'" style="stroke:'+b.c+';stroke-width:4"/>'+lines;
+    nds+='<g class="nd main" data-id="'+b.id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(b.label)+'" style="--c:'+b.c+'"><rect x="'+(mp[0]-78).toFixed(1)+'" y="'+(mp[1]-19).toFixed(1)+'" width="156" height="38" rx="19"/><text x="'+mp[0].toFixed(1)+'" y="'+(mp[1]+5).toFixed(1)+'">'+esc(b.label)+'</text></g>';
+  });
+  h=lines+'<g class="nd root" data-id="root" tabindex="0" role="button" aria-label="Digitalisasi budaya Indonesia"><circle cx="400" cy="280" r="60"/><text x="400" y="274">Budaya</text><text x="400" y="292">digital</text></g>'+nds;
+  svg.innerHTML=h;
+  function sel(id){
+    var n=nodes[id];
+    $$(".nd",svg).forEach(function(g){g.classList.toggle("on",g.dataset.id===id);});
+    var br=n.br;
+    $$(".ln",svg).forEach(function(l){l.classList.toggle("dim",!!br&&l.dataset.br!==br)});
+    $$(".nd.leaf,.nd.main",svg).forEach(function(g){g.classList.toggle("dim",!!br&&g.dataset.br!==br)});
+    if(!br){$$(".ln,.nd",svg).forEach(function(g){g.classList.remove("dim")})}
+    $("#mmInfo").innerHTML='<b class="t">'+esc(n.t)+'</b><br>'+esc(n.d);
+  }
+  $$(".nd",svg).forEach(function(g){
+    g.addEventListener("click",function(){sel(g.dataset.id)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g.dataset.id)}});
+  });
+}
+buildMM();
+
+/* ===== anatomi kotak dialog ===== */
+function R(x,y,w,h,c,st){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+(c||"")+'"'+(st?' style="'+st+'"':"")+'/>'}
+function T(x,y,t,c){return '<text x="'+x+'" y="'+y+'" class="wtx '+(c||"")+'">'+esc(t)+'</text>'}
+function L(x1,y1,x2,y2,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||"wln")+'"/>'}
+function frame(color,title,tabs){
+  var s=R(8,6,584,318,"wbg","rx:12")+'<path d="M8 34V18a12 12 0 0 1 12-12h560a12 12 0 0 1 12 12v16z" style="fill:'+color+'"/>'+T(22,25,title,"w");
+  s+='<circle cx="540" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="558" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="576" cy="20" r="5" fill="#fff" opacity=".5"/>';
+  s+=R(8,34,584,24,"wtab");
+  var x=16;tabs.forEach(function(t,i){var w=t.length*6.4+18;if(i===0)s+=R(x-4,36,w,22,"wrib","rx:5");s+=T(x+4,50,t,i===0?"":"g");x+=w+4});
+  return s;
+}
+function HS(id,n,x,y,w,h,label,bx,by){
+  var cx=(bx!==undefined)?bx:x+w-10,cy=(by!==undefined)?by:(h>26?y+h-10:y+h/2);
+  return '<g class="hs" data-id="'+id+'" tabindex="0" role="button" aria-label="'+n+'. '+esc(label)+'"><rect class="hit" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/><circle class="bdg" cx="'+cx+'" cy="'+cy+'" r="8"/><text class="bdgt" x="'+cx+'" y="'+(cy+4)+'">'+n+'</text></g>';
+}
+function dlgFrame(color,title){
+  var s=R(8,6,584,318,"wgray","rx:12")+R(56,14,488,304,"wbg","rx:8");
+  s+='<path d="M56 42V22a8 8 0 0 1 8-8h472a8 8 0 0 1 8 8v20z" style="fill:'+color+'"/>'+T(70,33,title,"w")+T(522,33,"✕","w");
+  return s;
+}
+function radio(x,y,on){return '<circle cx="'+x+'" cy="'+y+'" r="7" class="cell"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="3.5" style="fill:var(--accent)"/>':"")}
+function chk(x,y,on){return R(x-7,y-7,14,14,"cell","rx:2")+(on?'<path d="M'+(x-4)+' '+y+'l3 3 5-6" fill="none" stroke="var(--good)" stroke-width="2.5"/>':"")}
+
+
+/* ===== kartu istilah ===== */
+var CARDS=[["Budaya", "Hasil cipta, rasa, dan karsa masyarakat yang diwariskan: benda, seni, bahasa, tradisi, dan pengetahuan.", "Contoh: songket, tari, pantun, dan gotong royong."],
+["Budaya berwujud", "Unsur budaya berupa benda yang dapat dilihat dan disentuh.", "Contoh: kain songket, keris, naskah kuno, candi."],
+["Budaya takbenda", "Praktik, pengetahuan, dan ekspresi budaya yang hidup pada pelakunya.", "Contoh: tari, gamelan, pantun, cerita rakyat, kuliner."],
+["Digitalisasi budaya", "Proses mendokumentasikan, menyimpan, mengelola, dan menyebarkan unsur budaya dalam bentuk digital.", "Contoh: memindai naskah dan merekam tutur maestro."],
+["Society 5.0", "Masyarakat berpusat pada manusia yang menyatukan dunia siber dan dunia fisik serta menyeimbangkan kemajuan ekonomi dengan penyelesaian masalah sosial.", "Contoh: teknologi dipakai agar perajin lebih sejahtera."],
+["Dokumentasi", "Pencatatan unsur budaya lewat foto, video, audio, dan tulisan.", "Contoh: merekam proses menenun beserta wawancara perajin."],
+["Metadata", "Keterangan tentang berkas: judul, pembuat, tempat, tahun, makna, dan lisensi.", "Contoh: nama motif, asal daerah, nama perajin."],
+["Cadangan (backup)", "Salinan data di tempat lain agar tidak hilang bila satu tempat rusak.", "Contoh: menyimpan foto di dua perangkat berbeda."],
+["Kurasi", "Memilih, menata, dan menjelaskan koleksi agar mudah dipahami.", "Contoh: menyusun 20 foto terbaik beserta ceritanya."],
+["Museum virtual", "Museum yang dapat dijelajahi lewat internet, misalnya dengan foto resolusi tinggi atau tur 360°.", "Contoh: koleksi tekstil Indonesia di Google Arts & Culture."],
+["Warisan Budaya Takbenda (WBTb)", "Karya budaya takbenda yang ditetapkan dan didata oleh pemerintah.", "Contoh: portal Warisan Budaya Takbenda Indonesia."],
+["UNESCO", "Badan PBB yang mencatat warisan budaya takbenda dunia.", "Contoh: wayang, batik, angklung, dan gamelan tercatat."],
+["Komunitas pendukung budaya", "Kelompok masyarakat pemilik dan pelaku suatu unsur budaya.", "Contoh: perajin songket dan sanggar tari."],
+["Persetujuan (izin)", "Kesediaan komunitas atau narasumber untuk didokumentasikan dan dipublikasikan.", "Contoh: perajin menyetujui foto dan namanya dicantumkan."],
+["Apropriasi budaya", "Mengambil atau memakai unsur budaya suatu komunitas secara tidak pantas, misalnya mengklaim atau merendahkannya.", "Contoh: menjual motif komunitas sebagai karya sendiri."],
+["Pemajuan kebudayaan", "Upaya meningkatkan ketahanan budaya melalui pelindungan, pengembangan, pemanfaatan, dan pembinaan (UU No. 5 Tahun 2017).", "Contoh: program pembinaan sanggar dan perajin."],
+["Kolaborasi budaya digital", "Kerja sama komunitas, sekolah, lembaga, dan kreator untuk menjaga dan mempromosikan budaya secara digital.", "Contoh: katalog daring perajin yang dibuat bersama murid."],
+["Ekonomi kreatif", "Kegiatan ekonomi yang bersumber dari kreativitas dan budaya.", "Contoh: UMKM kerajinan yang memasarkan produknya daring."]];
+
+var fcOrder=CARDS.map(function(c,i){return i}),fcI=0,fcSeen={};
+function paintCard(){
+  var c=CARDS[fcOrder[fcI]];
+  $("#fcard").classList.remove("flip");
+  $("#fcNo").textContent="Kartu "+(fcI+1)+" dari "+CARDS.length;
+  $("#fcTerm").textContent=c[0];$("#fcDef").textContent=c[1];$("#fcEx").textContent=c[2];
+  fcSeen[fcOrder[fcI]]=1;if(Object.keys(fcSeen).length>=CARDS.length)mark("kartu","Semua kartu istilah sudah dibuka ✓");
+}
+$("#fcard").addEventListener("click",function(){this.classList.toggle("flip")});
+$("#fcNext").addEventListener("click",function(){fcI=(fcI+1)%CARDS.length;paintCard()});
+$("#fcPrev").addEventListener("click",function(){fcI=(fcI-1+CARDS.length)%CARDS.length;paintCard()});
+$("#fcShuf").addEventListener("click",function(){fcOrder=shuffle(fcOrder);fcI=0;paintCard();toast("Kartu diacak")});
+paintCard();
+
+/* ===== penjelajah tahap digitalisasi dan karya budaya UNESCO ===== */
+var RSINFO=[
+["1 Identifikasi dan izin","Tentukan unsur budaya yang akan didigitalkan, temui komunitas dan pemangku adat, jelaskan tujuan, dan sepakati apa yang boleh didokumentasikan dan dipublikasikan. Tanpa izin, digitalisasi dapat melukai komunitas."],
+["2 Dokumentasi","Rekam dengan foto, video, audio, dan tulisan. Gunakan teknik yang sesuai: pindai untuk naskah dan kain, rekaman untuk tari dan musik, 3D untuk benda yang ingin dilihat dari berbagai sisi. Catat konteks dan nama pelaku."],
+["3 Simpan dan metadata","Beri nama berkas yang jelas, tulis metadata (judul, pembuat, tempat, tahun, makna, lisensi), dan simpan di lebih dari satu tempat. Berkas tanpa keterangan mudah hilang maknanya."],
+["4 Kurasi dan publikasi","Pilih dan susun koleksi, cek ulang makna dengan narasumber, lalu publikasikan di saluran yang sesuai. Cantumkan nama pelaku, komunitas, sumber, dan lisensi yang disepakati."],
+["5 Manfaat dan umpan balik","Pakai hasilnya untuk edukasi dan promosi, hubungkan dengan UMKM atau sanggar, terima koreksi komunitas, dan perbarui. Digitalisasi adalah proses berkelanjutan."]];
+(function(){
+  function sel(i){$$(".stn").forEach(function(g){g.classList.toggle("on",+g.dataset.s===i)});$("#rsInfo").innerHTML='<b class="t">'+esc(RSINFO[i][0])+'</b><br>'+esc(RSINFO[i][1])}
+  $$(".stn").forEach(function(g){g.addEventListener("click",function(){sel(+g.dataset.s)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(+g.dataset.s)}})});
+})();
+var CHAN=[
+ {n:"Semua",c:"*"},
+ {n:"Seni pertunjukan dan musik",c:"a"},
+ {n:"Kerajinan dan pengetahuan tradisional",c:"b"},
+ {n:"Tradisi lisan dan bela diri",c:"c"}];
+var ICH=[
+ ["Wayang","2008","a","Banyak daerah","Rekaman pertunjukan utuh, katalog tokoh, dan bahan ajar cerita"],
+ ["Keris","2008","b","Banyak daerah","Foto beresolusi tinggi dan model 3D bilah, disertai penjelasan makna dari empu"],
+ ["Batik","2009","b","Banyak daerah","Koleksi motif dengan makna dan asal daerah; katalog perajin"],
+ ["Angklung","2010","a","Jawa Barat","Rekaman permainan, panduan memainkan, dan kuis nada"],
+ ["Tari Saman","2011","a","Aceh","Video tari dengan keterangan gerak dan syair, atas izin sanggar"],
+ ["Noken","2012","b","Papua","Dokumentasi proses menganyam dan wawancara pembuat"],
+ ["Pinisi","2017","b","Sulawesi Selatan","Foto dan video pembuatan perahu serta pengetahuan pelayaran"],
+ ["Pencak silat","2019","c","Banyak daerah","Rekaman jurus, sejarah perguruan, dan etika bela diri"],
+ ["Pantun","2020","c","Melayu (Indonesia dan Malaysia)","Rekaman lisan, kumpulan teks, dan permainan menyusun pantun"],
+ ["Gamelan","2021","a","Jawa dan Bali","Rekaman ansambel, penjelasan alat, dan bahan belajar"]];
+(function(){
+  var seg=$("#chSeg");
+  function show(k){var c=CHAN[k].c,rows=ICH.filter(function(r){return c==="*"||r[2]===c});
+    $("#chTab").innerHTML='<tr><th>Karya budaya</th><th>Tahun</th><th>Asal</th><th>Gagasan bentuk digital</th></tr>'+rows.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'}).join("");
+    $("#chInfo").innerHTML='<b class="t">Ditampilkan:</b> '+rows.length+' karya. Tahun adalah tahun pencatatan pada daftar UNESCO; bentuk digital hanyalah gagasan latihan.';
+    $$("#chSeg button").forEach(function(b,j){b.setAttribute("aria-pressed",j===k?"true":"false")})}
+  CHAN.forEach(function(s,k){var b=mk('<button type="button" aria-pressed="'+(k===0)+'">'+esc(s.n)+'</button>');b.addEventListener("click",function(){show(k)});seg.appendChild(b)});
+  show(0);
+})();
+
+
+/* ===== util praktik ===== */
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function chalRender(ul,items){ul.innerHTML=items.map(function(i){return '<li'+(i.b?' class="bonus"':'')+'><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tx">'+i.t+'</span></li>'}).join("")}
+function chalSet(ul,flags){var seen=ul._seen||(ul._seen=[]);$$("li",ul).forEach(function(li,k){var f=!!flags[k];li.classList.toggle("done",f);if(f&&!seen[k]){seen[k]=1;if(ul._ready)toast("Misi tercapai ✓")}if(!f)seen[k]=0});ul._ready=true}
+var LAY=["Pelestarian","Akses","Edukasi","Promosi dan ekonomi","Budaya berwujud","Budaya takbenda"];
+function setMsg(el,t,ok){el.className="msg show"+(ok?" okk":"");el.innerHTML=t}
+
+/* ===== Praktik 1: Studio Warisan Kita ===== */
+var STG=[
+ {n:"Tahap 1 · Identifikasi dan izin",o:[
+  ["Langsung memotret koleksi perajin tanpa bertanya, diumumkan belakangan",[8,2,17,6],1],
+  ["Menemui perajin dan tokoh adat, menjelaskan tujuan, dan menyepakati apa yang boleh dipublikasikan",[16,20,15,16],0],
+  ["Hanya menyalin foto dan tulisan dari situs lain",[4,3,14,5],1]]},
+ {n:"Tahap 2 · Dokumentasi",o:[
+  ["Memotret buram sekali jepret tanpa catatan",[5,8,10,5],0],
+  ["Foto dan video beresolusi baik serta wawancara perajin; mencatat nama motif, makna, asal, dan pembuatnya",[20,18,15,18],0],
+  ["Menulis makna motif berdasarkan dugaan sendiri agar cepat selesai",[4,8,17,6],1]]},
+ {n:"Tahap 3 · Simpan dan metadata",o:[
+  ["Menyimpan di satu flash disk tanpa nama berkas yang jelas",[8,10,6,4],0],
+  ["Memberi nama berkas dan metadata (judul, tanggal, lokasi, pembuat, lisensi) dan menyimpan di dua tempat",[18,18,13,18],0],
+  ["Menyimpan hanya di grup pesan",[8,10,14,6],1]]},
+ {n:"Tahap 4 · Kurasi dan publikasi",o:[
+  ["Mengunggah semua, termasuk upacara sakral, tanpa izin agar menarik",[10,2,20,10],1],
+  ["Memublikasikan yang disetujui, mencantumkan nama perajin dan komunitas, serta memilih lisensi yang disepakati",[16,18,17,18],0],
+  ["Menjual foto kepada pihak lain tanpa membagi hasil dengan perajin",[8,3,14,8],1]]},
+ {n:"Tahap 5 · Manfaat dan umpan balik",o:[
+  ["Berhenti setelah mengunggah",[8,10,6,6],0],
+  ["Menautkan ke kontak perajin, membuat bahan ajar dan kuis, serta menerima koreksi komunitas",[18,18,15,20],0],
+  ["Mengubah motif dengan filter lalu mengklaimnya sebagai motif asli",[2,3,18,6],1]]}];
+var STM=["Keaslian","Izin dan etika","Jangkauan","Manfaat"],STC=["#9CC8F2","#9EDDB4","#F2DA8C","#D2B5EE"];
+var stPick=[-1,-1,-1,-1,-1],f1=[false,false,false],m1Ul=$("#l1Chal");
+chalRender(m1Ul,[{t:"Pilih tindakan pada kelima tahap."},{t:"Capai keaslian, izin dan etika, jangkauan, dan manfaat sekaligus minimal 70%."},{t:"Bonus: ambil jalur “pintas” (minimal 3 pilihan berisiko), lalu bandingkan hasilnya dengan jalur seimbang.",b:1}]);
+function stCalc(){var m=[0,0,0,0],risk=0,n=0;stPick.forEach(function(p,i){if(p>=0){n++;var o=STG[i].o[p];for(var k=0;k<4;k++)m[k]+=o[1][k];risk+=o[2]}});return{m:m,risk:risk,n:n}}
+function stPaint(){
+  var r=stCalc();
+  $("#stMeter").innerHTML=STM.map(function(nm,k){var p=r.m[k];return '<div class="rmbar"><span class="nm">'+nm+'</span><span class="bar"><i style="width:'+p+'%;background:'+STC[k]+'"></i></span><b>'+p+'%</b></div>'}).join("");
+  var all=r.n===STG.length,bal=all&&r.m.every(function(v){return v>=70}),v;
+  if(!all)v='<p class="small">Tahap terisi: <b>'+r.n+' / '+STG.length+'</b>. Pilih tindakan pada setiap tahap.</p>';
+  else if(bal)v='<p><b>Digitalisasi seimbang.</b> Asli, berizin, menjangkau banyak orang, dan bermanfaat bagi komunitas. Inilah digitalisasi budaya yang menghormati komunitas dan memberi manfaat.</p>';
+  else if(r.risk>=3)v='<p><b>Jalur pintas.</b> Jangkauan bisa tinggi'+(r.m[2]>=70?" ("+r.m[2]+"%)":"")+', tetapi keaslian, izin, atau manfaat bagi komunitas tertinggal. Digitalisasi seperti ini berisiko salah makna, melukai komunitas, atau merugikan pelaku budaya.</p>';
+  else v='<p><b>Hampir seimbang.</b> Ada meter di bawah 70%. Coba ganti tindakan yang masih berisiko atau kurang tepat sasaran.</p>';
+  $("#stVerdict").innerHTML=v;
+  f1[0]=all;f1[1]=bal;f1[2]=all&&r.risk>=3;
+  chalSet(m1Ul,f1);if(f1[0]&&f1[1])mark("lab1","Praktik 1 selesai ✓");
+}
+(function(){var box=$("#stBox");
+  STG.forEach(function(s,i){
+    var sc=mk('<div class="sc"><div class="tx">'+esc(s.n)+'</div><div class="bt" style="flex-direction:column"></div><div class="why"></div></div>');
+    s.o.forEach(function(o,k){var b=mk('<button type="button" aria-pressed="false" style="justify-content:flex-start;text-align:left;flex:none;width:100%;padding:6px 10px">'+esc(o[0])+'</button>');
+      b.addEventListener("click",function(){stPick[i]=k;$$(".bt button",sc).forEach(function(x,j){var on=j===k;x.setAttribute("aria-pressed",on?"true":"false");x.style.borderColor=on?"var(--blue)":"";x.style.background=on?"var(--t-blue)":""});stPaint()});
+      $(".bt",sc).appendChild(b)});
+    box.appendChild(sc)});
+})();
+$("#stRst").addEventListener("click",function(){stPick=[-1,-1,-1,-1,-1];$$("#stBox .bt button").forEach(function(x){x.setAttribute("aria-pressed","false");x.style.borderColor="";x.style.background=""});stPaint()});
+stPaint();
+
+/* ===== pembuat latihan pilihan (praktik 2-5) ===== */
+function qlab(c){
+  var box=$(c.box),ok={},err=0;
+  function paint(){var n=Object.keys(ok).length;$(c.score).textContent="Benar: "+n+" / "+c.items.length+" · salah: "+err}
+  function build(){
+    box.innerHTML="";ok={};err=0;
+    c.items.forEach(function(t,i){
+      var sc=mk('<div class="sc"><div class="tx">'+(i+1)+". "+esc(t.t)+'</div>'+(t.x||"")+'<div class="bt"></div><div class="why"></div></div>');
+      (t.o||c.o).forEach(function(nm,k){
+        var b=mk('<button type="button">'+esc(nm)+'</button>');
+        b.addEventListener("click",function(){
+          if(ok[i])return;var why=$(".why",sc);
+          if(k===t.a){ok[i]=1;sc.classList.remove("no");sc.classList.add("ok");b.classList.add("right");$$(".bt button",sc).forEach(function(x){x.disabled=true});why.innerHTML="<b>Tepat.</b> "+esc(t.w)}
+          else{err++;sc.classList.add("no");b.classList.add("wrong");b.disabled=true;why.innerHTML="<b>Belum tepat.</b> "+esc(c.hint)}
+          paint();
+          if(Object.keys(ok).length===c.items.length){if(c.key)mark(c.key,c.done);if(c.cb)c.cb();toast(err===0?"Sempurna, tanpa salah ✓":"Selesai ✓")}
+        });
+        $(".bt",sc).appendChild(b);
+      });
+      box.appendChild(sc);
+    });
+    paint();
+  }
+  $(c.rst).addEventListener("click",build);build();
+}
+
+/* ===== Praktik 2: teknik digitalisasi ===== */
+qlab({box:"#q2Box",score:"#q2Score",rst:"#q2Rst",key:"lab2",done:"Praktik 2 selesai ✓",
+ o:["Foto atau pindai resolusi tinggi","Rekaman audio dan video","Model 3D atau tur 360°","Teks digital dan pangkalan data"],
+ hint:"Tanyakan: apakah objeknya benda datar, pertunjukan yang bergerak dan bersuara, benda yang dilihat dari banyak sisi, atau keterangan yang perlu disimpan dan dicari?",
+ items:[
+  {t:"Pertunjukan tari lengkap dengan iringan gamelan.",a:1,w:"Gerak dan bunyi paling baik direkam dengan audio dan video."},
+  {t:"Katalog motif tenun beserta makna dan asal daerahnya yang ingin dapat dicari.",a:3,w:"Informasi yang perlu dicari dan disaring disimpan sebagai teks dalam pangkalan data."},
+  {t:"Naskah kuno beraksara daerah yang rapuh.",a:0,w:"Naskah dipindai atau difoto beresolusi tinggi agar tulisan terbaca dan aslinya tidak disentuh berulang."},
+  {t:"Candi atau arca yang ingin dijelajahi dari berbagai sudut.",a:2,w:"Objek tiga dimensi cocok dibuat model 3D atau tur 360°."},
+  {t:"Metadata koleksi: nama, asal, tahun, pembuat, dan lisensi.",a:3,w:"Metadata ditulis sebagai teks terstruktur pada pangkalan data."},
+  {t:"Wawancara perajin tentang cara membuat tenun.",a:1,w:"Penuturan lisan direkam dengan audio atau video."},
+  {t:"Artefak museum yang akan dipamerkan dalam museum virtual dan dapat diputar 360°.",a:2,w:"Putar 360° dibuat dari model 3D atau rangkaian foto dari banyak sisi."},
+  {t:"Kain songket yang detail benangnya ingin terlihat jelas.",a:0,w:"Detail kain didokumentasikan dengan foto atau pindai beresolusi tinggi."}]});
+
+/* ===== Praktik 3: hormati budaya ===== */
+qlab({box:"#q3Box",score:"#q3Score",rst:"#q3Rst",key:"lab3",done:"Praktik 3 selesai ✓",
+ o:["Boleh, dengan izin dan kredit","Perlu izin komunitas atau pemangku adat dulu","Tidak pantas dilakukan"],
+ hint:"Ingat: budaya dimiliki komunitas. Hal sakral dan pengetahuan tradisional perlu izin; merendahkan atau mengklaim karya komunitas tidak pantas.",
+ items:[
+  {t:"Mengunggah rekaman ritual adat yang disakralkan karena penasaran.",a:1,w:"Ritual sakral hanya boleh didokumentasikan dan dipublikasikan atas izin pemangku adat."},
+  {t:"Mengubah makna lagu daerah menjadi lelucon yang merendahkan.",a:2,w:"Merendahkan budaya tidak pantas dan melukai komunitas."},
+  {t:"Merekam latihan tari sanggar untuk kanal sekolah setelah pelatih dan penari setuju.",a:0,w:"Ada izin dan kredit kepada sanggar; ini praktik yang baik."},
+  {t:"Mendokumentasikan pengetahuan pengobatan tradisional sebuah desa untuk dipublikasikan.",a:1,w:"Pengetahuan tradisional milik komunitas; izin dan kesepakatan manfaat diperlukan."},
+  {t:"Menyalin motif tenun sebuah komunitas lalu menjual produknya sebagai “karya orisinal saya”.",a:2,w:"Itu apropriasi dan klaim palsu; tidak pantas dan merugikan komunitas."},
+  {t:"Memotret perajin di tempat kerjanya untuk katalog dan menulis nama mereka pada keterangan, setelah meminta izin.",a:0,w:"Ada izin, kredit, dan manfaat bagi perajin."},
+  {t:"Memakai simbol sakral sebuah suku sebagai hiasan pesta tanpa bertanya makna dan aturan pemakaiannya.",a:1,w:"Perlu bertanya kepada komunitas apakah dan bagaimana simbol itu boleh dipakai."},
+  {t:"Mengutip cerita rakyat dari buku dengan menyebut penulis dan sumbernya untuk bahan ajar.",a:0,w:"Kutipan dengan sumber yang jelas wajar dilakukan."}]});
+
+/* ===== Praktik 4: tujuan digitalisasi ===== */
+qlab({box:"#q4Box",score:"#q4Score",rst:"#q4Rst",key:"lab4",done:"Praktik 4 selesai ✓",
+ o:["Pelestarian","Akses","Edukasi","Promosi dan ekonomi"],
+ hint:"Pelestarian = menjaga agar tidak hilang; akses = mudah dijangkau; edukasi = bahan belajar; promosi dan ekonomi = dikenal dan memberi penghasilan.",
+ items:[
+  {t:"Katalog daring perajin yang dilengkapi tautan pemesanan.",a:3,w:"Mengenalkan produk dan membuka peluang ekonomi bagi perajin."},
+  {t:"Menyimpan salinan naskah di dua server agar aman bila naskah asli rusak.",a:0,w:"Menjaga agar tidak hilang adalah pelestarian."},
+  {t:"Kuis dan bahan ajar tentang motif tradisional untuk kelas.",a:2,w:"Itu bahan belajar, yaitu edukasi."},
+  {t:"Siapa pun di luar daerah dapat menjelajahi koleksi tenun lewat internet.",a:1,w:"Memudahkan banyak orang menjangkau koleksi adalah akses."},
+  {t:"Merekam tutur seorang maestro lanjut usia sebelum pengetahuannya hilang.",a:0,w:"Mengabadikan pengetahuan yang terancam hilang adalah pelestarian."},
+  {t:"Konten wisata budaya yang memicu kunjungan dan pembelian suvenir lokal.",a:3,w:"Mendorong kunjungan dan penjualan adalah promosi dan ekonomi."},
+  {t:"Museum virtual 360° yang dapat dibuka dari ponsel di pelosok.",a:1,w:"Menjangkau orang yang jauh atau terbatas adalah akses."},
+  {t:"Podcast “Cerita dari Kampung” yang dipakai guru di kelas.",a:2,w:"Dipakai sebagai sumber belajar, yaitu edukasi."}]});
+
+/* ===== Praktik 5: rancang kolaborasi budaya ===== */
+var AUD=[
+ {n:"Tari tradisional",f:[2,0,1,1],c:[2,0,1]},
+ {n:"Tenun songket",f:[1,2,0,1],c:[0,2,1]},
+ {n:"Cerita rakyat dan bahasa daerah",f:[0,0,2,1],c:[0,0,2]}];
+var FMT=["Video dokumenter pertunjukan","Katalog foto dan toko daring","Podcast dan teks cerita","Kuis dan permainan interaktif"],CHS=["Sanggar seni dan pelatih tari","Perajin dan koperasi tenun","Tokoh adat dan penutur cerita"];
+var AWHY={
+ f:["Bentuk ini kurang menonjolkan keunikan unsur ini.","Bentuk ini bisa dipakai, tetapi ada yang lebih menonjolkan keunikannya.","Bentuk ini sangat menonjolkan keunikan unsur ini."],
+ c:["Mitra ini kurang memahami atau berhak atas unsur ini.","Mitra ini membantu, tetapi bukan yang paling memahami unsur ini.","Mitra ini adalah pemilik pengetahuan dan paling tepat memberi izin."]};
+var adI=0,adOk=[false,false,false],m5Ul=$("#l5Chal"),partB=false;
+chalRender(m5Ul,AUD.map(function(a){return {t:"Temukan bentuk digital dan mitra yang tepat untuk <b>"+esc(a.n)+"</b>."}}));
+function chk5(){if(adOk.every(Boolean)&&partB)mark("lab5","Praktik 5 selesai ✓")}
+function adPaint(){
+  var a=AUD[adI],fi=+$("#adFmt").value,ci=+$("#adCh").value,fs=a.f[fi],cs=a.c[ci];
+  var tepat=fs===2&&cs===2;
+  $("#adInfo").innerHTML='<b class="t">'+(tepat?"Tepat sasaran ✓":"Belum tepat")+'</b><br><b>Bentuk digital:</b> '+esc(AWHY.f[fs])+'<br><b>Mitra:</b> '+esc(AWHY.c[cs])+(tepat?"":"<br><small>Coba ubah salah satunya.</small>");
+  if(tepat){adOk[adI]=true}
+  chalSet(m5Ul,adOk);chk5();
+}
+(function(){
+  var seg=$("#adSeg");
+  $("#adFmt").innerHTML=FMT.map(function(f,i){return '<option value="'+i+'">'+esc(f)+'</option>'}).join("");
+  $("#adCh").innerHTML=CHS.map(function(f,i){return '<option value="'+i+'">'+esc(f)+'</option>'}).join("");
+  AUD.forEach(function(a,k){var b=mk('<button type="button" aria-pressed="'+(k===0)+'">'+esc(a.n)+'</button>');b.addEventListener("click",function(){adI=k;$$("#adSeg button").forEach(function(x,j){x.setAttribute("aria-pressed",j===k?"true":"false")});adPaint()});seg.appendChild(b)});
+  $("#adFmt").addEventListener("change",adPaint);$("#adCh").addEventListener("change",adPaint);
+  adPaint();
+})();
+qlab({box:"#q5Box",score:"#q5Score",rst:"#q5Rst",cb:function(){partB=true;chk5()},
+ hint:"Tanyakan: sudahkah ada izin komunitas, kredit, penyimpanan yang aman, dan manfaat yang adil bagi pelaku budaya?",
+ items:[
+  {t:"Narasumber diwawancarai setelah menyatakan setuju dan namanya dicantumkan.",o:["Aman dipakai","Perlu diperbaiki"],a:0,w:"Ada persetujuan dan kredit kepada narasumber."},
+  {t:"Video upacara sakral diunggah penuh tanpa bertanya kepada pemangku adat.",o:["Perlu diperbaiki","Aman dipakai"],a:0,w:"Hal sakral memerlukan izin pemangku adat sebelum dipublikasikan."},
+  {t:"Keterangan motif tenun dikutip dari buku dengan menyebut sumbernya.",o:["Aman dipakai","Perlu diperbaiki"],a:0,w:"Kutipan dengan sumber yang jelas dapat dipertanggungjawabkan."},
+  {t:"Seluruh hasil dokumentasi hanya disimpan di ponsel satu anggota tim.",o:["Aman dipakai","Perlu diperbaiki"],a:1,w:"Simpan di lebih dari satu tempat agar tidak hilang."},
+  {t:"Hasil penjualan produk bermotif komunitas tidak dibagi dengan perajin.",o:["Aman dipakai","Perlu diperbaiki"],a:1,w:"Manfaat harus dibagi adil dengan pelaku budaya."},
+  {t:"Karya dipublikasikan dengan lisensi yang sudah disepakati bersama komunitas.",o:["Perlu diperbaiki","Aman dipakai"],a:1,w:"Lisensi yang disepakati menjaga hak semua pihak."}]});
+
+/* ===== latihan ===== */
+var MCQ=[
+ {lv:"L1",q:"Proses mendokumentasikan, menyimpan, mengelola, dan menyebarkan unsur budaya dalam bentuk digital disebut …",o:["Digitalisasi budaya", "Urbanisasi", "Industrialisasi pertanian", "Enkripsi data"],a:0,w:"Itulah pengertian digitalisasi budaya."},
+ {lv:"L1",q:"Contoh budaya takbenda adalah …",o:["Tari, gamelan, dan pantun", "Candi dan arca", "Kain songket", "Keris dan naskah kuno"],a:0,w:"Budaya takbenda berupa praktik dan ekspresi yang hidup pada pelakunya; yang lain berwujud benda."},
+ {lv:"L1",q:"Tujuan digitalisasi budaya berikut yang termasuk pelestarian adalah …",o:["Menyimpan salinan naskah rapuh agar tidak hilang", "Menjual suvenir budaya", "Membuat kuis untuk kelas", "Memperluas jangkauan promosi"],a:0,w:"Pelestarian berarti menjaga agar tidak hilang; yang lain adalah ekonomi, edukasi, dan promosi."},
+ {lv:"L2",q:"Pada konteks Society 5.0, digitalisasi budaya yang tepat adalah …",o:["Memakai teknologi untuk melestarikan budaya dan menyejahterakan komunitas pendukungnya", "Mengganti pelaku budaya dengan mesin sepenuhnya", "Mengumpulkan data sebanyak mungkin tanpa izin", "Memisahkan budaya dari masyarakatnya"],a:0,w:"Society 5.0 berpusat pada manusia; teknologi melayani manusia dan komunitas."},
+ {lv:"L2",q:"Mengapa metadata penting pada koleksi budaya digital?",o:["Menjelaskan konteks seperti pembuat, asal, tahun, makna, dan lisensi sehingga koleksi dapat dipahami dan dicari", "Membuat berkas menjadi lebih berat", "Menyembunyikan nama pelaku budaya", "Menggantikan perlunya cadangan data"],a:0,w:"Tanpa metadata, berkas kehilangan konteks dan sulit ditelusuri."},
+ {lv:"L2",q:"Teknik digitalisasi yang paling cocok untuk mendokumentasikan tari dengan iringan gamelan adalah …",o:["Rekaman audio dan video", "Pindai dokumen", "Model 3D candi", "Hanya menulis deskripsi singkat"],a:0,w:"Gerak dan bunyi paling baik direkam dengan audio dan video."},
+ {lv:"L2",q:"Di antara contoh berikut, yang termasuk budaya Indonesia yang telah didigitalkan dan dapat dijelajahi daring adalah …",o:["Koleksi batik dan halaman wayang di Google Arts & Culture", "Koleksi kain yang hanya disimpan di gudang", "Pertunjukan yang tidak pernah direkam", "Naskah tanpa salinan"],a:0,w:"Batik dan wayang telah tersedia secara daring beserta cerita dan bahan ajar."},
+ {lv:"L3",q:"Tim ingin mengunggah foto upacara adat yang oleh warga dianggap sakral. Keputusan paling tepat adalah …",o:["Bertanya kepada pemangku adat dan hanya mengunggah bagian yang diizinkan", "Mengunggah semuanya karena menarik", "Mengunggah lalu menghapus bila ada yang protes", "Menjual fotonya untuk iklan"],a:0,w:"Hal sakral hanya dipublikasikan atas izin pemangku adat."},
+ {lv:"L3",q:"Sebuah toko daring menjual kain dengan motif sebuah komunitas dan mengaku sebagai penciptanya tanpa melibatkan komunitas. Penilaian yang tepat adalah …",o:["Apropriasi budaya yang merugikan; perlu pengakuan dan pembagian manfaat yang adil", "Wajar karena budaya milik semua orang", "Boleh karena sudah dijual daring", "Tidak masalah selama kainnya bagus"],a:0,w:"Mengklaim karya komunitas dan tidak berbagi manfaat tidak adil dan tidak etis."}].map(function(q,i){return rot(q,(i*3+2)%4)});
+var MULTI=[
+ {lv:"L1",q:"Pilih <b>semua</b> yang termasuk tujuan digitalisasi budaya.",o:["Pelestarian", "Akses", "Edukasi", "Promosi dan ekonomi", "Menghilangkan peran komunitas"],a:[0, 1, 2, 3],w:"Empat tujuan pertama sesuai materi; menghilangkan peran komunitas bukan tujuan."},
+ {lv:"L2",q:"Pilih <b>semua</b> yang perlu dilakukan dalam tahap dokumentasi dan penyimpanan yang baik.",o:["Mencatat metadata (pembuat, tempat, tahun, makna)", "Menyimpan salinan di lebih dari satu tempat", "Memakai resolusi yang memadai", "Menghapus nama pelaku budaya agar ringkas", "Menebak makna motif bila narasumber tidak ada"],a:[0, 1, 2],w:"Tiga yang pertama praktik baik; dua lainnya merusak keakuratan dan penghargaan."},
+ {lv:"L3",q:"Pilih <b>semua</b> yang membuat kolaborasi promosi budaya lebih etis dan adil.",o:["Meminta izin komunitas", "Mencantumkan nama pelaku dan sumber", "Membagi manfaat secara adil", "Mengubah makna agar lebih laku", "Mengklaim sebagai karya sendiri"],a:[0, 1, 2],w:"Izin, kredit, dan manfaat adil menjaga hak komunitas; dua lainnya merugikan."}].map(function(q,i){return rot(q,(i+2)%5)});
+var TFQ=[
+ {lv:"L1",q:"Budaya hanya berupa benda yang dapat disentuh.",o:["Benar", "Salah"],a:1,w:"Budaya juga takbenda, seperti tari, bahasa, tradisi lisan, dan pengetahuan."},
+ {lv:"L1",q:"Digitalisasi budaya berarti mendokumentasikan, menyimpan, dan menyebarkan unsur budaya dalam bentuk digital.",o:["Benar", "Salah"],a:0,w:"Itu pengertian dasarnya."},
+ {lv:"L1",q:"Dalam Society 5.0, teknologi ditempatkan sebagai pusat dan manusia mengikutinya.",o:["Benar", "Salah"],a:1,w:"Society 5.0 berpusat pada manusia."},
+ {lv:"L2",q:"Berkas foto tanpa keterangan sudah cukup untuk melestarikan sebuah koleksi budaya.",o:["Benar", "Salah"],a:1,w:"Perlu metadata, cadangan, dan izin agar koleksi dapat dipahami dan bertahan."},
+ {lv:"L2",q:"Budaya dimiliki komunitas pendukungnya sehingga izin mereka perlu diminta sebelum mempublikasikan hal tertentu.",o:["Benar", "Salah"],a:0,w:"Terutama untuk hal sakral dan pengetahuan tradisional."},
+ {lv:"L2",q:"Karya budaya Indonesia seperti batik dan angklung tercatat pada daftar warisan budaya takbenda UNESCO.",o:["Benar", "Salah"],a:0,w:"Batik tercatat 2009 dan angklung 2010, antara lain."},
+ {lv:"L2",q:"Menyimpan semua hasil dokumentasi pada satu perangkat sudah aman.",o:["Benar", "Salah"],a:1,w:"Satu perangkat dapat rusak atau hilang; buat cadangan di tempat lain."},
+ {lv:"L3",q:"Jika sebuah budaya sudah ada di internet, siapa pun otomatis boleh memakai dan menjualnya tanpa izin.",o:["Benar", "Salah"],a:1,w:"Ada hak, etika, dan manfaat adil bagi komunitas yang harus dihormati."},
+ {lv:"L3",q:"Digitalisasi budaya yang baik melibatkan pelaku budaya, bukan menggantikan mereka.",o:["Benar", "Salah"],a:0,w:"Kolaborasi dengan komunitas menjaga keaslian dan manfaat."}].map(function(q,i){return rot(q,(i%2))});
+var MATCH=[["Membuka peluang penghasilan bagi perajin lewat katalog daring", "3"], ["Tari, pantun, dan pengetahuan tradisional", "5"], ["Menyimpan salinan agar tidak hilang bila yang asli rusak", "0"], ["Kain songket, keris, dan naskah kuno", "4"], ["Memudahkan siapa pun menjangkau koleksi lewat internet", "1"], ["Menyediakan bahan belajar tentang motif tradisional", "2"]];
+var SHORT=[["Tari, gamelan, dan pantun termasuk budaya …", ["takbenda", "tak benda", "tak-benda"], "Budaya takbenda."], ["Keterangan tentang sebuah berkas seperti pembuat, tempat, tahun, dan lisensi disebut …", ["metadata", "meta data"], "Metadata."], ["Masyarakat berpusat pada manusia yang menyatukan dunia siber dan fisik disebut Society …", ["5.0", "5,0", "lima"], "Society 5.0."], ["Memakai atau mengklaim unsur budaya suatu komunitas secara tidak pantas disebut apropriasi …", ["budaya"], "Apropriasi budaya."], ["Salinan data yang disimpan di tempat lain agar tidak hilang disebut …", ["cadangan", "backup"], "Cadangan (backup)."]];
+var ORDER=[{"q": "Urutkan tahap digitalisasi budaya.", "s": ["Mengidentifikasi unsur budaya dan meminta izin komunitas", "Mendokumentasikan dengan foto, video, audio, dan teks", "Menyimpan dengan metadata dan cadangan", "Mengkurasi dan memublikasikan dengan kredit dan lisensi", "Memanfaatkan hasilnya dan menerima umpan balik komunitas"]}, {"q": "Urutkan langkah mendokumentasikan tari sanggar.", "s": ["Menemui pelatih dan penari serta meminta izin", "Merekam latihan dan mewawancarai pelatih", "Menyunting rekaman dan menulis keterangan", "Menunjukkan hasil kepada sanggar untuk dikoreksi", "Menerbitkan di kanal sekolah dengan nama sanggar"]}, {"q": "Urutkan penyusunan rancangan proyek kolaborasi budaya.", "s": ["Memilih unsur budaya dan tujuan", "Menentukan mitra dan pemberi izin", "Memilih bentuk digital dan saluran", "Menyusun aturan izin, kredit, dan manfaat", "Menentukan ukuran keberhasilan dan evaluasi"]}];
+var URAIAN=[{"lv": "L2", "q": "Jelaskan apa yang dimaksud digitalisasi budaya dan sebutkan tiga tujuannya beserta satu contoh untuk masing-masing.", "key": "Digitalisasi budaya adalah proses mendokumentasikan, menyimpan, mengelola, dan menyebarkan unsur budaya dalam bentuk digital bersama komunitasnya. Tujuan: (1) pelestarian, misalnya memindai naskah rapuh atau merekam tutur maestro; (2) akses, misalnya museum virtual yang dapat dibuka dari mana saja; (3) edukasi, misalnya bahan ajar dan kuis motif tradisional; (4) promosi dan ekonomi, misalnya katalog daring perajin.", "rub": ["Menjelaskan pengertian dengan tepat", "Menyebut tiga tujuan yang benar", "Memberi contoh yang sesuai untuk tiap tujuan", "Bahasa runtut dan jelas"]}, {"lv": "L2", "q": "Sebutkan dua contoh konten budaya Indonesia yang telah didigitalisasi, jelaskan bentuk digitalnya, dan manfaatnya.", "key": "Contoh: (1) koleksi batik dan tekstil Indonesia di Google Arts & Culture berupa foto beresolusi sangat tinggi, cerita kurasi, dan bahan ajar; manfaatnya akses gratis dan edukasi serta sorotan bagi UKM batik; (2) portal Warisan Budaya Takbenda Indonesia berupa pangkalan data karya budaya; manfaatnya dokumentasi resmi dan rujukan belajar. Contoh lain: halaman wayang di Google Arts & Culture atau karya budaya yang tercatat di UNESCO.", "rub": ["Dua contoh nyata yang benar", "Menjelaskan bentuk digitalnya", "Menjelaskan manfaatnya", "Bahasa runtut dan sumber disebut bila ada"]}, {"lv": "L3", "q": "Rancanglah kolaborasi digital untuk mempromosikan satu unsur budaya di daerahmu: sebutkan unsur budaya, mitra, bentuk digital, tiga prinsip etika, dan satu manfaat bagi komunitas.", "key": "Contoh: Unsur: anyaman purun. Mitra: kelompok perajin, guru pembina, dan sekolah. Bentuk digital: katalog foto dan video proses 3 menit. Etika: (1) meminta izin perajin sebelum merekam dan memublikasikan, (2) mencantumkan nama perajin dan sumber informasi, (3) menyepakati lisensi dan tidak mengklaim motif sebagai milik sendiri. Manfaat: perajin memperoleh pesanan baru dan sekolah memiliki bahan ajar.", "rub": ["Unsur budaya dan mitra jelas", "Bentuk digital sesuai", "Tiga prinsip etika relevan", "Manfaat bagi komunitas disebutkan"]}, {"lv": "L3", "q": "Sebuah akun mengunggah video ritual adat yang disakralkan, tanpa izin, dengan musik populer, dan menjual cuplikannya. Analisis masalah etika dan hak yang terjadi, lalu usulkan perbaikan.", "key": "Masalah: tidak ada izin komunitas atas hal sakral, tidak ada kredit dan manfaat bagi pelaku, pemakaian musik populer tanpa izin pemegang hak cipta, dan komersialisasi yang tidak adil. Perbaikan: menurunkan video, meminta maaf dan berdialog dengan pemangku adat, hanya mempublikasikan bagian yang diizinkan, mengganti musik dengan karya berlisensi terbuka atau minta izin, dan menyepakati pembagian manfaat.", "rub": ["Mengidentifikasi pelanggaran izin komunitas", "Mengidentifikasi masalah hak cipta atau komersialisasi tidak adil", "Usulan perbaikan konkret", "Menyebut pencegahan ke depan"]}];
+var REFQ=["Dari lima praktik, mana yang paling membantumu memahami digitalisasi budaya secara etis? Jelaskan alasanmu.", "Bagian mana yang masih membingungkan (misalnya metadata, izin komunitas, atau perbedaan pelestarian dan promosi)? Apa rencanamu?", "Sebutkan satu unsur budaya di daerahmu yang ingin kamu jaga dan satu langkah pertama yang akan kamu lakukan bersama komunitasnya."];
+var RATE=["Saya dapat menjelaskan konsep digitalisasi budaya Indonesia dalam konteks Society 5.0.", "Saya dapat membedakan budaya berwujud dan takbenda.", "Saya dapat menyebutkan contoh konten budaya Indonesia yang telah didigitalisasi.", "Saya dapat memilih teknik dokumentasi yang sesuai dengan unsur budaya.", "Saya dapat menjelaskan prinsip etika digitalisasi budaya.", "Saya dapat merancang gagasan kolaborasi digital untuk mempromosikan budaya."];
+var LEVELS=["Belum","Mulai paham","Paham","Bisa mengajarkan"];
+var PLEDGE=["Saya akan meminta izin komunitas sebelum mendokumentasikan atau mempublikasikan budaya mereka.", "Saya akan mencantumkan nama pelaku budaya dan sumber informasi.", "Saya akan menyimpan dokumentasi dengan metadata dan cadangan.", "Saya akan menghindari mengklaim atau merendahkan budaya orang lain.", "Saya akan ikut mempromosikan budaya daerah dan kearifan lokal secara santun (Adiwiyata)."];
+
+function setScore(id,t){var e=$("#sc-"+id);if(e)e.textContent=t}
+/* pilihan ganda */
+function buildMCQ(){var box=$("#qb-mcq");box.innerHTML="";setScore("mcq","");
+  MCQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+/* benar-salah */
+function buildTF(){var box=$("#qb-tf");box.innerHTML="";setScore("tf","");
+  TFQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+/* periksa per bagian (pilihan ganda dan benar-salah) */
+function chkSection(id,total,msg){
+  var qs=$$("#qb-"+id+" .q");
+  if(qs.some(function(d){return d.dataset.sel===undefined&&!d.dataset.ans})){toast("Jawab semua soal pada bagian ini dulu");return}
+  var c=0;qs.forEach(function(d){if(d.dataset.ans){if(d.classList.contains("ok"))c++}else if(d.reveal())c++});
+  setScore(id,"Skor: "+c+" / "+total);mark(id,msg)}
+function chkMCQ(){chkSection("mcq",MCQ.length,"Pilihan ganda selesai ✓")}
+function chkTF(){chkSection("tf",TFQ.length,"Benar-salah selesai ✓")}
+/* kompleks */
+function buildMulti(){var box=$("#qb-multi");box.innerHTML="";setScore("multi","");
+  MULTI.forEach(function(q,i){var d=mk('<div class="q" data-i="'+i+'"><div class="qt">'+(i+1)+". "+q.q+'<span class="lv">'+q.lv+'</span></div><div class="ops"></div><div class="fb"></div></div>');
+    q.o.forEach(function(t,j){var b=mk('<button class="op" type="button" aria-pressed="false" data-j="'+j+'"><span class="l">'+LETTERS[j]+"</span><span>"+t+"</span></button>");b.addEventListener("click",function(){if(d.dataset.chk)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});$(".ops",d).appendChild(b)});box.appendChild(d)})}
+function chkMulti(){var c=0;
+  $$("#qb-multi .q").forEach(function(d){var q=MULTI[+d.dataset.i],sel=[];d.dataset.chk="1";
+    $$(".op",d).forEach(function(b,j){var on=b.getAttribute("aria-pressed")==="true";if(on)sel.push(j);b.disabled=true;if(q.a.indexOf(j)>=0)b.classList.add("right");else if(on)b.classList.add("wrong")});
+    var ok=sel.length===q.a.length&&sel.every(function(x){return q.a.indexOf(x)>=0});if(ok)c++;d.classList.add(ok?"ok":"no");
+    var fb=$(".fb",d);fb.innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> Jawaban benar: "+q.a.map(function(x){return LETTERS[x]}).join(", ")+". ")+q.w;fb.classList.add("show")});
+  setScore("multi","Skor: "+c+" / "+MULTI.length);mark("multi","Ganda kompleks selesai ✓")}
+/* menjodohkan */
+function buildMatch(){var box=$("#qb-match");box.innerHTML="";setScore("match","");
+  MATCH.forEach(function(m,i){var r=mk('<div class="mrow"><span>'+(i+1)+". "+m[0]+'</span><select class="msel" data-i="'+i+'" aria-label="Pasangan butir '+(i+1)+'"><option value="">— pilih —</option>'+LAY.map(function(l,k){return '<option value="'+k+'">'+esc(l)+'</option>'}).join("")+'</select></div>');box.appendChild(r)})}
+function chkMatch(){var sels=$$("#qb-match select"),c=0;
+  if(sels.some(function(s){return !s.value})){toast("Lengkapi semua pasangan dulu");return}
+  sels.forEach(function(s){var ok=s.value===MATCH[+s.dataset.i][1];s.classList.remove("okf","nof");s.classList.add(ok?"okf":"nof");if(ok)c++});
+  setScore("match","Skor: "+c+" / "+MATCH.length);mark("match","Menjodohkan selesai ✓")}
+/* isian */
+function norm(s){return String(s).toLowerCase().replace(/[\s.…]+/g,"").replace(/^\./,"")}
+function buildShort(){var box=$("#qb-short");box.innerHTML="";setScore("short","");
+  SHORT.forEach(function(q,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+esc(q[0])+'</div><input class="in-t" type="text" data-i="'+i+'" autocomplete="off" aria-label="Jawaban nomor '+(i+1)+'" style="max-width:340px;width:100%"><div class="fb"></div></div>');box.appendChild(d)});
+  $$("#qb-short input").forEach(function(ip){ip.addEventListener("keydown",function(e){if(e.key==="Enter")chkShort()})})}
+function chkShort(){var c=0;
+  $$("#qb-short .q").forEach(function(d){var ip=$("input",d),q=SHORT[+ip.dataset.i],v=norm(ip.value);var ok=q[1].some(function(a){return norm(a)===v})&&v!=="";if(ok)c++;d.classList.remove("ok","no");d.classList.add(ok?"ok":"no");var fb=$(".fb",d);fb.innerHTML=ok?"<b>Tepat.</b>":"<b>Belum tepat.</b> Jawaban: "+esc(q[2]);fb.classList.add("show")});
+  setScore("short","Skor: "+c+" / "+SHORT.length);mark("short","Isian singkat selesai ✓")}
+/* mengurutkan */
+var ordState=[];
+function buildOrder(){var box=$("#qb-order");box.innerHTML="";setScore("order","");ordState=[];
+  ORDER.forEach(function(o,si){var idx=o.s.map(function(x,i){return i}),sh2=shuffle(idx),tries=0;while(sh2.every(function(v,i){return v===i})&&tries++<10)sh2=shuffle(idx);ordState[si]=sh2;
+    var d=mk('<div class="q" data-s="'+si+'"><div class="qt">'+(si+1)+". "+esc(o.q)+'</div><div class="list"></div></div>');box.appendChild(d);paintOrder(si)})}
+function paintOrder(si){var d=$('#qb-order .q[data-s="'+si+'"] .list'),o=ORDER[si];d.innerHTML="";
+  ordState[si].forEach(function(v,pos){var r=mk('<div class="ar"><span class="no">'+(pos+1)+'</span><span class="nm">'+esc(o.s[v])+'</span><button type="button" aria-label="Naik">▲</button><button type="button" aria-label="Turun">▼</button></div>');
+    var bs=$$("button",r);bs[0].addEventListener("click",function(){mv(si,pos,-1)});bs[1].addEventListener("click",function(){mv(si,pos,1)});d.appendChild(r)})}
+function mv(si,pos,dir){var a=ordState[si],n=pos+dir;if(n<0||n>=a.length)return;var t=a[pos];a[pos]=a[n];a[n]=t;paintOrder(si)}
+function chkOrder(){var c=0,tot=0;
+  ORDER.forEach(function(o,si){var rows=$$('#qb-order .q[data-s="'+si+'"] .ar');ordState[si].forEach(function(v,pos){tot++;var ok=v===pos;if(ok)c++;rows[pos].classList.remove("ok","bad");rows[pos].classList.add(ok?"ok":"bad")})});
+  setScore("order","Skor: "+c+" / "+tot+" langkah di tempat yang benar");mark("order","Mengurutkan selesai ✓")}
+/* uraian */
+var urState={};
+function buildUraian(){var box=$("#qb-uraian");box.innerHTML="";
+  URAIAN.forEach(function(u,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+esc(u.q)+'<span class="lv">'+u.lv+'</span></div><textarea class="in-t" rows="4" placeholder="Tulis jawabanmu di sini…" aria-label="Jawaban uraian '+(i+1)+'"></textarea><div class="btnrow"><button class="btn small" type="button">Lihat kunci dan rubrik</button></div><div class="rv2" hidden><div class="callout green"><b class="h">Kunci (contoh jawaban)</b><p>'+esc(u.key)+'</p></div><b>Rubrik penilaian diri</b> <small>(ketuk butir yang sudah kamu penuhi)</small><ul class="chal rub"></ul><b class="uscore"></b></div></div>');
+    var ta=$("textarea",d),btn=$("button",d),rv=$(".rv2",d),ul=$(".rub",d);chalRender(ul,u.rub.map(function(t){return {t:esc(t)}}));
+    function upd(){var n=$$("li.done",ul).length;$(".uscore",d).textContent="Butir terpenuhi: "+n+" / "+u.rub.length}
+    $$("li",ul).forEach(function(li){li.tabIndex=0;li.setAttribute("role","checkbox");li.setAttribute("aria-checked","false");function tg(){li.classList.toggle("done");li.setAttribute("aria-checked",li.classList.contains("done")?"true":"false");upd()}li.addEventListener("click",tg);li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tg()}})});
+    upd();
+    btn.addEventListener("click",function(){if(ta.value.trim().length<20){toast("Tulis jawabanmu dulu (minimal beberapa kalimat)");return}rv.hidden=false;btn.disabled=true;urState[i]=1;if(Object.keys(urState).length===URAIAN.length)mark("uraian","Soal uraian selesai ✓")});
+    box.appendChild(d)})}
+/* tantangan 90 detik */
+var pool=MCQ.concat(TFQ),tt=null,tgm={};
+function buildTantang(){
+  var box=$("#qb-tantang"),best=sget("best",0);
+  box.innerHTML='<div class="row"><div>Waktu <span class="timer" id="tmr">90</span> detik</div><div>Benar: <b id="tgOk">0</b> · Terjawab: <b id="tgN">0</b> · Terbaik: <b id="tgBest">'+best+'</b></div></div><div id="tgQ"></div><div class="btnrow"><button class="btn warn" type="button" id="tgGo">Mulai tantangan</button></div><div class="msg" id="tgRes"></div>';
+  $("#tgGo").addEventListener("click",startTG);
+}
+function startTG(){
+  clearInterval(tt);tgm={t:90,ok:0,n:0,q:shuffle(pool),i:0};$("#tgRes").className="msg";$("#tgGo").disabled=true;$("#tmr").textContent="90";$("#tgOk").textContent="0";$("#tgN").textContent="0";
+  nextTG();
+  tt=setInterval(function(){tgm.t--;$("#tmr").textContent=tgm.t;if(tgm.t<=0)endTG()},1000);
+}
+function nextTG(){
+  var host=$("#tgQ");host.innerHTML="";
+  if(tgm.i>=tgm.q.length){endTG();return}
+  var q=tgm.q[tgm.i];
+  var e=mcEl(q,tgm.i,function(i2,j,ok){tgm.n++;if(ok)tgm.ok++;$("#tgOk").textContent=tgm.ok;$("#tgN").textContent=tgm.n;setTimeout(function(){if(tgm.t>0){tgm.i++;nextTG()}},850)},{noNum:true});
+  host.appendChild(e);
+}
+function endTG(){
+  clearInterval(tt);$("#tmr").textContent="0";$("#tgQ").innerHTML="";$("#tgGo").disabled=false;$("#tgGo").textContent="Main lagi";
+  var best=sget("best",0);if(tgm.ok>best){best=tgm.ok;sset("best",best)}$("#tgBest").textContent=best;
+  var r=$("#tgRes");r.className="msg show okk";r.innerHTML="<b>Waktu habis.</b> Kamu menjawab benar "+tgm.ok+" dari "+tgm.n+" soal."+(tgm.ok>=5?" Target tercapai ✓":" Target: 5 jawaban benar. Coba lagi!");
+  if(tgm.ok>=5)mark("tantang","Tantangan 90 detik tercapai ✓");
+}
+var BUILD={mcq:buildMCQ,multi:buildMulti,tf:buildTF,match:buildMatch,short:buildShort,order:buildOrder};
+var CHECK={mcq:chkMCQ,tf:chkTF,multi:chkMulti,match:chkMatch,short:chkShort,order:chkOrder};
+Object.keys(BUILD).forEach(function(k){BUILD[k]()});buildUraian();buildTantang();
+$$("[data-rst]").forEach(function(b){b.addEventListener("click",function(){BUILD[b.dataset.rst]();toast("Soal diulang")})});
+$$("[data-chk]").forEach(function(b){b.addEventListener("click",function(){CHECK[b.dataset.chk]()})});
+var SUBS=[["mcq","Pilihan ganda"],["multi","Ganda kompleks"],["tf","Benar-salah"],["match","Menjodohkan"],["short","Isian singkat"],["order","Mengurutkan"],["uraian","Uraian"],["tantang","Tantangan 90 detik"]];
+(function(){var seg=$("#subSeg");SUBS.forEach(function(s,i){var b=mk('<button type="button" aria-pressed="'+(i===0)+'">'+s[1]+"</button>");b.addEventListener("click",function(){$$("#subSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});SUBS.forEach(function(t){$("#sub-"+t[0]).hidden=(t[0]!==s[0])})});seg.appendChild(b)})})();
+
+/* ===== refleksi ===== */
+
+var REF=sget("ref",{who:"",kls:"",t:{},r:{},p:{}});
+(function(){
+  var rb=$("#refBox");
+  rb.innerHTML='<div class="fld"><label>Nama<input type="text" id="rfName" maxlength="60" autocomplete="off"></label><label>Kelas<input type="text" id="rfKls" maxlength="20" autocomplete="off" style="width:110px"></label></div>';
+  REFQ.forEach(function(q,i){rb.appendChild(mk('<div style="margin:8px 0"><b>'+(i+1)+". "+esc(q)+'</b><textarea class="in-t" rows="3" data-i="'+i+'" aria-label="Refleksi '+(i+1)+'"></textarea></div>'))});
+  $("#rfName").value=REF.who||"";$("#rfKls").value=REF.kls||"";
+  $$("#refBox textarea").forEach(function(t){t.value=REF.t[t.dataset.i]||"";t.addEventListener("input",function(){REF.t[t.dataset.i]=t.value;sset("ref",REF)})});
+  $("#rfName").addEventListener("input",function(){REF.who=this.value;sset("ref",REF)});$("#rfKls").addEventListener("input",function(){REF.kls=this.value;sset("ref",REF)});
+  var rt=$("#rateBox");
+  RATE.forEach(function(r,i){var h='<div class="rw"><div>'+esc(r)+'</div><div class="ch" role="radiogroup" aria-label="'+esc(r)+'">';LEVELS.forEach(function(l,j){h+='<label><input type="radio" name="rt'+i+'" value="'+j+'"'+(REF.r[i]===j?" checked":"")+">"+l+"</label>"});h+="</div></div>";var e=mk(h);$$("input",e).forEach(function(x){x.addEventListener("change",function(){REF.r[i]=+x.value;sset("ref",REF)})});rt.appendChild(e)});
+  var pb=$("#protBox"),seg=mk('<div class="seg" style="flex-direction:column;align-items:stretch"></div>');
+  PLEDGE.forEach(function(p,i){var b=mk('<button type="button" aria-pressed="'+(REF.p[i]?"true":"false")+'" style="border-radius:12px;text-align:left;justify-content:flex-start">'+esc(p)+"</button>");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");REF.p[i]=on;sset("ref",REF)});seg.appendChild(b)});pb.appendChild(seg);
+})();
+$("#refSave").addEventListener("click",function(){
+  var tn=Object.keys(REF.t).filter(function(k){return (REF.t[k]||"").trim().length>=10}).length,rn=Object.keys(REF.r).length;
+  if(tn>=2&&rn>=3){sset("ref",REF);mark("refleksi","Refleksi tersimpan ✓")}else toast("Isi minimal 2 pertanyaan refleksi dan 3 penilaian diri")
+});
+$("#refDl").addEventListener("click",function(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  var t="REFLEKSI LD9-TM26 · DIGITALISASI BUDAYA INDONESIA\nInformatika Fase E · Kelas X\n\nNama : "+(REF.who||"-")+"\nKelas: "+(REF.kls||"-")+"\nKemajuan: "+n+" / "+PROG.length+"\n\n";
+  REFQ.forEach(function(q,i){t+=(i+1)+". "+q+"\n   "+((REF.t[i]||"-").replace(/\n/g,"\n   "))+"\n\n"});
+  t+="PENILAIAN DIRI\n";RATE.forEach(function(r,i){t+="- "+r+": "+(REF.r[i]!==undefined?LEVELS[REF.r[i]]:"-")+"\n"});
+  t+="\nRENCANA TINDAK LANJUT\n";var any=false;PLEDGE.forEach(function(p,i){if(REF.p[i]){t+="- "+p+"\n";any=true}});if(!any)t+="-\n";
+  t+="\nDisusun oleh Parida Indrawati, S.Pd., mata pelajaran Informatika, SMA Negeri 2 Tanjung Raja.\n";
+  try{var blob=new Blob([t],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Refleksi LD9-TM26.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast("Catatan diunduh")}catch(e){toast("Peramban tidak mendukung unduhan")}
+});
+
+/* ===== pencarian sumber ===== */
+var srcItems=$$("#p-sumber .src .it");
+function srcFilter(){var q=$("#srcQ").value.trim().toLowerCase(),n=0;srcItems.forEach(function(it){var m=!q||it.textContent.toLowerCase().indexOf(q)>=0;it.style.display=m?"":"none";if(m)n++});$("#srcN").textContent=q?n+" sumber cocok":""}
+$("#srcQ").addEventListener("input",srcFilter);
+
+/* ===== mulai ===== */
+updProg();
+(function(){var h=(location.hash||"").replace("#","");showTab(TABS.indexOf(h)>=0?h:"diagnostik",true);window.scrollTo(0,0)})();
+window.addEventListener("hashchange",function(){var h=(location.hash||"").replace("#","");if(TABS.indexOf(h)>=0)showTab(h,true)});
+
+
+})();
+</script>
+<script src="../assets/js/daftar-materi.js"></script>
+<script src="../assets/js/script.js"></script>
+</body>
+</html>

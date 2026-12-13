@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BK7-TM21 Fungsi dan Peran Sistem Operasi sebagai Pengelola Sumber Daya</title>
+<meta name="description" content="Materi interaktif BK7-TM21 Informatika Kelas X (Fase E): fungsi dan peran sistem operasi sebagai pengelola sumber daya komputer (CPU, memori, perangkat input/output), contoh sistem operasi pada perangkat sehari-hari, dan refleksi penerapannya. Lengkap dengan diagnostik, simulator, latihan, dan refleksi.">
+<meta name="theme-color" content="#1F4E79">
+<meta name="author" content="Parida Indrawati, S.Pd., SMA Negeri 2 Tanjung Raja">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Crect x='6' y='7' width='10' height='13' rx='1.5' fill='%2378B0F0'/%3E%3Crect x='12' y='11' width='10' height='13' rx='1.5' fill='%2362C885'/%3E%3Crect x='17' y='15' width='10' height='11' rx='1.5' fill='%23F28F52'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fs:11pt;
+  --bg:#F1F5FA;--surface:#FFFFFF;--fg:#17222E;--muted:#4F5E6E;--line:#D1DBE6;--line2:#B0BFCF;
+  --navy:#1F4E79;--accent:#C9561A;--blue:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--gold:#9A5F08;--purple:#6B3FA0;
+  --doc:#1F5FA8;--sheet:#1D7A3C;--slide:#C9561A;
+  --t-navy:#E6EFF8;--t-orange:#FDEBDD;--t-blue:#DCEBFA;--t-green:#DDF2E3;--t-purple:#EDE3F7;--t-bad:#FBE3DF;--t-gold:#FFF3D6;
+  --t-doc:#DCE9F8;--t-sheet:#DDF2E3;--t-slide:#FDEBDD;
+  --head:#E5EBF1;--btn:#1F4E79;--btn-fg:#FFFFFF;--hero:#1F4E79;--hero2:#16395B;--hero-fg:#FFFFFF;--hero-sub:#CFE0F1;
+  --code-bg:#E9EEF4;--focus:#E8702A;--shadow:0 2px 12px rgba(20,40,70,.09);
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+    --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+    --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+    --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+    --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+    --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+  --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+  --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+  --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+  --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+  --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:62px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px));overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:var(--font);text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem;color:var(--hero-fg)}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+h3{font-size:1.1rem;color:var(--navy);margin:1rem 0 .4rem}
+h4{font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 .6rem}
+b,strong{font-weight:700}
+small,.small{font-size:.88rem;color:var(--muted)}
+a{color:var(--blue)}
+code,.k{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--code-bg);color:var(--navy);padding:0 .3rem;border-radius:4px;white-space:nowrap}
+kbd{font-family:inherit;font-size:.86rem;font-weight:700;background:var(--surface);border:1.5px solid var(--line2);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--navy);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+li{margin:.2rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-fg);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:24px max(14px,env(safe-area-inset-left,0px)) 20px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.hero .txt{max-width:560px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(340px,38%);pointer-events:none;z-index:0}
+@media (max-width:700px){.hart{opacity:.28;width:70%;right:-30px;top:60px}}
+.eyebrow{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub);margin:0 0 .4rem;padding-right:50px}
+.hero .tp{margin:.7rem 0 0;color:var(--hero-fg);font-size:1.04rem}
+.hero .sub{color:var(--hero-sub);margin-top:.5rem;font-size:.94rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:999px;padding:1px 11px}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tools button{min-height:42px;padding:0 14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tools button:hover{background:rgba(255,255,255,.24)}
+.heroprog{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.heroprog .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.heroprog .bar{background:rgba(255,255,255,.25);margin-top:6px}
+.heroprog .bar i{background:#FFC857}
+.thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:var(--hero-fg);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.thm .ic{width:20px;height:20px}
+.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.blink{animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:0 max(14px,env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--navy)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
+main{padding-top:16px}
+section.pane[hidden]{display:none}
+section.pane{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== kartu & komponen dasar ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.card.itp{border-left:6px solid var(--navy)}
+.card.lab{border-left:6px solid var(--accent)}
+.card.doc{border-left:6px solid var(--doc)}.card.sheet{border-left:6px solid var(--sheet)}.card.slide{border-left:6px solid var(--slide)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ttl{display:flex;gap:10px;align-items:center}
+.ibub{width:40px;height:40px;border-radius:12px;background:var(--t-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.ibub .ic{width:23px;height:23px}
+.ibub.o{background:var(--t-orange);color:var(--accent)}.ibub.g{background:var(--t-green);color:var(--good)}.ibub.p{background:var(--t-purple);color:var(--purple)}.ibub.d{background:var(--t-doc);color:var(--doc)}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--t-navy);color:var(--navy)}
+.pill.ok{background:var(--t-green);color:var(--good)}.pill.o{background:var(--t-orange);color:var(--accent)}.pill.d{background:var(--t-doc);color:var(--doc)}
+.btn{min-height:42px;background:var(--btn);color:var(--btn-fg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line2)}
+.btn.small{min-height:38px;padding:0 11px;font-size:.9rem}
+.btn.warn{background:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--good);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tablebox{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;min-width:300px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--head)}
+table.t td.n{text-align:right}table.t td.c{text-align:center}
+.callout{border-left:5px solid var(--accent);background:var(--t-orange);padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0}
+.callout.blue{border-left-color:var(--blue);background:var(--t-blue)}
+.callout.green{border-left-color:var(--good);background:var(--t-green)}
+.callout.gold{border-left-color:var(--gold);background:var(--t-gold)}
+.callout.purple{border-left-color:var(--purple);background:var(--t-purple)}
+.callout b.h{display:block;margin-bottom:2px}
+.callout>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c,var(--navy));border-radius:11px;padding:10px 12px;background:var(--surface)}
+.kc>b{display:block;color:var(--c,var(--navy));margin-bottom:2px}
+.kc p{margin:0;font-size:.96rem}
+.kc .ex{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+.c-blue{--c:var(--doc)}.c-green{--c:var(--sheet)}.c-gold{--c:var(--gold)}.c-red{--c:var(--bad)}.c-orange{--c:var(--slide)}.c-navy{--c:var(--navy)}.c-purple{--c:var(--purple)}
+
+/* accordion */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-weight:700;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.body{padding:10px 14px 12px}
+details.acc>.body>*:first-child{margin-top:0}details.acc>.body>*:last-child{margin-bottom:0}
+details.ans{border-left:5px solid var(--good);background:var(--t-green)}
+details.ans .ic{color:var(--good)}
+details.ref{border-left:5px solid var(--blue);background:var(--t-blue)}
+details.ref .ic{color:var(--blue)}
+.accbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}
+
+/* peta konsep (HTML) */
+.cmap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cm-root{text-align:center;background:var(--navy);color:var(--surface);border-radius:12px;padding:10px;font-weight:700}
+.cm-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cm-b{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.cm-b h4{color:var(--c)}
+.cm-b ul{margin:.3rem 0 .4rem;padding-left:1.1rem}
+.cm-b a{font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* peta pikiran SVG */
+.svgbox{margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.svgbox.min svg{min-width:600px}
+.svgbox text{font:600 13px var(--font);fill:var(--fg);text-anchor:middle}
+.svgbox text.s{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.svgbox text.h{font-weight:800}
+.mm .ln{fill:none;stroke-width:2.5;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mm .nd{cursor:pointer;outline:none}
+.mm .nd rect{stroke-width:2;fill:var(--surface);transition:fill .2s,transform .2s}
+.mm .nd text{font-size:12.5px;pointer-events:none}
+.mm .nd:hover rect,.mm .nd:focus-visible rect{fill:var(--t-gold)}
+.mm .nd.on rect{fill:var(--t-orange);stroke-width:3}
+.mm .dim{opacity:.28}
+.mm .nd.main rect{fill:var(--c);stroke:var(--c)}
+.mm .nd.main text{fill:#fff;font-weight:800;font-size:13.5px}
+.mm .root circle{fill:var(--navy);stroke:var(--accent);stroke-width:4}
+.mm .root text{fill:#fff;font-weight:800;font-size:13.5px}
+.mminfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:9px 13px;min-height:4.6em}
+.mminfo b.t{color:var(--navy)}
+
+/* anatomi jendela */
+.win .wbg{fill:var(--surface);stroke:var(--line2);stroke-width:2}
+.win .wbar{fill:var(--c0,var(--doc))}
+.win .wtab{fill:var(--head)}
+.win .wrib{fill:var(--t-navy);stroke:var(--line)}
+.win .wpg{fill:#fff;stroke:var(--line2)}
+.win .wgray{fill:var(--head)}
+.win .wln{stroke:var(--line2);stroke-width:3;stroke-linecap:round}
+.win .wtx{font:600 10.5px var(--font);fill:var(--fg);text-anchor:start}
+.win .wtx.c{text-anchor:middle}
+.win .wtx.r{text-anchor:end}
+.win .wtx.w{fill:#fff}
+.win .wtx.g{fill:var(--muted);font-weight:500}
+.win .cell{fill:var(--surface);stroke:var(--line2)}
+.win .hdr{fill:var(--head);stroke:var(--line2)}
+.win .hs{cursor:pointer;outline:none}
+.win .hs rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:5;transition:.2s}
+.win .hs:hover rect.hit,.win .hs:focus-visible rect.hit{fill:rgba(232,112,42,.15);stroke:var(--accent)}
+.win .hs.on rect.hit{fill:rgba(232,112,42,.22);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.win .bdg{fill:var(--accent)}
+.win .bdgt{font:800 11px var(--font);fill:#fff;text-anchor:middle}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:40px;padding:0 13px;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.seg button.d[aria-pressed="true"]{background:var(--doc);border-color:var(--doc);color:#fff}
+.seg button.s[aria-pressed="true"]{background:var(--sheet);border-color:var(--sheet);color:#fff}
+.seg button.p[aria-pressed="true"]{background:var(--slide);border-color:var(--slide);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"].d,[data-theme="dark"] .seg button[aria-pressed="true"].s,[data-theme="dark"] .seg button[aria-pressed="true"].p{color:#0F141B}
+.dayinfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 13px;min-height:5em}
+.dayinfo b.t{color:var(--navy)}
+.tag{display:inline-block;font-size:.76rem;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:4px}
+.tag.d{background:var(--t-doc);color:var(--doc)}.tag.s{background:var(--t-sheet);color:var(--sheet)}.tag.p{background:var(--t-slide);color:var(--slide)}
+
+/* tiga pilar */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.pil{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:13px;padding:12px 14px;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.pil:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pil .big{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pil .big svg{width:46px;height:46px;flex:none}
+.pil h4{color:var(--c)}
+.pil ul{padding-left:1.1rem;margin:.3rem 0}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.step{border:1.5px solid var(--navy);border-radius:11px;padding:8px;background:var(--t-navy);text-align:center;font-size:.94rem}
+.step .n{width:27px;height:27px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.step b{display:block;color:var(--navy)}
+.step.o{border-color:var(--accent);background:var(--t-orange)}.step.o .n{background:var(--accent)}.step.o b{color:var(--accent)}
+.step.g{border-color:var(--good);background:var(--t-green)}.step.g .n{background:var(--good)}.step.g b{color:var(--good)}
+.flowsvg .arr{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;animation:dash 1.2s linear infinite;stroke-linecap:round}
+.flowsvg .box{stroke-width:3;fill:var(--surface)}
+.flowsvg text{font:700 13px var(--font);fill:var(--fg);text-anchor:middle}
+.flowsvg text.s{font:500 11.5px var(--font);fill:var(--muted)}
+
+/* timeline TM */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.tl .tm{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface);position:relative}
+.tl .tm.now{border-color:var(--accent);background:var(--t-orange)}
+.tl .tm b.n{display:inline-block;background:var(--navy);color:var(--surface);border-radius:8px;padding:0 9px;margin-bottom:4px}
+.tl .tm.now b.n{background:var(--accent);color:#fff}
+
+/* perbandingan */
+.cmpgrid th.hd{white-space:nowrap}
+table.t td.yes{color:var(--good);font-weight:700}
+table.t td.no{color:var(--bad);font-weight:700}
+
+/* tipe data / chips */
+.dataraw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dataraw span{background:var(--t-navy);border:1.5px solid var(--navy);border-radius:8px;padding:2px 12px;font-weight:700}
+.info{display:none;background:var(--t-green);border:2px solid var(--good);border-radius:10px;padding:8px 12px;margin-top:6px}
+.info.show{display:block}
+.status{margin:8px 0;padding:8px 12px;border-radius:9px;background:var(--t-navy);display:grid;gap:2px;min-height:3.2em}
+.msg{margin-top:6px;padding:7px 11px;border-radius:9px;background:var(--t-bad);display:none}
+.msg.show{display:block}.msg.okk{background:var(--t-green)}
+.note{background:var(--t-orange);border:2px dashed var(--accent);border-radius:10px;padding:10px 12px;font-style:italic}
+
+/* kartu hafalan */
+.fc{perspective:1000px;margin:10px 0}
+.fcard{position:relative;display:block;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;text-align:center;background:none;border:0;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);overflow:auto}
+.face.front{background:var(--surface)}
+.face.front .term{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.face.back{background:var(--navy);color:var(--surface);transform:rotateY(180deg)}
+.face .hint{font-size:.86rem;color:var(--muted)}
+.face.back .ex{font-size:.92rem;opacity:.92}
+.fcnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fcnav .btn{flex:1 1 90px}
+
+/* ===== praktik umum ===== */
+.fld{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.fld label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fld input,.fld select,.in-t{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--fg)}
+textarea.in-t{min-height:80px;width:100%;padding:8px 10px;line-height:1.5;resize:vertical}
+.tin{width:100%;min-width:0;min-height:40px;border:1.5px solid var(--line2);border-radius:6px;padding:0 8px;background:var(--surface);text-align:left}
+.tin.ok{border-color:var(--good);background:var(--t-green)}.tin.no{border-color:var(--bad);background:var(--t-bad)}
+.bar{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .35s}
+.chal{list-style:none;padding:0;margin:8px 0}
+.chal li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);transition:background .25s,border-color .25s}
+.chal .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:.25s}
+.chal .ck .ic{width:14px;height:14px;stroke-width:3.5}
+.chal li.done{background:var(--t-green);border-color:var(--good)}
+.chal li.done .ck{background:var(--good);border-color:var(--good);color:#fff;transform:scale(1.1)}
+.chal li.bonus .tx::before{content:"\2605  ";color:var(--gold)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.donebadge{display:none}.card.isdone .donebadge{display:inline-block}
+
+/* editor dokumen */
+.dtool{display:flex;gap:4px;flex-wrap:wrap;background:var(--t-doc);border:1px solid var(--line2);border-radius:10px 10px 0 0;padding:6px;border-bottom:0}
+.dtool button{min-width:40px;min-height:38px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.dtool button:hover{border-color:var(--doc)}
+.dtool button.act{background:var(--doc);color:#fff;border-color:var(--doc)}
+.dtool .sp{width:1px;background:var(--line2);margin:2px 3px}
+.dpage{background:var(--head);border:1px solid var(--line2);border-radius:0 0 10px 10px;padding:12px;max-height:520px;overflow:auto}
+.dpaper{background:#fff;color:#111;min-height:340px;max-width:620px;margin:0 auto;padding:22px 26px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:11pt;line-height:1.5;outline:none}
+.dpaper:focus{box-shadow:0 0 0 3px var(--focus),0 2px 10px rgba(0,0,0,.2)}
+.dpaper h1{font-size:1.6rem;color:#1F3864;margin:0 0 .5rem}
+.dpaper h2{font-size:1.25rem;color:#2F5496;margin:.8rem 0 .3rem}
+.dpaper table{border-collapse:collapse;width:100%;margin:.5rem 0}
+.dpaper td,.dpaper th{border:1px solid #888;padding:4px 8px}
+.dpaper p{color:#111}
+.dstat{display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);padding:5px 4px}
+
+/* spreadsheet */
+.fbar{display:flex;gap:6px;align-items:center;margin:6px 0}
+.fbar .nb{width:76px;text-align:center;font-weight:700;color:var(--sheet);min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);padding:0 4px}
+.fbar .fx{font-weight:800;font-style:italic;color:var(--sheet);padding:0 4px}
+.fbar input.fi{flex:1;min-width:0;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;padding:0 9px;background:var(--surface);font-family:Consolas,"Liberation Mono",monospace;font-size:.95rem}
+.sheetbox{overflow:auto;border:1px solid var(--line2);border-radius:8px;background:var(--surface);max-height:420px;-webkit-overflow-scrolling:touch}
+table.sh{border-collapse:collapse;font-size:.94rem;width:100%}
+table.sh th{background:var(--head);border:1px solid var(--line2);font-weight:700;color:var(--muted);padding:2px 6px;position:sticky;top:0;z-index:1;min-width:76px}
+table.sh th.rh{position:sticky;left:0;z-index:2;min-width:34px;width:34px;text-align:center}
+table.sh th.on{background:var(--t-sheet);color:var(--sheet)}
+table.sh td{border:1px solid var(--line);padding:0;height:34px}
+table.sh td input{width:100%;height:100%;min-height:32px;border:0;background:transparent;padding:0 7px;color:var(--fg);outline:none}
+table.sh td.sel{outline:3px solid var(--sheet);outline-offset:-2px;background:var(--t-sheet)}
+table.sh td.num input{text-align:right}
+table.sh td.err input{color:var(--bad);font-weight:700}
+table.sh td.hdrc input{font-weight:700}
+table.sh td.fm input{color:var(--navy)}
+.chartbox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);margin-top:8px}
+.chartbox svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+.chartbox .b{transition:height .4s,y .4s}
+.chartbox text{font:600 11px var(--font);fill:var(--fg)}
+
+/* slide editor */
+.sgrid>*,.labgrid>*{min-width:0}
+.sgrid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+@media (max-width:640px){.sgrid{grid-template-columns:1fr}}
+.film{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:2px}
+@media (max-width:640px){.film{flex-direction:row;max-height:none;overflow-x:auto}}
+.thumb{flex:none;width:120px;aspect-ratio:16/9;border:2px solid var(--line2);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#fff;padding:0}
+.thumb.on{border-color:var(--slide);box-shadow:0 0 0 2px var(--t-slide)}
+.thumb .no{position:absolute;left:3px;top:2px;font-size:.7rem;font-weight:800;background:var(--slide);color:#fff;border-radius:4px;padding:0 4px;z-index:2}
+.thumb{container-type:inline-size}.thumb .sl{position:absolute;inset:0}
+.stage{aspect-ratio:16/9;width:100%;border:1px solid var(--line2);border-radius:8px;overflow:hidden;position:relative;container-type:inline-size}
+.sl{--bg1:#fff;--fg1:#1b2430;--ac1:#C9561A;background:var(--bg1);color:var(--fg1);width:100%;height:100%;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;font-family:Calibri,Carlito,"Segoe UI",sans-serif;position:relative}
+.sl.th-biru{--bg1:#EAF1FB;--fg1:#10294a;--ac1:#1F5FA8}
+.sl.th-hijau{--bg1:#E8F5EC;--fg1:#10361e;--ac1:#1D7A3C}
+.sl.th-gelap{--bg1:#16212e;--fg1:#f1f5f9;--ac1:#FFC857}
+.sl .stt{font-size:6.4cqw;font-weight:800;color:var(--ac1);line-height:1.15;margin:0 0 2.5cqw}
+.sl.lay-judul{text-align:center;align-items:center}
+.sl.lay-judul .stt{font-size:8.5cqw}
+.sl .ssub{font-size:3.6cqw;opacity:.9}
+.sl ul{margin:0;padding-left:5cqw;font-size:3.9cqw;line-height:1.4}
+.sl li{margin:.6cqw 0}
+.sl.lay-dua .cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+.sl .bar2{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:var(--ac1)}
+.sl.lay-judul .bar2{width:100%;height:1.8cqw;top:auto;bottom:0}
+.sl .pic{width:100%;aspect-ratio:4/3;border-radius:1.5cqw;background:var(--ac1);opacity:.85;display:grid;place-items:center;color:#fff;font-size:3.2cqw;font-weight:700}
+.sshow{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}
+.sshow.on{display:flex}
+.sshow .stage{width:min(96vw,calc(96vh * 16 / 9));border:0;border-radius:0}
+.sshow .ctl{color:#fff;margin-top:10px;display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap;justify-content:center}
+.sshow .ctl button{min-height:42px;min-width:44px;border-radius:8px;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:0 12px}
+.tr-pudar{animation:trp .6s ease}.tr-geser{animation:trg .5s ease}.tr-zoom{animation:trz .5s ease}
+@keyframes trp{from{opacity:0}to{opacity:1}}
+@keyframes trg{from{transform:translateX(100%)}to{transform:none}}
+@keyframes trz{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.anim-muncul li{opacity:0;animation:trp .5s forwards}
+.anim-muncul li:nth-child(1){animation-delay:.3s}.anim-muncul li:nth-child(2){animation-delay:.8s}.anim-muncul li:nth-child(3){animation-delay:1.3s}.anim-muncul li:nth-child(4){animation-delay:1.8s}.anim-muncul li:nth-child(5){animation-delay:2.3s}.anim-muncul li:nth-child(6){animation-delay:2.8s}.anim-muncul li:nth-child(n+7){animation-delay:3.2s}
+
+/* skenario */
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.sc .tx{font-weight:700;margin-bottom:6px}
+.sc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.sc .bt button{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sc .bt button.d:hover{border-color:var(--doc)}.sc .bt button.s:hover{border-color:var(--sheet)}.sc .bt button.p:hover{border-color:var(--slide)}
+.sc .why{display:none;margin-top:6px;font-size:.94rem}
+.sc.ok{border-color:var(--good);background:var(--t-green)}.sc.no{border-color:var(--bad);background:var(--t-bad)}
+.sc.ok .why,.sc.no .why{display:block}
+.sc .bt button.right{border-color:var(--good);background:var(--t-green)}.sc .bt button.wrong{border-color:var(--bad);background:var(--t-bad)}
+
+/* pintasan */
+.keyq{text-align:center;padding:16px 10px;border:2px dashed var(--line2);border-radius:14px;background:var(--surface)}
+.keyq .act{font-size:1.25rem;font-weight:800;color:var(--navy)}
+.keyq .combo{margin-top:8px;display:flex;gap:6px;justify-content:center;min-height:42px}
+.keyq .combo kbd{font-size:1.1rem;padding:3px 12px}
+.keyq.ok{border-color:var(--good);background:var(--t-green)}.keyq.no{border-color:var(--bad);background:var(--t-bad);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* kuis */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:10px;background:var(--surface)}
+.q.ok{border-color:var(--good);background:var(--t-green)}.q.no{border-color:var(--bad);background:var(--t-bad)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .lv{font-size:.74rem;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px;background:var(--t-navy);color:var(--navy);vertical-align:1px}
+.q .op{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:4px 10px;margin:4px 0}
+.q .op .l{width:27px;height:27px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:700;flex:none}
+.q .op:hover:not(:disabled){border-color:var(--blue)}
+.q .op.right{border-color:var(--good);background:var(--t-green)}.q .op.wrong{border-color:var(--bad);background:var(--t-bad)}
+.q .op:disabled{cursor:default;opacity:1;color:inherit}
+.q .op[aria-pressed="true"]{border-color:var(--blue);background:var(--t-blue)}
+.q .op.right[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.q .op.wrong[aria-pressed="true"]{border-color:var(--bad);background:var(--t-bad)}
+.q .fb{display:none;margin-top:6px;font-size:.95rem}.q .fb.show{display:block}
+.q .fld{margin:4px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.mrow>span{flex:1 1 220px}.mrow select{flex:1 1 200px}
+select.msel{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+select.msel.okf{border-color:var(--good);background:var(--t-green)}select.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.ar{display:flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:var(--t-navy);border-radius:9px;padding:3px 6px;margin:4px 0}
+.ar .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.ar .nm{flex:1;font-weight:600}
+.ar button{min-width:42px;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:700;color:var(--navy)}
+.ar.ok{border-color:var(--good);background:var(--t-green)}.ar.bad{border-color:var(--bad);background:var(--t-bad)}
+.rub .chal li{cursor:pointer}
+.timer{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub[hidden]{display:none}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.jump a{min-height:38px;display:inline-flex;align-items:center;padding:0 13px;border:1.5px solid var(--line2);border-radius:19px;background:var(--surface);color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jump a:hover{border-color:var(--navy)}
+
+/* refleksi */
+.prog{display:grid;gap:10px}
+.prog .r{display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center}
+@media (max-width:520px){.prog .r{grid-template-columns:1fr 1fr 48px}}
+.rate{display:grid;gap:8px;margin:8px 0}
+.rate .rw{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.rate .ch{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate .ch label{flex:1 1 90px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1.5px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:700;text-align:center;font-size:.9rem;padding:0 6px}
+.rate .ch input{position:absolute;opacity:0;pointer-events:none}
+.rate .ch label:has(input:checked){background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.rate .ch label:has(input:focus-visible){outline:3px solid var(--focus)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.stat{background:var(--t-blue);border-radius:11px;padding:8px 11px}
+.stat small{display:block}.stat b{font-size:1.2rem;color:var(--navy)}
+.src{display:grid;gap:8px}
+.src .it{border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--surface)}
+.src .it a{font-weight:700;overflow-wrap:anywhere}
+.src .it small{display:block;margin-top:2px}
+.search{display:flex;gap:6px;align-items:center;margin:6px 0}
+.search input{flex:1;min-height:42px;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--surface)}
+
+.toast{width:max-content;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--navy);color:var(--surface);padding:9px 16px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--surface);display:none;place-items:center;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0}
+#top.on{display:grid}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+footer b{color:var(--navy)}
+.noscript{background:var(--t-bad);padding:12px;margin:12px 0;border-radius:8px}
+
+/* animasi muncul */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  nav.tabs,.tools,#top,#rbar,.btnrow,.toast,.heroprog,.accbar,.fld,.hart,.thm,.dtool,.fbar{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  h1,.hero .tp,.hero .sub,.eyebrow{color:#000}
+  .card,details.acc{break-inside:avoid;box-shadow:none}
+  section.pane[hidden]{display:block!important}
+  .sub[hidden]{display:block!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .svgbox{overflow:visible}
+  details.acc:not([open])>.body{display:block}
+}
+
+/* ===== TM2: OLE ===== */
+.lnkflow{animation:dash 1.4s linear infinite}
+.mini{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 10px;min-width:0}
+.mini.sheet{border-top:5px solid var(--sheet)}.mini.doc{border-top:5px solid var(--doc)}.mini.slide{border-top:5px solid var(--slide)}.mini.dlg{border-top:5px solid var(--gold)}
+.mh{font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mh.gold{color:var(--gold);justify-content:center}
+.mini small{display:block;color:var(--muted);margin-top:4px}
+.st{font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--t-green);color:var(--good)}
+.st:empty{display:none}.st.bad{background:var(--t-bad);color:var(--bad)}.st.warn{background:var(--t-gold);color:var(--gold)}
+.cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(120px,.6fr) minmax(0,1.1fr);gap:10px;align-items:stretch;outline:none}
+.cpgrid:focus-visible{box-shadow:0 0 0 3px var(--focus);border-radius:12px}
+.olegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.olegrid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr) minmax(0,1.3fr);gap:10px;margin:8px 0;align-items:start}
+@media (max-width:760px){.cpgrid,.olegrid,.olegrid3{grid-template-columns:1fr}}
+table.mt{border-collapse:collapse;width:100%;font-size:.94rem}
+table.mt th{background:var(--head);border:1px solid var(--line2);padding:3px 7px;text-align:left}
+table.mt td{border:1px solid var(--line);padding:3px 7px}
+table.mt td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.mt tr.pick td{background:var(--t-sheet);outline:2px solid var(--sheet);outline-offset:-2px}
+table.mt tr.rowb{cursor:pointer}
+table.mt tr.rowb:focus-visible{outline:3px solid var(--focus)}
+table.mt tr.tot td{font-weight:800;background:var(--head)}
+table.mt.ed input{width:76px;min-height:32px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);text-align:right;padding:0 6px}
+table.mt.ed input.flash,.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--focus)}}
+.clipcol{border:2px dashed var(--gold);border-radius:12px;padding:8px;background:var(--t-gold);display:flex;flex-direction:column}
+.clipbox{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;min-height:90px;font-size:.92rem;color:var(--muted)}
+.clipbox .ci{width:100%;background:var(--surface);border:1.5px solid var(--gold);border-radius:8px;padding:2px 6px;color:var(--fg);font-weight:600}
+.clipbox .k{font-weight:800;color:var(--gold)}
+.cpdoc{min-height:120px;background:#fff;color:#111;border-radius:6px;padding:8px 10px;font-size:.94rem;box-shadow:inset 0 0 0 1px var(--line2)}
+.cpdoc .ln{padding:1px 0;border-bottom:1px dotted #bbb;animation:pop .35s ease}
+.cpdoc .ph{color:#777;font-style:italic}
+@keyframes pop{from{background:#FFF3D6;transform:translateX(-6px)}to{background:transparent;transform:none}}
+.oledoc{background:#fff;color:#111;border-radius:6px;padding:10px 12px;min-height:150px;box-shadow:inset 0 0 0 1px var(--line2);font-size:.94rem}
+.oledoc .hd{font-weight:800;color:#1F3864;margin-bottom:4px}
+.oledoc .none{color:#777;font-style:italic}
+.oleobj{border:2px solid #999;border-radius:8px;padding:6px 8px;margin:8px 0;position:relative;cursor:pointer;background:#fff}
+.oleobj.e{border-color:var(--bad)}.oleobj.l{border-color:#1D7A3C}.oleobj.x{border-color:#999;border-style:dashed}
+.oleobj:focus-visible{outline:3px solid var(--focus)}
+.oleobj .tg{display:inline-flex;gap:6px;align-items:center;font-size:.76rem;font-weight:800;border-radius:999px;padding:0 9px;margin-bottom:4px}
+.oleobj.e .tg{background:#FBE3DF;color:#9C2A1A}.oleobj.l .tg{background:#DDF2E3;color:#1D7A3C}.oleobj.x .tg{background:#eee;color:#555}
+.oleobj .tg.stale{background:#FFF3D6;color:#7A4B00;margin-left:4px}
+.oleobj .eb{position:absolute;right:6px;top:6px;min-height:30px;border:1.5px solid #999;border-radius:6px;background:#fff;color:#222;font-size:.8rem;font-weight:700;padding:0 8px}
+.oleobj table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:2px}
+.oleobj td,.oleobj th{border:1px solid #999;padding:1px 6px;color:#111}
+.oleobj td.n{text-align:right}
+.oleobj th{background:#e9eef4;text-align:left}
+.oleobj tr.tot td{font-weight:800;background:#f1f1f1}
+.oleobj input{width:64px;min-height:28px;text-align:right;border:1.5px solid #1F4E79;border-radius:5px;color:#111;background:#fff}
+.oleobj .err{color:#B8321F;font-weight:800;padding:8px 4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:4px}
+.bars i{flex:1;background:var(--sheet);border-radius:3px 3px 0 0;position:relative;min-width:12px;transition:height .4s}
+.oleobj.e .bars i{background:#C9561A}
+.bars i::after{content:attr(data-l);position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:.62rem;color:#555;white-space:nowrap}
+.bars{margin-bottom:16px}
+.icobox{display:flex;gap:8px;align-items:center;font-weight:700;color:#1D7A3C}
+.icobox svg{width:34px;height:34px;stroke:#1D7A3C;fill:none;stroke-width:1.8}
+.sizebar{display:grid;gap:6px;margin:8px 0}
+.sizebar .sr{display:grid;grid-template-columns:130px 1fr 70px;gap:8px;align-items:center;font-size:.9rem}
+.sizebar .tr{background:var(--head);border-radius:6px;height:14px;overflow:hidden}
+.sizebar .tr i{display:block;height:100%;background:var(--doc);transition:width .5s}
+.oleslide{background:#fff;color:#111;border-radius:6px;min-height:190px;padding:8px 12px;box-shadow:inset 0 0 0 1px var(--line2);overflow:visible;font-size:.9rem}
+.oleslide .st1{font-weight:800;color:var(--slide);font-size:1.05rem;margin-bottom:4px}
+.oleslide .objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.oleslide .oleobj{margin:0;font-size:.82rem}
+.mini.dlg label{display:flex;flex-direction:column;gap:2px;font-weight:700;margin:4px 0}
+.mini.dlg label.rd{flex-direction:row;align-items:center;gap:6px;font-weight:600;min-height:34px}
+.mini.dlg input[type=checkbox],.mini.dlg input[type=radio]{width:18px;height:18px}
+.mini.dlg select,.fld select{min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);padding:0 6px;max-width:100%}
+.fs{display:grid;gap:6px;font-size:.92rem}
+.fs .fo{border:1.5px solid var(--line2);border-radius:8px;padding:4px 8px;background:var(--surface)}
+.fs .fo b{display:block}
+.fs .fi2{display:flex;gap:6px;align-items:center;padding-left:6px;font-family:Consolas,"Liberation Mono",monospace;font-size:.88rem}
+.fs .fi2.hl{color:var(--good);font-weight:800}
+.lnkbox{font-family:Consolas,"Liberation Mono",monospace;font-size:.9rem;background:var(--code-bg);border-radius:8px;padding:6px 9px;margin-bottom:6px;overflow-wrap:anywhere}
+
+/* ===== TM3: mail merge dan daftar isi ===== */
+.mmex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:760px){.mmex{grid-template-columns:1fr}}
+.mmbox{border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:#111;padding:8px 12px;font-size:.94rem}
+.mmbox p{margin:6px 0;color:#111}
+.mmh{font-weight:800;color:var(--navy);font-size:.88rem;margin-bottom:2px}
+.mf{background:#FFF3D6;border:1.5px solid #E0A81B;border-radius:5px;padding:0 4px;color:#7A4B00;font-weight:700;white-space:nowrap}
+.mv{background:#DDF2E3;border-radius:5px;padding:0 4px;color:#14532D;font-weight:700}
+.mmletter{line-height:1.7}
+.mmletter select{min-height:32px;border:1.5px solid #E0A81B;border-radius:5px;background:#FFF3D6;color:#7A4B00;font-weight:700;max-width:100%;padding:0 4px}
+.mmletter select.ok{border-color:#1D7A3C;background:#DDF2E3;color:#14532D}
+.mmletter select.no{border-color:#B8321F;background:#FBE3DF;color:#9C2A1A}
+.mmletter p{margin:6px 0;color:#111}
+.mmout{border:2px solid var(--good);border-radius:12px;background:var(--t-green);padding:8px 12px;margin:8px 0;font-size:.92rem}
+.mmout ol{margin:4px 0 0 18px;padding:0}
+.mmout li.bad{color:#9C2A1A;font-weight:700}
+.m2 td,.m2 th{white-space:nowrap}
+.m2 td.cl{cursor:pointer}
+.m2 td.cl:hover{background:var(--t-gold)}
+.m2 td.cl:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.m2 td.flag,.m2 th.flag{outline:3px solid var(--accent);outline-offset:-3px;background:var(--t-gold)}
+.m2 td.hit{background:var(--t-green);outline:3px solid var(--good);outline-offset:-3px}
+.m2 td.fa{background:var(--t-bad);outline:3px solid var(--bad);outline-offset:-3px}
+.m2 tr.titr td{font-weight:800;background:var(--t-navy);text-align:center}
+.m2 tr.blk td{height:28px}
+.m2 th.cl{cursor:pointer}
+.m2out{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 12px;margin:8px 0;font-size:.92rem}
+.m2out ol{margin:4px 0 0 18px;padding:0}
+.m2out li.bad{color:var(--bad);font-weight:700}
+.m2out li.ok{color:var(--good)}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;border:1.5px solid var(--line2);border-radius:12px;background:var(--head);padding:8px;margin:8px 0}
+.ribbon button{min-height:54px;flex:1 1 112px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);font-weight:700;font-size:.88rem;padding:4px 6px;line-height:1.2}
+.ribbon button.dis{opacity:.55}
+.ribbon button.done{border-color:var(--good);background:var(--t-green)}
+.ribbon button.decoy{border-style:dashed}
+.ribbon button:focus-visible{outline:3px solid var(--focus)}
+.m3steps{margin:4px 0 0 20px;padding:0;font-size:.94rem}
+.m3steps li{margin:2px 0;color:var(--muted)}
+.m3steps li.on{color:var(--good);font-weight:800}
+.toc-doc .pr{display:grid;grid-template-columns:132px 1fr 46px;gap:6px;align-items:start;border-bottom:1px dotted #bbb;padding:3px 0}
+.toc-doc select{min-height:32px;border:1.5px solid #1F4E79;border-radius:5px;background:#fff;color:#111;font-size:.82rem;max-width:100%}
+.toc-doc .pt{color:#111;font-size:.9rem}
+.toc-doc .pt.h1{font:800 1.12rem Calibri,Carlito,sans-serif;color:#1F4E79}
+.toc-doc .pt.h2{font:800 1rem Calibri,Carlito,sans-serif;color:#2E75B6;padding-left:10px}
+.toc-doc .pt.h3{font:700 .94rem Calibri,Carlito,sans-serif;color:#2E75B6;padding-left:20px}
+.toc-doc .pg{font-size:.78rem;color:#666;text-align:right}
+.toc-box{min-height:150px}
+.toc-box .te{display:flex;gap:4px;align-items:baseline;color:#111;font-size:.92rem;padding:1px 0}
+.toc-box .te .tt{flex:none;max-width:78%}
+.toc-box .te i{flex:1;border-bottom:1.5px dotted #777;min-width:12px;transform:translateY(-3px)}
+.toc-box .te.l1{font-weight:800}.toc-box .te.l2{padding-left:14px}.toc-box .te.l3{padding-left:28px}
+.toc-box .none{color:#777;font-style:italic}
+.toc-box .err{color:#B8321F;font-weight:800}
+.mini.dlg .m3steps li{list-style:decimal}
+.lbl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lbl{border:1.5px dashed #888;border-radius:6px;padding:4px 8px;font-size:.86rem;color:#111;background:#fff}
+@media (max-width:520px){#m1Tbl th,#m1Tbl td{padding:3px 4px;font-size:.84rem;white-space:nowrap}}
+
+/* ===== TM19: mesin, lapisan ===== */
+.win .hs ellipse.hit{fill:transparent;stroke:transparent;stroke-width:3;transition:.2s}
+.win .hs:hover ellipse.hit,.win .hs:focus-visible ellipse.hit{fill:rgba(232,112,42,.13);stroke:var(--accent)}
+.win .hs.on ellipse.hit{fill:rgba(232,112,42,.18);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+.mprog{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 6px;border-radius:8px;border:1px solid transparent}
+.prow.cur{background:var(--t-gold);border-color:var(--gold)}
+.prow .pn{width:22px;text-align:right;font-weight:800;color:var(--muted)}
+.prow select,.prow input{min-height:36px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);padding:0 6px;font:inherit}
+.prow .pd{width:84px}
+.prow select.po{min-width:132px}
+.mmem{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.mmem .mc{border:1.5px solid var(--purple);background:var(--t-purple);border-radius:8px;padding:4px 2px;text-align:center}
+.mmem .mc small{display:block;font-weight:800;color:var(--purple)}
+.mmem .mc b{display:block;font-size:1.05rem}
+.mmem .mc.emp b{font-weight:500;color:var(--muted);font-size:.82rem}
+.mmem .mc.flash{animation:flash 1s ease 2}
+.mregs{display:flex;gap:8px;flex-wrap:wrap}
+.mregs .reg{flex:1 1 110px;border:1.5px solid var(--good);background:var(--t-green);border-radius:8px;padding:6px 8px;text-align:center}
+.mregs .reg.out{border-color:var(--slide);background:var(--t-slide)}
+.mregs .reg small{display:block;font-weight:700;color:var(--muted)}
+.mregs .reg b{font-size:1.3rem}
+.m3steps li.on{color:var(--good);font-weight:800}
+.m3steps li.cur{color:var(--fg);font-weight:800}
+.sc select{min-height:40px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+
+/* ===== TM20: penjadwal, status proses, multitasking ===== */
+.gantt{display:flex;min-height:56px;margin:10px 0 30px;position:relative;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface)}
+.gempty{padding:16px;color:var(--muted);align-self:center}
+.gseg{position:relative;min-width:2px;display:flex;align-items:center;justify-content:center;border-right:1.5px solid rgba(0,0,0,.28);color:#1a1a1a;font-weight:800;font-size:12px}
+.gseg:first-child{border-radius:7px 0 0 7px}
+.gseg.idle{background:repeating-linear-gradient(45deg,var(--line) 0 5px,var(--surface) 5px 10px)}
+.gseg b{overflow:hidden;white-space:nowrap;padding:0 2px}
+.gseg i{position:absolute;left:-1px;bottom:-21px;font:600 10.5px var(--font);color:var(--muted);font-style:normal}
+.gend{position:absolute;right:0;bottom:-21px;font:600 10.5px var(--font);color:var(--muted)}
+.stn{cursor:pointer;outline:none}.stn .box{transition:.2s}
+.stn:hover .box,.stn:focus-visible .box,.stn.on .box{fill:var(--t-gold);stroke-width:4}
+.tkrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:3px;margin:8px 0}
+.tk{height:30px;border-radius:5px;border:1px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#1a1a1a}
+.tk.idle{background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--surface) 4px 8px);border-style:dashed}
+.rng{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.rng input[type=range]{flex:1;min-width:140px}
+.rng b{min-width:56px}
+.prow .pnm{width:104px}.prow .pda,.prow .pdb{width:84px}
+.mprog .pn{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
+.phead{display:flex;gap:6px;padding:0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.phead span:nth-child(1){width:30px}.phead span:nth-child(2){width:104px}.phead span:nth-child(3),.phead span:nth-child(4){width:84px}
+
+/* ===== TM21: manajer sumber daya ===== */
+.rmapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.rmapp{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border:2px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.rmapp[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.rmapp .sw{width:16px;height:34px;border-radius:5px;border:1px solid rgba(0,0,0,.3);flex:none}
+.rmapp .in{display:flex;flex-direction:column;flex:1;min-width:0}.rmapp small{color:var(--muted);font-size:11.5px}
+.rmapp .go{font-weight:800;color:var(--accent)}
+.tk.os{background:var(--ink,#1F4E79);color:#fff;border-style:solid}
+.rmbar{display:flex;align-items:center;gap:8px;margin:4px 0}.rmbar .nm{width:110px;font-weight:700;font-size:13px}
+.rmbar .bar{flex:1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.rmbar .bar i{display:block;height:100%}
+
+</style>
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("bk7tm21.theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+<symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5l4 2.5-4 2.5z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 21c3-5 6-8 11-10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+
+<div id="rbar"></div>
+<div class="wrap">
+<header class="hero" id="mulai"><div class="in">
+<svg class="hart" viewBox="0 0 400 300" aria-hidden="true">
+  <g stroke="#FDEBDD" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"><path d="M200 150L90 70M200 150L310 70M200 150L90 230M200 150L310 230"/></g>
+  <circle cx="200" cy="150" r="52" fill="#1F4E79" stroke="#78B0F0" stroke-width="4"/><text x="200" y="146" fill="#fff" style="font:800 18px Calibri,Carlito,sans-serif;text-anchor:middle">Sistem</text><text x="200" y="168" fill="#fff" style="font:800 18px Calibri,Carlito,sans-serif;text-anchor:middle">operasi</text>
+  <g style="font:800 13px Calibri,Carlito,sans-serif;text-anchor:middle"><rect x="40" y="46" width="100" height="48" rx="12" fill="#9CC8F2"/><text x="90" y="76" fill="#10243a">CPU</text><rect x="260" y="46" width="100" height="48" rx="12" fill="#9EDDB4"/><text x="310" y="76" fill="#0d3b22">Memori</text><rect x="40" y="206" width="100" height="48" rx="12" fill="#F8B98A"/><text x="90" y="236" fill="#3a1d08">Input/output</text><rect x="260" y="206" width="100" height="48" rx="12" fill="#D2B5EE"/><text x="310" y="236" fill="#2e0f4d">Berkas</text></g>
+  <text x="200" y="282" style="font:800 12px Calibri,Carlito,sans-serif;fill:#FFC857;text-anchor:middle">Pengelola sumber daya</text>
+  <g fill="#FFC857"><circle cx="372" cy="22" r="5" class="blink"/><circle cx="20" cy="20" r="4"/><circle cx="378" cy="282" r="4"/></g>
+</svg>
+<button class="thm" id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<div class="txt">
+<div class="eyebrow">Informatika · Fase E · Kelas X · Berpikir Komputasional (BK6)</div>
+<h1>BK7-TM21 · Fungsi dan Peran Sistem Operasi sebagai Pengelola Sumber Daya</h1>
+<p class="tp"><b>Tujuan pembelajaran:</b> memahami fungsi dan peran sistem operasi sebagai pengelola sumber daya komputer serta merefleksikan penerapannya dalam perangkat sehari-hari.</p>
+<div class="sub">Mulai dari <b>Diagnostik</b>, lanjut ke <b>Materi</b>, coba <b>Ruang praktik</b> (manajer sumber daya, sumber daya apa, perangkat dan sistem operasi, izin aplikasi, diagnosis perangkat lambat), kerjakan <b>Latihan</b>, lalu isi <b>Refleksi</b>. <b>Halaman ini bekerja tanpa internet</b>; hanya tautan di tab Sumber yang butuh internet.</div>
+<div class="heroprog" aria-live="polite"><div class="row"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 19</span></div><div class="bar"><i id="hpBar"></i></div></div>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="Bagian halaman"><div class="in" id="tabs" role="tablist">
+<button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Diagnostik</button>
+<button role="tab" data-t="materi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Materi</button>
+<button role="tab" data-t="praktik" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>Ruang praktik</button>
+<button role="tab" data-t="latihan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Latihan</button>
+<button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Refleksi</button>
+<button role="tab" data-t="sumber" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Sumber</button>
+</div></nav>
+<noscript><div class="noscript">Halaman ini memakai JavaScript untuk bagian interaktif. Aktifkan JavaScript di browser.</div></noscript>
+
+<main>
+<!-- ===================== DIAGNOSTIK ===================== -->
+<section class="pane" id="p-diagnostik">
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><h2 style="margin:0">Skenario: tablet Bank Sampah yang semakin lambat</h2></div>
+<div class="svgbox"><svg viewBox="0 0 560 210" role="img" aria-label="Tablet Bank Sampah dengan banyak aplikasi terbuka dan indikator memori hampir penuh" style="max-width:640px">
+<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F5"/><stop offset="1" stop-color="#EAF6FC"/></linearGradient></defs>
+<rect width="560" height="210" rx="14" fill="url(#gsky)"/>
+<rect x="30" y="24" width="250" height="164" rx="16" fill="#2B3A4A"/><rect x="42" y="36" width="226" height="140" rx="8" fill="#F6FAFD"/>
+<g style="font:800 11px Calibri,Carlito,sans-serif;text-anchor:middle"><rect x="54" y="48" width="62" height="40" rx="9" fill="#9EDDB4"/><text x="85" y="73" fill="#0d3b22">Catat</text><rect x="124" y="48" width="62" height="40" rx="9" fill="#D2B5EE"/><text x="155" y="73" fill="#2e0f4d">Musik</text><rect x="194" y="48" width="62" height="40" rx="9" fill="#F8B98A"/><text x="225" y="73" fill="#3a1d08">Cetak</text><rect x="54" y="96" width="62" height="40" rx="9" fill="#9CC8F2"/><text x="85" y="121" fill="#10243a">Peramban</text><rect x="124" y="96" width="62" height="40" rx="9" fill="#F2AFC0"/><text x="155" y="121" fill="#4a1021">Video</text><rect x="194" y="96" width="62" height="40" rx="9" fill="#F2DA8C"/><text x="225" y="121" fill="#3d3000">Lembar</text></g>
+<text x="155" y="156" style="font:700 11.5px Calibri,Carlito,sans-serif;fill:#b3261e;text-anchor:middle">Memori hampir penuh</text><rect x="62" y="162" width="186" height="8" rx="4" fill="#d9e3ee"/><rect x="62" y="162" width="172" height="8" rx="4" fill="#d8453d"/>
+<path d="M296 106h50" stroke="#1F4E79" stroke-width="3" stroke-dasharray="6 5"/><path d="M342 98l10 8-10 8z" fill="#1F4E79"/>
+<rect x="364" y="58" width="150" height="96" rx="14" fill="#1F4E79"/><text x="439" y="92" style="font:800 15px Calibri,Carlito,sans-serif;fill:#fff;text-anchor:middle">Sistem operasi</text><text x="439" y="114" style="font:600 11.5px Calibri,Carlito,sans-serif;fill:#cfe3f7;text-anchor:middle">membagi CPU, memori,</text><text x="439" y="130" style="font:600 11.5px Calibri,Carlito,sans-serif;fill:#cfe3f7;text-anchor:middle">perangkat, berkas</text>
+<text x="439" y="184" style="font:700 11px Calibri,Carlito,sans-serif;fill:#1F4E79;text-anchor:middle">siapa yang mengatur semuanya?</text>
+</svg></div>
+<p>Petugas Bank Sampah <b>SMA Negeri 2 Tanjung Raja</b> membuka aplikasi pencatat setoran, musik, cetak rekap, peramban, video, dan lembar kerja sekaligus. Lama-lama tablet terasa lambat, pesan “memori hampir penuh” muncul, dan petugas bingung: <b>mengapa banyak aplikasi bisa berjalan, dan mengapa akhirnya ada batasnya?</b></p>
+<ol><li>Apa saja yang <b>dibutuhkan</b> setiap aplikasi supaya bisa berjalan di tablet itu?</li><li>Siapa yang <b>membagi</b> kebutuhan itu, dan apa yang terjadi bila persediaannya habis?</li></ol>
+<div class="callout gold"><b class="h">Catatan</b><p>Semua nama dan angka dalam halaman ini fiktif dan hanya untuk latihan. Pertanyaan pemandu: <b>apa fungsi dan peran sistem operasi sebagai pengelola sumber daya komputer, dan bagaimana kita menerapkan pemahaman itu pada perangkat sehari-hari?</b></p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">Ingat kembali bekalmu</h2></div>
+<p class="small">Catatan singkat dari materi sebelumnya. Baca dulu, lalu jawab pertanyaan diagnostik di bawah.</p>
+<div class="callout blue"><b class="h">Dari TM19 · Model lapisan bawang</b><p>Dari inti ke luar: <b>perangkat keras</b>, <b>kernel</b>, <b>shell dan program sistem</b>, <b>aplikasi</b>, dan <b>pengguna</b>. Kernel mengelola proses, memori, berkas, dan perangkat lewat <b>driver</b>.</p></div>
+<div class="callout blue"><b class="h">Dari TM20 · Multitasking dan input-proses-output</b><p>Penjadwal membagi waktu CPU kepada banyak <b>proses</b> bergantian (misalnya round robin dengan kuantum). Alur <b>input → proses → output</b> diatur sistem operasi lewat interupsi, driver, dan antrean.</p></div>
+<div class="callout gold"><b class="h">Catatan</b><p>Diagnostik ini <b>tidak dinilai</b>. Tujuannya agar kamu dan guru tahu bagian mana yang perlu diperkuat.</p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><h2 style="margin:0">Pertanyaan diagnostik</h2></div>
+<p class="small">Lima pertanyaan pengetahuan awal, lalu tiga pertanyaan <b>survei</b> (tidak ada jawaban benar atau salah).</p>
+<div id="diagBox"></div><div class="msg" id="diagRes"></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="diagRst">Ulangi diagnostik</button><button class="btn small" type="button" data-tab="materi">Lanjut ke Materi</button></div>
+</div>
+</section>
+
+<!-- ===================== MATERI ===================== -->
+<section class="pane" id="p-materi" hidden>
+<div class="card rv" id="tujuan"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Mulai dari pertanyaan</h2></div>
+<ul><li>Aplikasi di ponselmu berebut memori dan CPU, tetapi tetap bisa berjalan bersamaan. Siapa yang menjadi “wasit”-nya?</li><li>Windows, Android, dan iOS terlihat berbeda, tetapi apa tugas yang sama-sama mereka kerjakan?</li><li>Bagaimana pemahaman ini membantu kita memakai dan merawat perangkat dengan bijak?</li></ul>
+<nav class="jump" aria-label="Navigasi cepat materi"><a data-go="itp1">ITP-1 Sistem operasi sebagai pengelola sumber daya</a><a data-go="itp2">ITP-2 Contoh sistem operasi</a><a data-go="itp3">ITP-3 Refleksi penerapan</a><a data-go="peta">Peta pikiran</a><a data-go="kartu">Kartu istilah</a><a data-go="rangkuman">Rangkuman</a></nav></div>
+
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Tujuan dan indikator</h2></div>
+<div class="tablebox"><table class="t">
+<tr><th>Capaian (CP)</th><td>Murid mampu memahami peran sistem operasi.</td></tr>
+<tr><th>TP · TM21</th><td><b>Memahami fungsi dan peran sistem operasi sebagai pengelola sumber daya komputer serta merefleksikan penerapannya dalam perangkat sehari-hari.</b></td></tr>
+</table></div>
+<div class="tablebox"><table class="t"><tr><th>ITP</th><th>Murid mampu…</th><th>Ada di</th></tr>
+<tr><td><b>1</b></td><td>menjelaskan fungsi sistem operasi sebagai pengelola sumber daya komputer (CPU, memori, perangkat input/output).</td><td>Materi A · Praktik 1, 2 · Latihan</td></tr>
+<tr><td><b>2</b></td><td>mengidentifikasi contoh sistem operasi yang digunakan pada berbagai perangkat sehari-hari (komputer, ponsel).</td><td>Materi B · Praktik 3 · Latihan</td></tr>
+<tr><td><b>3</b></td><td>merefleksikan penerapan peran sistem operasi dalam pengalaman penggunaan perangkat digital sehari-hari.</td><td>Materi C · Praktik 4, 5 · Refleksi</td></tr></table></div>
+<h3>Perjalanan BK6 sampai BK7</h3>
+<div class="tl"><div class="tm"><b class="n">TM19 · BK6</b><p style="margin:0">Mesin konseptual sederhana dan model lapisan bawang.</p></div>
+<div class="tm"><b class="n">TM20 · BK6</b><p style="margin:0">Simulasi input-proses-output, multitasking, dan penjadwalan proses.</p></div>
+<div class="tm now"><b class="n">TM21 · sekarang</b><p style="margin:0">Fungsi dan peran sistem operasi sebagai pengelola sumber daya.</p></div>
+<div class="tm"><b class="n">Modul berikutnya</b><p style="margin:0">Mengikuti urutan pada ATP.</p></div></div>
+</div>
+
+<details class="acc rv"><summary>Catatan untuk guru: alur Pembelajaran Mendalam, TPACK-STEM, dan asesmen</summary><div class="body">
+<p class="small">Bagian ini boleh dibuka atau ditutup. Isinya usulan; silakan sesuaikan dengan kondisi kelas.</p>
+<div class="tablebox"><table class="t"><tr><th>Pengalaman belajar</th><th>Kegiatan murid</th><th>Fitur halaman</th><th>Waktu</th></tr>
+<tr><td><b>Memahami</b> (berkesadaran)</td><td>Menggali pertanyaan “siapa yang membagi CPU, memori, dan perangkat”, mengenal sumber daya komputer dan sepuluh peran sistem operasi pada Buku Siswa.</td><td>Diagnostik, Materi A, peta pikiran, kartu istilah</td><td>± 35 menit</td></tr>
+<tr><td><b>Mengaplikasi</b> (bermakna)</td><td>Mengelola sumber daya pada manajer sederhana, mengelompokkan situasi ke sumber daya, memasangkan perangkat dengan sistem operasi, menilai izin aplikasi, dan mendiagnosis perangkat lambat.</td><td>Materi B dan C, Praktik 1–5</td><td>± 60 menit</td></tr>
+<tr><td><b>Merefleksi</b> (menggembirakan)</td><td>Mengerjakan latihan, menuliskan jurnal refleksi tentang kebiasaan memakai perangkat, dan menyusun komitmen hemat sumber daya (semangat Adiwiyata).</td><td>Latihan, Refleksi</td><td>± 35 menit</td></tr></table></div>
+<h3>TPACK-STEM</h3>
+<ul><li><b>Content:</b> sumber daya komputer, peran sistem operasi (antarmuka, kontrol input/output, perangkat, pemuatan program, berkas, interupsi dan error, prosesor, memori, keamanan, jaringan), contoh sistem operasi pada berbagai perangkat.</li><li><b>Pedagogy:</b> inkuiri melalui simulasi, klasifikasi situasi, studi kasus perangkat lambat, diskusi izin aplikasi, dan jurnal refleksi.</li><li><b>Technology:</b> manajer sumber daya dalam halaman HTML; Task Manager atau pengaturan baterai/penyimpanan pada perangkat sungguhan.</li><li><b>Sains, Teknik, Matematika:</b> perhitungan persentase pemakaian memori dan CPU, perancangan kebiasaan hemat energi dan umur perangkat.</li></ul>
+<h3>Hubungan dengan berpikir komputasional</h3>
+<ul><li><b>Abstraksi:</b> sistem operasi menyembunyikan kerumitan perangkat keras dari aplikasi dan pengguna.</li><li><b>Dekomposisi:</b> tugas besar “mengelola komputer” dipecah menjadi peran-peran (CPU, memori, I/O, berkas, keamanan).</li><li><b>Pengenalan pola:</b> perangkat berbeda (komputer, ponsel, router) memakai peran yang sama.</li><li><b>Algoritma:</b> aturan alokasi memori dan penjadwalan CPU adalah algoritma.</li></ul>
+<h3>Dimensi Profil Lulusan yang relevan</h3>
+<p>Penalaran kritis (menganalisis penyebab perangkat lambat dan menimbang izin aplikasi), kemandirian (merawat perangkat sendiri), kewargaan digital (menjaga keamanan data), dan kepedulian lingkungan (hemat energi dan mengurangi limbah elektronik, sesuai Adiwiyata).</p>
+<h3>Miskonsepsi yang sering muncul</h3>
+<ul><li>“Sistem operasi hanyalah tampilan layar.”</li><li>“Android, Chrome, atau Word adalah sistem operasi” (membingungkan sistem operasi dengan aplikasi).</li><li>“Memori sama dengan penyimpanan.”</li><li>“Layar besar membuat perangkat pasti cepat.”</li><li>“Izin aplikasi tidak perlu diperiksa.”</li></ul>
+<h3>Diferensiasi dan asesmen</h3>
+<ul><li><b>Remedial:</b> ulangi Praktik 1 dan 2, kartu istilah, serta pilihan ganda dan benar-salah.</li><li><b>Pengayaan:</b> uraian HOTS, Tantangan 90 detik, menelusuri Task Manager atau <code>top</code> dan membuat laporan pemakaian sumber daya.</li><li><b>Asesmen:</b> awal (Diagnostik), formatif (Praktik dan Latihan otomatis), sumatif (uraian dengan rubrik dan jurnal refleksi).</li></ul>
+<h3>Catatan teknis</h3>
+<p>Rujukan Buku Siswa Bab 3 subbab A: definisi dan sepuluh peran sistem operasi serta contoh Windows, macOS, Linux, dan Android (sekitar hlm. 120–121). Buku tidak membahas klasifikasi sistem operasi secara rinci, sehingga sistem operasi tertanam, waktu nyata, dan server pada halaman ini bersumber dari rujukan tambahan di tab Sumber. Nomor halaman mengikuti edisi revisi yang digunakan penyusun; mohon periksa pada buku Anda. Simulator menyederhanakan konsepnya (memori 16 blok, bobot CPU sama rata menurut bobot aplikasi).</p>
+</div></details>
+
+<!-- PETA PIKIRAN -->
+<div class="card rv" id="peta"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div>
+<p class="small">Ketuk atau tekan Enter pada simpul untuk membaca penjelasannya. Geser ke samping bila layar sempit.</p>
+<div class="svgbox min mm"><svg id="mmSvg" viewBox="0 55 800 450" role="group" aria-label="Peta pikiran fungsi dan peran sistem operasi"></svg></div>
+<div class="mminfo" id="mmInfo" aria-live="polite"><b class="t">Pilih salah satu simpul.</b></div>
+<details class="acc" style="margin-top:10px"><summary>Versi teks peta konsep</summary><div class="body">
+<div class="cmap"><div class="cm-root">Fungsi dan peran sistem operasi</div>
+<div class="cm-br">
+<div class="cm-b c-blue"><h4>Sumber daya</h4><ul><li>CPU</li><li>Memori (RAM)</li><li>Perangkat input/output</li><li>Penyimpanan dan jaringan</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-green"><h4>Peran utama</h4><ul><li>Antarmuka</li><li>Memuat dan menjalankan program</li><li>Interupsi dan kesalahan</li><li>Keamanan</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-orange"><h4>Contoh sistem operasi</h4><ul><li>Komputer: Windows, macOS, Linux</li><li>Ponsel: Android, iOS</li><li>Tertanam dan server</li></ul><a data-go="itp2">ITP-2</a></div>
+<div class="cm-b c-purple"><h4>Refleksi</h4><ul><li>Hemat sumber daya</li><li>Pembaruan</li><li>Izin aplikasi</li><li>Perawatan perangkat</li></ul><a data-go="itp3">ITP-3</a></div>
+</div></div></details>
+</div>
+
+<div class="accbar"><button class="btn ghost small" type="button" id="accOpen">Buka semua pengayaan</button><button class="btn ghost small" type="button" id="accClose">Tutup semua</button></div>
+
+<!-- ITP 1 -->
+<div class="card itp rv" id="itp1"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">A. Sistem operasi sebagai pengelola sumber daya</h2></div><button class="btn small" data-paham="1" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Sistem operasi dan sumber daya</b><p><b>Sumber daya komputer</b> adalah hal yang dibutuhkan program supaya dapat berjalan: <b>CPU</b>, <b>memori (RAM)</b>, <b>perangkat input dan output</b>, <b>penyimpanan dan berkas</b>, serta <b>jaringan</b>. Persediaannya terbatas, sedangkan aplikasinya banyak. <b>Sistem operasi</b> adalah “manajer” yang <b>membagi</b> (mengalokasikan), <b>mengatur</b>, dan <b>melindungi</b> sumber daya itu agar semua aplikasi dapat berjalan secara efisien, adil, dan aman.</p></div>
+
+<h3>Analogi: kepala Bank Sampah</h3>
+<div class="tablebox"><table class="t"><tr><th>Di Bank Sampah</th><th>Di komputer</th></tr>
+<tr><td>Petugas yang melayani nasabah bergantian</td><td>CPU, dibagi lewat penjadwal proses</td></tr>
+<tr><td>Meja kerja yang jumlahnya terbatas</td><td>Memori (RAM), dibagi per aplikasi</td></tr>
+<tr><td>Timbangan dan printer yang dipakai bergantian</td><td>Perangkat input/output, diatur lewat driver dan antrean</td></tr>
+<tr><td>Gudang dan buku besar</td><td>Penyimpanan dan sistem berkas</td></tr>
+<tr><td>Kunci dan daftar petugas yang berwenang</td><td>Keamanan, login, dan izin</td></tr></table></div>
+
+<h3>Jelajahi: lima sumber daya</h3>
+<p>Ketuk salah satu sumber daya untuk melihat bagaimana sistem operasi mengelolanya.</p>
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 330" role="group" aria-label="Sistem operasi di tengah mengelola CPU, memori, perangkat input dan output, penyimpanan, dan jaringan" style="max-width:720px">
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>
+<rect class="box" x="250" y="4" width="220" height="40" rx="12" stroke="var(--muted)"/><text x="360" y="29" class="h">Aplikasi dan pengguna</text>
+<path class="arr" d="M360 46V90" marker-end="url(#ah1)"/>
+<circle cx="360" cy="150" r="58" fill="var(--t-green)" stroke="var(--good)" stroke-width="3"/><text x="360" y="146" class="h">Sistem</text><text x="360" y="166" class="h">operasi</text>
+<path class="arr" d="M304 130L174 96" marker-end="url(#ah1)"/><path class="arr" d="M304 170L174 212" marker-end="url(#ah1)"/><path class="arr" d="M416 130L546 96" marker-end="url(#ah1)"/><path class="arr" d="M416 170L546 212" marker-end="url(#ah1)"/><path class="arr" d="M360 208V258" marker-end="url(#ah1)"/>
+<g class="stn" data-s="0" tabindex="0" role="button" aria-label="CPU"><rect class="box" x="30" y="60" width="140" height="54" rx="12" stroke="var(--doc)"/><text x="100" y="93" class="h">CPU</text></g>
+<g class="stn" data-s="1" tabindex="0" role="button" aria-label="Memori"><rect class="box" x="30" y="190" width="140" height="54" rx="12" stroke="var(--purple)"/><text x="100" y="223" class="h">Memori (RAM)</text></g>
+<g class="stn" data-s="2" tabindex="0" role="button" aria-label="Perangkat input dan output"><rect class="box" x="550" y="60" width="140" height="54" rx="12" stroke="var(--slide)"/><text x="620" y="93" class="h">Perangkat I/O</text></g>
+<g class="stn" data-s="3" tabindex="0" role="button" aria-label="Penyimpanan dan berkas"><rect class="box" x="550" y="190" width="140" height="54" rx="12" stroke="var(--sheet)"/><text x="620" y="215" class="h">Penyimpanan</text><text x="620" y="233" class="s">dan berkas</text></g>
+<g class="stn" data-s="4" tabindex="0" role="button" aria-label="Jaringan"><rect class="box" x="290" y="262" width="140" height="54" rx="12" stroke="var(--gold)"/><text x="360" y="295" class="h">Jaringan</text></g>
+</svg></div>
+<div class="dayinfo" id="rsInfo" aria-live="polite"><b class="t">Pilih salah satu sumber daya.</b></div>
+
+<h3>Sepuluh peran sistem operasi menurut Buku Siswa</h3>
+<div class="tablebox"><table class="t"><tr><th>No</th><th>Peran</th><th>Terkait</th><th>Contoh sehari-hari</th></tr>
+<tr><td>1</td><td>Menyediakan antarmuka bagi pengguna</td><td>Pengguna</td><td>Ikon, jendela, layar sentuh</td></tr>
+<tr><td>2</td><td>Mengendalikan input dan output</td><td>Perangkat I/O</td><td>Keyboard, layar, printer</td></tr>
+<tr><td>3</td><td>Mengelola beragam perangkat keras yang terhubung</td><td>Perangkat</td><td>Flash disk atau printer baru dikenali</td></tr>
+<tr><td>4</td><td>Mengelola pemuatan dan penjalanan perangkat lunak</td><td>Proses dan memori</td><td>Membuka dan menutup aplikasi</td></tr>
+<tr><td>5</td><td>Mengelola berkas (save, copy, sort, delete)</td><td>Penyimpanan</td><td>Menyimpan foto, menghapus dokumen</td></tr>
+<tr><td>6</td><td>Menangani interupsi dan kesalahan (error)</td><td>Seluruh sistem</td><td>Tombol ditekan, pesan galat</td></tr>
+<tr><td>7</td><td>Mengelola penggunaan prosesor</td><td>CPU</td><td>Giliran antaraplikasi</td></tr>
+<tr><td>8</td><td>Mengelola penggunaan memori</td><td>RAM</td><td>Aplikasi berat memakai banyak RAM</td></tr>
+<tr><td>9</td><td>Mengelola keamanan sistem dari akses tidak berwenang</td><td>Keamanan</td><td>Login, PIN, izin aplikasi</td></tr>
+<tr><td>10</td><td>Menangani komunikasi dengan perangkat jaringan</td><td>Jaringan</td><td>Wi-Fi, peramban memuat laman</td></tr></table></div>
+<p class="small">Daftar ini mengikuti Buku Siswa Informatika Kelas X Bab 3.A; pengelompokan pada kolom “Terkait” dan kolom contoh adalah tambahan penyusun.</p>
+
+<h3>Memori dan penyimpanan itu berbeda</h3>
+<div class="tablebox"><table class="t"><tr><th></th><th>Memori (RAM)</th><th>Penyimpanan (flash, SSD, HDD)</th></tr>
+<tr><th>Fungsi</th><td>Tempat kerja program dan data yang sedang dipakai</td><td>Tempat menyimpan data dan program</td></tr>
+<tr><th>Sifat</th><td>Sementara: isinya hilang saat perangkat mati</td><td>Permanen: tetap ada walau perangkat mati</td></tr>
+<tr><th>Kecepatan</th><td>Sangat cepat</td><td>Lebih lambat</td></tr>
+<tr><th>Bila penuh</th><td>Aplikasi melambat atau ditolak dibuka; sistem dapat memakai ruang penyimpanan sebagai cadangan yang jauh lebih lambat</td><td>Tidak dapat menyimpan berkas baru</td></tr></table></div>
+
+<h3>Tiga tujuan pengelolaan</h3>
+<ul><li><b>Efisien:</b> sumber daya tidak menganggur dan tidak terbuang.</li><li><b>Adil:</b> setiap aplikasi mendapat bagian, tidak ada yang kelaparan.</li><li><b>Aman:</b> aplikasi tidak saling mengganggu dan tidak mengakses yang bukan haknya.</li></ul>
+<div class="callout purple"><b class="h">Miskonsepsi</b><p>“Sistem operasi itu tampilan layar.” Tampilan (antarmuka) hanyalah satu dari sepuluh peran. Sebagian besar kerja sistem operasi tidak terlihat: membagi CPU, menjaga memori, dan mengatur perangkat.</p></div>
+</div>
+
+<!-- ITP 2 -->
+<div class="card itp rv" id="itp2"><div class="row"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 style="margin:0">B. Contoh sistem operasi pada perangkat sehari-hari</h2></div><button class="btn small" data-paham="2" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Banyak sistem operasi, tugas yang sama</b><p>Buku Siswa menyebut <b>Windows, macOS, dan Linux</b> sebagai sistem operasi komputer yang banyak dipakai, dan <b>Android</b> sebagai sistem operasi ponsel pintar. Perangkatnya berbeda-beda, tetapi semuanya mengelola <b>CPU, memori, perangkat, berkas, dan keamanan</b>. Yang berbeda adalah pembuat, antarmuka, dan perangkat sasarannya.</p></div>
+
+<h3>Jelajahi: sistem operasi menurut jenis perangkat</h3>
+<div class="seg" id="osSeg" role="group" aria-label="Pilih jenis perangkat"></div>
+<div class="tablebox"><table class="t" id="osTab"></table></div>
+<div class="dayinfo" id="osInfo" aria-live="polite"></div>
+
+<h3>Sama dan beda</h3>
+<div class="tablebox"><table class="t"><tr><th></th><th>Persamaan</th><th>Perbedaan</th></tr>
+<tr><th>Peran</th><td>Mengelola CPU, memori, perangkat, berkas, jaringan, dan keamanan</td><td>Kelengkapan fitur: perangkat tertanam hanya memuat yang dibutuhkan</td></tr>
+<tr><th>Antarmuka</th><td>Memberi cara berinteraksi bagi pengguna</td><td>Mouse dan keyboard (Windows, macOS, Linux), layar sentuh (Android, iOS), tanpa layar (router)</td></tr>
+<tr><th>Pengembang</th><td>—</td><td>Microsoft (Windows), Apple (macOS, iOS), Google (Android, ChromeOS), komunitas (Linux)</td></tr>
+<tr><th>Aplikasi</th><td>Aplikasi berjalan di atas sistem operasi</td><td>Aplikasi dibuat untuk sistem operasi tertentu</td></tr></table></div>
+
+<div class="callout gold"><b class="h">Mengapa aplikasi Windows tidak langsung jalan di Android?</b><p>Aplikasi meminta layanan sistem operasi lewat <b>panggilan sistem dan antarmuka pemrograman</b> yang berbeda pada tiap sistem operasi. Karena itu pengembang membuat versi berbeda, atau memakai teknologi lintas platform seperti aplikasi web.</p></div>
+
+<h3>Mengecek sistem operasi perangkatmu</h3>
+<div class="tablebox"><table class="t"><tr><th>Perangkat</th><th>Langkah umum</th></tr>
+<tr><td>Windows</td><td>Buka Pengaturan, pilih Sistem, lalu Tentang (About)</td></tr>
+<tr><td>Android</td><td>Buka Pengaturan, cari Tentang ponsel, lihat versi Android</td></tr>
+<tr><td>iPhone</td><td>Buka Pengaturan, pilih Umum, lalu Tentang</td></tr>
+<tr><td>Linux (opsional)</td><td>Buka terminal, ketik <code>cat /etc/os-release</code></td></tr></table></div>
+<p class="small">Nama menu dapat berbeda antarversi dan antarmerek.</p>
+
+<h3>Lembar observasi perangkat</h3>
+<div class="tablebox"><table class="t"><tr><th>Perangkat</th><th>Sistem operasi dan versinya</th><th>Satu hal yang dikelola</th></tr>
+<tr><td>Ponselku</td><td>………………</td><td>………………</td></tr>
+<tr><td>Laptop atau komputer sekolah</td><td>………………</td><td>………………</td></tr>
+<tr><td>Satu perangkat tertanam (router, TV, mesin cuci)</td><td>………………</td><td>………………</td></tr></table></div>
+<div class="callout green"><b class="h">Sumber terbuka dan tertutup</b><p>Kernel <b>Linux</b> bersumber terbuka: kodenya dapat dipelajari dan diubah, dan menjadi dasar banyak sistem (termasuk Android). Windows, macOS, dan iOS bersifat tertutup dan dikembangkan oleh perusahaan masing-masing.</p></div>
+</div>
+
+<!-- ITP 3 -->
+<div class="card itp rv" id="itp3"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">C. Merefleksikan peran sistem operasi dalam keseharian</h2></div><button class="btn small" data-paham="3" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Dari konsep ke kebiasaan</b><p>Banyak kejadian sehari-hari di ponsel dan laptop sebenarnya adalah <b>pekerjaan sistem operasi</b>. Dengan mengenalinya, kita dapat memakai perangkat lebih bijak: lebih cepat, lebih aman, lebih hemat energi, dan lebih awet.</p></div>
+
+<h3>Kejadian sehari-hari dan peran sistem operasi</h3>
+<div class="tablebox"><table class="t"><tr><th>Yang kamu alami</th><th>Peran sistem operasi</th><th>Tindakan yang bijak</th></tr>
+<tr><td>Notifikasi muncul saat bermain musik</td><td>Menangani interupsi dan membagi CPU</td><td>Matikan notifikasi yang tidak penting</td></tr>
+<tr><td>Ponsel makin lambat setelah banyak aplikasi dibuka</td><td>Mengelola memori dan prosesor yang terbatas</td><td>Tutup aplikasi yang tidak dipakai; mulai ulang</td></tr>
+<tr><td>Aplikasi bertanya “Izinkan akses kamera?”</td><td>Mengelola keamanan dan izin</td><td>Izinkan seperlunya, cabut bila tidak lagi diperlukan</td></tr>
+<tr><td>Muncul pemberitahuan pembaruan sistem</td><td>Perbaikan keamanan dan kinerja</td><td>Pasang saat daya cukup dan terhubung internet</td></tr>
+<tr><td>Flash disk dicolok dan langsung terbaca</td><td>Mengelola perangkat (driver) dan berkas</td><td>Cabut dengan aman (eject)</td></tr>
+<tr><td>Foto tersimpan di folder Galeri</td><td>Mengelola berkas</td><td>Hapus berkas tak terpakai agar penyimpanan lega</td></tr>
+<tr><td>Baterai cepat habis</td><td>Mengelola penggunaan perangkat keras dan daya</td><td>Kurangi kecerahan; tutup aplikasi di latar</td></tr></table></div>
+
+<h3>Mengamati sumber daya di perangkatmu</h3>
+<div class="tablebox"><table class="t"><tr><th>Perangkat</th><th>Langkah</th></tr>
+<tr><td>Windows</td><td>Tekan <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> untuk membuka Task Manager; lihat tab Processes dan Performance</td></tr>
+<tr><td>Android</td><td>Buka Pengaturan lalu cari bagian baterai atau penyimpanan (nama menu dapat berbeda antarmerek)</td></tr>
+<tr><td>Linux (opsional)</td><td>Ketik <code>top</code> di terminal</td></tr></table></div>
+<div class="callout gold"><b class="h">Tugas pengamatan</b><p>Catat tiga aplikasi atau proses yang paling banyak memakai memori, CPU, atau baterai di perangkatmu. Peran sistem operasi apa yang sedang bekerja di sana?</p></div>
+
+<h3>Pertanyaan refleksi terpandu</h3>
+<ol><li>Peran sistem operasi mana yang paling sering kamu rasakan tanpa kamu sadari?</li><li>Kapan terakhir kali perangkatmu terasa lambat, dan sumber daya apa yang mungkin terbebani?</li><li>Aplikasi apa yang meminta izin lebih banyak daripada yang ia perlukan?</li><li>Apa satu kebiasaan baru yang akan kamu terapkan?</li></ol>
+<div class="callout green"><b class="h">Kaitan dengan Adiwiyata</b><p>Menutup aplikasi yang tidak dipakai, memperbarui sistem agar perangkat awet, dan merawat perangkat mengurangi pemborosan energi dan <b>limbah elektronik</b>. Kebiasaan kecil di perangkat adalah bagian dari sekolah yang peduli lingkungan.</p></div>
+</div>
+
+<div class="card rv" id="kartu"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Kartu istilah</h2></div>
+<p class="small">Ketuk kartu untuk membaliknya. Gunakan tombol untuk berpindah. Tombol <b>Acak</b> mengacak urutan kartu.</p>
+<div class="fc"><button class="fcard" id="fcard" type="button" aria-live="polite"><div class="face front"><div class="hint" id="fcNo"></div><div class="term" id="fcTerm"></div><div class="hint">ketuk untuk melihat artinya</div></div><div class="face back"><div id="fcDef"></div><div class="ex" id="fcEx"></div></div></button></div>
+<div class="fcnav"><button class="btn ghost small" type="button" id="fcPrev">Sebelumnya</button><button class="btn ghost small" type="button" id="fcShuf">Acak</button><button class="btn small" type="button" id="fcNext">Berikutnya</button></div>
+</div>
+
+<!-- RANGKUMAN -->
+<div class="card rv" id="rangkuman"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">Rangkuman inti</h2></div>
+<div class="tablebox"><table class="t"><tr><th></th><th>Pengelola sumber daya</th><th>Contoh sistem operasi</th><th>Refleksi penerapan</th></tr>
+<tr><th>Gagasan</th><td>Sistem operasi membagi, mengatur, dan melindungi sumber daya</td><td>Beragam sistem operasi menjalankan tugas yang sama</td><td>Kebiasaan bijak memakai dan merawat perangkat</td></tr>
+<tr><th>Istilah</th><td>CPU, memori, I/O, penyimpanan, jaringan, driver, izin</td><td>Windows, macOS, Linux, Android, iOS, tertanam</td><td>Tutup aplikasi, pembaruan, izin, hemat energi</td></tr>
+<tr><th>Konsep BK</th><td>Abstraksi, dekomposisi</td><td>Pengenalan pola</td><td>Evaluasi dan perbaikan</td></tr></table></div>
+<ul><li><b>Sumber daya komputer</b>: CPU, memori, perangkat input/output, penyimpanan, dan jaringan; jumlahnya terbatas.</li><li><b>Sistem operasi</b> mengalokasikan, mengatur, dan melindungi sumber daya (efisien, adil, aman) dan menyediakan antarmuka.</li><li>Buku Siswa menyebut sepuluh peran, dari antarmuka sampai komunikasi dengan perangkat jaringan.</li><li>Contoh: <b>Windows, macOS, Linux</b> (komputer), <b>Android</b> dan iOS (ponsel), serta sistem operasi tertanam pada router, TV, dan mesin cuci.</li><li>Pengguna dapat membantu: tutup aplikasi yang tidak dipakai, pasang pembaruan, periksa izin aplikasi, dan rawat perangkat.</li></ul>
+<div class="callout blue"><b class="h">Jembatan ke modul berikutnya</b><p>Dengan TM19–TM21 kamu telah mempelajari mesin konseptual, simulasi input-proses-output, dan peran sistem operasi. Lanjutkan ke modul berikutnya sesuai urutan pada ATP.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-tab="praktik">Lanjut ke Ruang praktik</button></div>
+</div>
+</section>
+
+<!-- ===================== PRAKTIK ===================== -->
+<section class="pane" id="p-praktik" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Ruang praktik</h2></div>
+<p>Lima kegiatan untuk memahami sistem operasi sebagai <b>pengelola sumber daya</b> dan menerapkannya pada perangkat sehari-hari. Simulator menyederhanakan konsepnya dengan skenario Program Adiwiyata. Selesaikan <b>misi</b> atau jawab semua situasi; tanda centang muncul otomatis.</p>
+<nav class="jump" aria-label="Navigasi cepat praktik"><a data-go="lab1">1 Manajer sumber daya</a><a data-go="lab2">2 Sumber daya apa?</a><a data-go="lab3">3 Perangkat dan sistem operasi</a><a data-go="lab4">4 Izin aplikasi</a><a data-go="lab5">5 Perangkat lambat</a></nav></div>
+
+<!-- LAB 1 -->
+<div class="card lab doc rv" id="lab1"><div class="row"><div class="ttl"><span class="ibub d"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><h2 style="margin:0">Praktik 1 · Manajer sumber daya</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Kamu menjadi <b>sistem operasi</b> sebuah tablet kecil dengan <b>memori 16 blok</b> (2 blok dipakai sistem operasi itu sendiri). Buka dan tutup aplikasi, lalu amati bagaimana <b>memori</b> dialokasikan dan <b>CPU</b> dibagi menurut bobot aplikasi.</p>
+<div class="rmapps" id="rmApps"></div>
+<div class="olegrid">
+<div class="mini doc"><div class="mh">Memori <span class="st">1 kotak = 1 blok</span></div><div class="tkrow" id="rmMem" role="img" aria-label="Peta penggunaan memori"></div><p class="small" id="rmStat" aria-live="polite"></p></div>
+<div class="mini sheet"><div class="mh">Porsi CPU <span class="st">menurut bobot</span></div><div id="rmCpu" aria-live="polite"></div></div></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="rmRst">Tutup semua</button></div>
+<div class="msg" id="rmMsg" aria-live="polite"></div>
+<div class="labgrid"><div><b>Misi</b><ul class="chal" id="l1Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Sistem operasi <b>mengalokasikan</b> memori saat aplikasi dibuka dan <b>membebaskannya</b> saat ditutup. Bila persediaan tidak cukup, aplikasi baru ditolak atau harus menunggu. CPU tidak “habis”, tetapi <b>dibagi</b>: semakin banyak aplikasi berjalan, semakin kecil porsi tiap aplikasi.</p></div></div></div>
+</div>
+
+<!-- LAB 2 -->
+<div class="card lab sheet rv" id="lab2"><div class="row"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h2 style="margin:0">Praktik 2 · Sumber daya apa yang sedang dikelola?</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Baca tiap situasi, lalu pilih <b>sumber daya</b> yang sedang dikelola sistem operasi. Selesai bila semua situasi terjawab benar.</p>
+<div id="q2Box"></div><div class="row"><b id="q2Score">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="q2Rst">Ulangi</button></div>
+</div>
+
+<!-- LAB 3 -->
+<div class="card lab doc rv" id="lab3"><div class="row"><div class="ttl"><span class="ibub d"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 style="margin:0">Praktik 3 · Pasangkan perangkat dan sistem operasi</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Tentukan <b>sistem operasi</b> yang paling tepat untuk tiap perangkat atau petunjuk.</p>
+<div id="q3Box"></div><div class="row"><b id="q3Score">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="q3Rst">Ulangi</button></div>
+</div>
+
+<!-- LAB 4 -->
+<div class="card lab slide rv" id="lab4"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Praktik 4 · Izin aplikasi dan keamanan</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Sistem operasi menjaga keamanan dengan <b>meminta izin</b> sebelum aplikasi memakai kamera, lokasi, kontak, dan sumber daya sensitif lain. Putuskan: <b>izinkan</b> atau <b>tolak</b>? Prinsipnya, berikan izin <b>seperlunya</b>.</p>
+<div id="q4Box"></div><div class="row"><b id="q4Score">Benar: 0 / 6</b><button class="btn ghost small" type="button" id="q4Rst">Ulangi</button></div>
+</div>
+
+<!-- LAB 5 -->
+<div class="card lab rv" id="lab5"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg></span><h2 style="margin:0">Praktik 5 · Diagnosis perangkat lambat</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Baca tabel pemakaian sumber daya (mirip Task Manager atau pengaturan baterai), temukan penyebabnya, lalu pilih <b>tindakan</b> yang tepat.</p>
+<div id="q5Box"></div><div class="row"><b id="q5Score">Benar: 0 / 4</b><button class="btn ghost small" type="button" id="q5Rst">Ulangi</button></div>
+</div>
+</section>
+
+<!-- ===================== LATIHAN ===================== -->
+<section class="pane" id="p-latihan" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Latihan</h2></div>
+<p>Pilih bentuk soal. Label <b>L1</b> memahami, <b>L2</b> mengaplikasi, <b>L3</b> merefleksi. Jawaban diperiksa setelah seluruh soal pada satu bagian selesai dijawab (tekan <b>Periksa</b>), kecuali soal uraian.</p>
+<div class="seg" id="subSeg" role="group" aria-label="Bentuk soal"></div></div>
+<div class="card sub" id="sub-mcq"><h3 style="margin-top:0">Pilihan ganda</h3><p class="small">Pilih satu jawaban untuk setiap soal, lalu tekan Periksa untuk melihat hasil dan penjelasannya.</p><div id="qb-mcq"></div><div class="btnrow"><button class="btn small" type="button" data-chk="mcq">Periksa</button><button class="btn ghost small" type="button" data-rst="mcq">Ulangi</button><b id="sc-mcq" class="score"></b></div></div>
+<div class="card sub" id="sub-multi" hidden><h3 style="margin-top:0">Pilihan ganda kompleks</h3><p class="small">Pilih <b>semua</b> jawaban yang benar, lalu tekan Periksa.</p><div id="qb-multi"></div><div class="btnrow"><button class="btn small" type="button" data-chk="multi">Periksa</button><button class="btn ghost small" type="button" data-rst="multi">Ulangi</button><b id="sc-multi" class="score"></b></div></div>
+<div class="card sub" id="sub-tf" hidden><h3 style="margin-top:0">Benar atau salah</h3><p class="small">Tentukan apakah setiap pernyataan benar atau salah, lalu tekan Periksa.</p><div id="qb-tf"></div><div class="btnrow"><button class="btn small" type="button" data-chk="tf">Periksa</button><button class="btn ghost small" type="button" data-rst="tf">Ulangi</button><b id="sc-tf" class="score"></b></div></div>
+<div class="card sub" id="sub-match" hidden><h3 style="margin-top:0">Menjodohkan</h3><p class="small">Pasangkan setiap butir dengan pilihan yang sesuai, lalu tekan Periksa.</p><div id="qb-match"></div><div class="btnrow"><button class="btn small" type="button" data-chk="match">Periksa</button><button class="btn ghost small" type="button" data-rst="match">Ulangi</button><b id="sc-match" class="score"></b></div></div>
+<div class="card sub" id="sub-short" hidden><h3 style="margin-top:0">Isian singkat</h3><p class="small">Ketik satu kata atau frasa singkat, lalu tekan Periksa atau Enter.</p><div id="qb-short"></div><div class="btnrow"><button class="btn small" type="button" data-chk="short">Periksa</button><button class="btn ghost small" type="button" data-rst="short">Ulangi</button><b id="sc-short" class="score"></b></div></div>
+<div class="card sub" id="sub-order" hidden><h3 style="margin-top:0">Mengurutkan</h3><p class="small">Susun langkah dengan tombol ▲ ▼, lalu tekan Periksa.</p><div id="qb-order"></div><div class="btnrow"><button class="btn small" type="button" data-chk="order">Periksa</button><button class="btn ghost small" type="button" data-rst="order">Acak ulang</button><b id="sc-order" class="score"></b></div></div>
+<div class="card sub" id="sub-uraian" hidden><h3 style="margin-top:0">Soal uraian (termasuk HOTS)</h3><p class="small">Tulis jawabanmu dulu, baru buka kunci dan rubrik. Centang butir rubrik yang sudah kamu penuhi untuk menilai dirimu.</p><div id="qb-uraian"></div></div>
+<div class="card sub" id="sub-tantang" hidden><h3 style="margin-top:0">Tantangan 90 detik</h3><p class="small">Jawab sebanyak mungkin dari soal acak (pilihan ganda dan benar-salah) sebelum waktu habis.</p><div id="qb-tantang"></div></div>
+</section>
+
+<!-- ===================== REFLEKSI ===================== -->
+<section class="pane" id="p-refleksi" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div>
+<p class="small">Catatan ini tersimpan di perangkatmu saja dan tidak dikirim ke mana pun. Gunakan tombol Unduh bila ingin menyerahkannya kepada guru.</p>
+<h3>Pertanyaan refleksi</h3><div id="refBox"></div>
+<h3>Penilaian diri</h3><div class="rate" id="rateBox"></div>
+<h3>Rencana tindak lanjutku</h3><p class="small">Ketuk komitmen yang akan kamu lakukan.</p><div id="protBox"></div>
+<div class="btnrow"><button class="btn" type="button" id="refSave">Simpan refleksi</button><button class="btn ghost" type="button" id="refDl"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Unduh catatan (.txt)</button></div></div>
+<div class="card rv"><h2>Ringkasan kemajuan</h2><div class="prog" id="progBox"></div>
+<div class="callout green" id="progMsg" style="margin-top:12px"><b class="h">Terus semangat</b><p>Kerjakan kegiatan yang belum selesai, lalu kembali ke sini.</p></div>
+<div class="btnrow"><button class="btn ghost" type="button" id="btnPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Cetak</button><button class="btn ghost" type="button" id="btnReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Ulang dari awal</button></div></div>
+</section>
+
+<!-- ===================== SUMBER ===================== -->
+<section class="pane" id="p-sumber" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div>
+<p class="small">Tautan ditemukan melalui pencarian pada 4–11 Desember 2026 dan dapat berubah. Nomor halaman mengacu pada edisi revisi yang digunakan penyusun; periksa kembali pada buku Anda.</p>
+<h3>Buku dan portal resmi Kemendikdasmen</h3>
+<div class="src">
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_X_Rev.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas X (revisi)</a><small>Bab 3 subbab A “Sistem Komputer” (sekitar hlm. 114–136): definisi dan sepuluh peran sistem operasi serta contoh Windows, macOS, Linux, dan Android (sekitar hlm. 120–121), multitasking (hlm. 121–124), dan Aktivitas 10.3-01-U (hlm. 124–125).</small></div>
+<div class="it"><a href="https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BG_KLS_X_Rev.pdf" target="_blank" rel="noopener">Buku Guru Informatika Kelas X (revisi)</a><small>Panduan khusus Bab 3, alur aktivitas plugged dan unplugged.</small></div>
+<div class="it"><a href="https://static.perangkat-ajar.belajar.id/Buku%20Murid%20Informatika%20-%20Informatika%20Semester%201%20Bab%203%20-%20Fase%20E.pdf" target="_blank" rel="noopener">Buku Murid Informatika, Semester 1, Bab 3, Fase E (Perangkat Ajar)</a><small>Versi buku murid lain: sistem operasi sebagai perangkat lunak sistem yang mengelola perangkat keras dan sumber daya, serta siklus fetch–decode–execute.</small></div>
+<div class="it"><a href="https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Informatika-BS-KLS-X.pdf" target="_blank" rel="noopener">Informatika BS KLS X (Pusat Perbukuan)</a><small>Tautan alternatif Buku Siswa pada situs Pusat Perbukuan.</small></div>
+<div class="it"><a href="https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Informatika-BG-KLS-X.pdf" target="_blank" rel="noopener">Informatika BG KLS X (Pusat Perbukuan)</a><small>Tautan alternatif Buku Guru.</small></div>
+<div class="it"><a href="https://rumah.pendidikan.go.id/ruang/murid" target="_blank" rel="noopener">Rumah Pendidikan · Ruang Murid</a><small>Pintu masuk layanan belajar untuk murid: sumber belajar, latihan soal, buku, dan Belajar.id.</small></div>
+<div class="it"><a href="https://murid.kemendikdasmen.go.id/sumber-belajar" target="_blank" rel="noopener">Sumber Belajar Kemendikdasmen</a><small>Portal pembelajaran digital interaktif untuk semua jenjang.</small></div>
+<div class="it"><a href="https://buku.kemendikdasmen.go.id/katalog" target="_blank" rel="noopener">Katalog Buku Kemendikdasmen</a><small>Buku teks dan nonteks resmi dari Pusat Perbukuan.</small></div>
+<div class="it"><a href="https://belajar.id" target="_blank" rel="noopener">Belajar.id</a><small>Akun belajar terpadu untuk layanan pendidikan digital.</small></div>
+</div>
+<h3>Sistem operasi: fungsi, jenis, dan contoh</h3>
+<div class="src">
+<div class="it"><a href="https://www.ibm.com/think/topics/operating-systems" target="_blank" rel="noopener">What is an operating system? · IBM</a><small>Pengelolaan proses, memori, berkas, perangkat, keamanan, dan jenis sistem operasi (tertanam, waktu nyata, jaringan); bahasa Inggris.</small></div>
+<div class="it"><a href="https://en.wikipedia.org/wiki/Operating_system" target="_blank" rel="noopener">Operating system · Wikipedia</a><small>Gambaran umum fungsi, sejarah, dan contoh sistem operasi (bahasa Inggris).</small></div>
+<div class="it"><a href="https://en.wikipedia.org/wiki/Mobile_operating_system" target="_blank" rel="noopener">Mobile operating system · Wikipedia</a><small>Android, iOS, dan sistem operasi ponsel lain (bahasa Inggris).</small></div>
+<div class="it"><a href="https://en.wikipedia.org/wiki/Embedded_operating_system" target="_blank" rel="noopener">Embedded operating system · Wikipedia</a><small>Sistem operasi tertanam pada perangkat khusus (bahasa Inggris).</small></div>
+<div class="it"><a href="https://www.debian.org/doc/manuals/debian-handbook/sect.computer-layers.id.html" target="_blank" rel="noopener">Debian Administrator’s Handbook · Lapisan-lapisan komputer</a><small>Perangkat keras, kernel, dan ruang pengguna; dalam bahasa Indonesia.</small></div>
+<div class="it"><a href="https://en.wikipedia.org/wiki/Kernel_(operating_system)" target="_blank" rel="noopener">Kernel (operating system) · Wikipedia</a><small>Tugas kernel: proses, memori, perangkat dan driver, panggilan sistem (bahasa Inggris).</small></div>
+</div>
+<h3>Pencarian cepat</h3>
+<div class="search"><input type="search" id="srcQ" placeholder="Cari sumber, misalnya: sistem operasi, kernel, buku" aria-label="Cari sumber"><span class="small" id="srcN"></span></div>
+</div>
+</section>
+</main>
+
+<footer class="rv">
+<p>Disusun oleh <b>Parida Indrawati, S.Pd.</b><br>Mata pelajaran Informatika<br>SMA Negeri 2 Tanjung Raja</p>
+</footer>
+</div>
+
+<button id="top" type="button" aria-label="Kembali ke atas"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+/* ===== util ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY="bk7tm21.";
+function sget(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(html){var d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2200)}
+function debounce(f,ms){var t;return function(){var a=arguments,s=this;clearTimeout(t);t=setTimeout(function(){f.apply(s,a)},ms)}}
+
+/* ===== tema ===== */
+function curDark(){var a=document.documentElement.getAttribute("data-theme");if(a)return a==="dark";return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}
+function paintThemeIcon(){var u=$("#thm use");if(u)u.setAttribute("href",curDark()?"#i-sun":"#i-moon")}
+$("#thm").addEventListener("click",function(){var t=curDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bk7tm21.theme",t)}catch(e){}paintThemeIcon()});
+paintThemeIcon();
+
+/* ===== kemajuan ===== */
+var PROG=[
+ {k:"diag",l:"Diagnostik",g:0},{k:"p1",l:"Paham ITP-1",g:0},{k:"p2",l:"Paham ITP-2",g:0},{k:"p3",l:"Paham ITP-3",g:0},{k:"kartu",l:"Kartu istilah",g:0},
+ {k:"lab1",l:"Praktik 1 · Manajer sumber daya",g:1},{k:"lab2",l:"Praktik 2 · Sumber daya apa?",g:1},{k:"lab3",l:"Praktik 3 · Perangkat dan sistem operasi",g:1},{k:"lab4",l:"Praktik 4 · Izin aplikasi dan keamanan",g:1},{k:"lab5",l:"Praktik 5 · Diagnosis perangkat lambat",g:1},
+ {k:"mcq",l:"Pilihan ganda",g:2},{k:"multi",l:"Ganda kompleks",g:2},{k:"tf",l:"Benar-salah",g:2},{k:"match",l:"Menjodohkan",g:2},{k:"short",l:"Isian singkat",g:2},{k:"order",l:"Mengurutkan",g:2},{k:"uraian",l:"Uraian",g:2},{k:"tantang",l:"Tantangan 90 detik",g:2},
+ {k:"refleksi",l:"Refleksi",g:3}];
+var GROUPS=["Memahami","Mengaplikasi (praktik)","Latihan","Merefleksi"];
+var done=sget("done",{});
+function updProg(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  $("#hpTxt").textContent=n+" / "+PROG.length;$("#hpBar").style.width=(n/PROG.length*100)+"%";
+  $$("[data-paham]").forEach(function(b){b.setAttribute("aria-pressed",done["p"+b.dataset.paham]?"true":"false");b.textContent=done["p"+b.dataset.paham]?"Sudah paham ✓":"Saya paham"});
+  ["lab1","lab2","lab3","lab4","lab5"].forEach(function(k){var c=$("#"+k);if(c)c.classList.toggle("isdone",!!done[k])});
+  renderProgress();
+}
+function mark(k,msg){if(done[k])return;done[k]=1;sset("done",done);updProg();toast(msg||"Kemajuan tersimpan ✓")}
+function renderProgress(){
+  var box=$("#progBox");if(!box)return;
+  var h="";
+  GROUPS.forEach(function(g,gi){var items=PROG.filter(function(p){return p.g===gi});var c=items.filter(function(p){return done[p.k]}).length;var pc=Math.round(c/items.length*100);
+    h+='<div class="r"><b>'+g+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+c+'/'+items.length+'</span></div>'});
+  box.innerHTML=h;
+  var n=PROG.filter(function(p){return done[p.k]}).length;var m=$("#progMsg");
+  if(m){var left=PROG.filter(function(p){return !done[p.k]}).map(function(p){return p.l});
+    m.innerHTML=n===PROG.length?'<b class="h">Semua kegiatan selesai</b><p>Hebat! Kamu telah menyelesaikan TM21 dan siap melanjutkan ke modul berikutnya pada ATP.</p>':'<b class="h">Terus semangat ('+n+' dari '+PROG.length+')</b><p>Belum selesai: '+esc(left.slice(0,6).join(", "))+(left.length>6?", dan lainnya":"")+'.</p>'}
+}
+$$("[data-paham]").forEach(function(b){b.addEventListener("click",function(){var k="p"+b.dataset.paham;if(done[k]){delete done[k];sset("done",done);updProg()}else mark(k,"Bagus! ITP-"+b.dataset.paham+" ditandai paham")})});
+
+/* ===== tab dan navigasi ===== */
+var TABS=["diagnostik","materi","praktik","latihan","refleksi","sumber"];
+function showTab(t,noscroll){
+  if(TABS.indexOf(t)<0)t="diagnostik";
+  TABS.forEach(function(n){var p=$("#p-"+n);if(p)p.hidden=(n!==t)});
+  $$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  if(!noscroll){var y=$("nav.tabs").offsetTop;window.scrollTo({top:Math.max(0,y-0),behavior:"smooth"})}
+  if(t==="refleksi")renderProgress();
+  revealAll();
+}
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+$$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+function goTo(id){
+  var e=document.getElementById(id);if(!e)return;
+  var p=e.closest("section.pane");if(p&&p.hidden)showTab(p.id.replace("p-",""),true);
+  setTimeout(function(){e.scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+document.addEventListener("click",function(ev){var a=ev.target.closest("[data-go]");if(a){ev.preventDefault();goTo(a.dataset.go)}});
+document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("a[data-go]")){ev.preventDefault();goTo(ev.target.dataset.go)}});
+$$("a[data-go]").forEach(function(a){a.setAttribute("role","button");a.tabIndex=0});
+
+/* ===== progres baca, kembali ke atas, reveal ===== */
+var topBtn=$("#top");
+window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;$("#rbar").style.width=(m>0?h.scrollTop/m*100:0)+"%";topBtn.classList.toggle("on",h.scrollTop>600)},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var io=null;
+function revealAll(){
+  var els=$$(".rv:not(.in)");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(e){io.observe(e)});
+}
+window.addEventListener("beforeprint",function(){$$(".rv").forEach(function(e){e.classList.add("in")})});
+$("#btnPrint").addEventListener("click",function(){window.print()});
+$("#btnReset").addEventListener("click",function(){
+  if(!window.confirm("Hapus semua kemajuan dan catatan di halaman ini?"))return;
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY)===0&&k!==KEY+"theme")localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+});
+$("#accOpen").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=true})});
+$("#accClose").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=false})});
+
+/* ===== pembangun soal pilihan ganda (dipakai diagnostik, latihan, tantangan) ===== */
+var LETTERS=["A","B","C","D","E"];
+function mcEl(q,i,onAns,opts){
+  opts=opts||{};
+  var d=mk('<div class="q"><div class="qt">'+(opts.noNum?'':(i+1)+'. ')+q.q+(q.lv?'<span class="lv">'+q.lv+'</span>':'')+'</div><div class="ops"></div><div class="fb" aria-live="polite"></div></div>');
+  var ops=$(".ops",d),btns=[];
+  function finish(j){
+    if(d.dataset.ans)return;d.dataset.ans="1";
+    var ok=(j===q.a);d.classList.add(ok?"ok":"no");
+    btns.forEach(function(x,k){x.disabled=true;if(k===q.a)x.classList.add("right");else if(k===j)x.classList.add("wrong")});
+    var fb=$(".fb",d);fb.innerHTML=(opts.survey?'':(ok?'<b>Tepat.</b> ':'<b>Belum tepat.</b> '))+(q.w||"");if(q.w||!opts.survey)fb.classList.add("show");
+    onAns&&onAns(i,j,ok);
+    return ok;
+  }
+  q.o.forEach(function(t,j){
+    var b=mk('<button class="op" type="button"'+(opts.defer?' aria-pressed="false"':'')+'><span class="l">'+LETTERS[j]+'</span><span>'+t+'</span></button>');
+    b.addEventListener("click",function(){
+      if(opts.defer){
+        if(d.dataset.ans)return;
+        btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");d.dataset.sel=String(j);return;
+      }
+      finish(j);
+    });
+    btns.push(b);ops.appendChild(b);
+  });
+  if(opts.defer)d.reveal=function(){return !!finish(+d.dataset.sel)};
+  return d;
+}
+
+
+
+/* ===== diagnostik ===== */
+function rot(q,k){var n=q.o.length,o=new Array(n);q.o.forEach(function(t,j){o[(j+k)%n]=t});var a=Array.isArray(q.a)?q.a.map(function(x){return (x+k)%n}):(q.a<0?q.a:(q.a+k)%n);var r={};for(var p in q)r[p]=q[p];r.o=o;r.a=a;return r}
+var DIAG=[
+ {q:"Bagian yang mengatur pemakaian CPU, memori, dan perangkat oleh banyak aplikasi adalah …",o:["Sistem operasi","Printer","Wallpaper","Kabel USB"],a:0,w:"Sistem operasi adalah pengelola sumber daya komputer. Lihat Materi A.",sec:"itp1"},
+ {q:"Memori (RAM) berfungsi untuk …",o:["Menyimpan sementara program dan data yang sedang dipakai","Menyimpan foto selamanya","Menampilkan gambar di layar","Mencetak dokumen"],a:0,w:"RAM bersifat sementara; penyimpanan permanen ada di flash, SSD, atau HDD. Lihat Materi A.",sec:"itp1"},
+ {q:"Contoh sistem operasi adalah …",o:["Android","Microsoft Excel","Google Chrome","WhatsApp"],a:0,w:"Tiga lainnya adalah aplikasi. Lihat Materi B.",sec:"itp2"},
+ {q:"Router Wi-Fi dan mesin cuci pintar biasanya memakai sistem operasi jenis …",o:["Tertanam (embedded)","Windows desktop penuh","macOS","Tidak ada sistem operasi"],a:0,w:"Perangkat khusus memakai sistem operasi ringan yang tertanam. Lihat Materi B.",sec:"itp2"},
+ {q:"Saat aplikasi meminta izin kamera, yang menjaga agar izin itu ditanyakan lebih dulu adalah …",o:["Sistem operasi","Layar","Baterai","Kabel pengisi daya"],a:0,w:"Sistem operasi mengelola keamanan dan izin aplikasi. Lihat Materi C.",sec:"itp3"}].map(function(q,i){return rot(q,(i*3+1)%4)});
+var SURV=[
+ {q:"Perangkat apa yang paling sering kamu pakai?",o:["Ponsel Android","iPhone","Laptop atau PC","Tablet"]},
+ {q:"Seberapa sering kamu memperbarui sistem operasi perangkatmu?",o:["Segera setelah tersedia","Kadang-kadang","Jarang","Tidak pernah atau tidak tahu"]},
+ {q:"Pernahkah kamu menolak izin aplikasi (kamera, lokasi, kontak)?",o:["Sering","Pernah","Belum pernah","Belum tahu ada pengaturan itu"]}];
+var diagState=sget("diag",{a:{},s:{}});
+
+function buildDiag(){
+  var box=$("#diagBox");box.innerHTML="";
+  var SECN={itp1:"Materi A (sistem operasi sebagai pengelola sumber daya)",itp2:"Materi B (contoh sistem operasi)",itp3:"Materi C (refleksi peran sistem operasi)"};
+  function recheck(){
+    var n=Object.keys(diagState.a).length;
+    if(n===DIAG.length){
+      var c=0,miss=[];DIAG.forEach(function(q,i){if(diagState.a[i]===q.a)c++;else if(miss.indexOf(q.sec)<0)miss.push(q.sec)});
+      var r=$("#diagRes");r.className="msg show okk";
+      r.innerHTML="<b>Kamu menjawab benar "+c+" dari "+DIAG.length+".</b> "+(miss.length?'Perkuat bagian: '+miss.map(function(s){return '<a data-go="'+s+'" href="#">'+SECN[s]+'</a>'}).join(", ")+".":"Bekalmu sudah baik. Lanjutkan ke Materi untuk memperdalam.");
+      mark("diag","Diagnostik selesai ✓");
+    }
+  }
+  DIAG.forEach(function(q,i){
+    var e=mcEl(q,i,function(i2,j){diagState.a[i2]=j;sset("diag",diagState);recheck()});
+    box.appendChild(e);
+    if(diagState.a[i]!==undefined){var bs=$$(".op",e);if(bs[diagState.a[i]])bs[diagState.a[i]].click()}
+  });
+  box.appendChild(mk('<h3>Survei awal <small>(tidak dinilai)</small></h3>'));
+  SURV.forEach(function(q,i){
+    var qq={q:q.q,o:q.o,a:-1,lv:"survei"};
+    var e=mcEl(qq,DIAG.length+i,function(i2,j){diagState.s[i]=j;sset("diag",diagState)},{survey:true});
+    box.appendChild(e);
+    var o=$$(".op",e);
+    o.forEach(function(b,j){b.addEventListener("click",function(){b.classList.remove("wrong");b.classList.add("sel");e.classList.remove("no");e.classList.add("ok")})});
+    if(diagState.s[i]!==undefined&&o[diagState.s[i]])o[diagState.s[i]].click();
+  });
+}
+buildDiag();
+$("#diagRst").addEventListener("click",function(){diagState={a:{},s:{}};sset("diag",diagState);$("#diagRes").className="msg";buildDiag();toast("Diagnostik diulang")});
+
+
+
+/* ===== peta pikiran (SVG) ===== */
+var MM=[
+ {id:"sum",label:"Sumber daya",c:"var(--doc)",ang:-145,span:[-170,-125],d:"Hal-hal yang dibutuhkan program untuk berjalan dan yang diatur pemakaiannya oleh sistem operasi.",
+  leaf:[["CPU","Dibagi lewat penjadwal proses agar banyak aplikasi mendapat giliran."],["Memori (RAM)","Dialokasikan kepada tiap aplikasi dan dilindungi agar data tidak saling menimpa."],["Perangkat I/O","Keyboard, layar, printer, dan lainnya dikelola lewat driver, antrean, dan interupsi."],["Penyimpanan dan jaringan","Berkas disimpan dan dicari lewat sistem berkas; koneksi jaringan diatur oleh sistem operasi."]]},
+ {id:"per",label:"Peran utama",c:"var(--sheet)",ang:-35,span:[-55,-10],d:"Sepuluh peran sistem operasi menurut Buku Siswa, dikelompokkan.",
+  leaf:[["Antarmuka","Menyediakan antarmuka bagi pengguna: ikon, jendela, menu, atau perintah teks."],["Memuat dan menjalankan program","Mengelola pemuatan dan penjalanan perangkat lunak."],["Interupsi dan kesalahan","Menanggapi sinyal perangkat dan menangani error."],["Keamanan","Mencegah akses tidak berwenang, misalnya dengan login dan izin."]]},
+ {id:"con",label:"Contoh sistem operasi",c:"var(--slide)",ang:35,span:[10,55],d:"Sistem operasi hadir pada beragam perangkat sehari-hari.",
+  leaf:[["Komputer","Windows, macOS, dan Linux."],["Ponsel dan tablet","Android dan iOS."],["Tertanam","Router, smart TV, mesin cuci pintar: sistem operasi ringan untuk tugas khusus."],["Server","Linux dan Windows Server melayani banyak pengguna lewat jaringan."]]},
+ {id:"ref",label:"Refleksi",c:"var(--purple)",ang:145,span:[125,170],d:"Menghubungkan peran sistem operasi dengan kebiasaan memakai perangkat.",
+  leaf:[["Hemat sumber daya","Menutup aplikasi yang tidak dipakai menghemat memori, CPU, dan baterai."],["Pembaruan","Menambal celah keamanan dan memperbaiki kinerja."],["Izin aplikasi","Berikan izin seperlunya; periksa dan cabut di pengaturan."],["Perawatan perangkat","Perangkat yang dirawat lebih awet dan mengurangi limbah elektronik."]]}];
+
+function polar(a,rx,ry){var r=a*Math.PI/180;return [400+rx*Math.cos(r),280+ry*Math.sin(r)]}
+function buildMM(){
+  var svg=$("#mmSvg"),h="",nodes={};
+  var rootInfo="Sistem operasi adalah pengelola sumber daya komputer: CPU, memori, perangkat input dan output, penyimpanan dan berkas, serta jaringan. Ia juga menyediakan antarmuka, menjaga keamanan, dan hadir pada beragam perangkat sehari-hari. Rujukan: Buku Siswa Bab 3 subbab A.";
+  nodes.root={t:"Fungsi dan peran sistem operasi",d:rootInfo};
+  var lines="",nds="";
+  MM.forEach(function(b){
+    var mp=polar(b.ang,175,125);
+    var steps=b.leaf.length,a0=b.span[0],a1=b.span[1];
+    b.leaf.forEach(function(lf,i){
+      var a=a0+(a1-a0)*i/(steps-1);var p=polar(a,330,240);
+      var w=lf[0].length*6.4+22;var x=Math.max(w/2+6,Math.min(800-w/2-6,p[0])),y=p[1];
+      var id=b.id+i;nodes[id]={t:lf[0],d:lf[1],br:b.id};
+      lines+='<path class="ln" data-br="'+b.id+'" d="M'+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+' Q'+((mp[0]+x)/2).toFixed(1)+' '+((mp[1]+y)/2-8).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'" style="stroke:'+b.c+'"/>';
+      nds+='<g class="nd leaf" data-id="'+id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(lf[0])+'"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-13)+'" width="'+w.toFixed(1)+'" height="26" rx="13" style="stroke:'+b.c+'"/><text x="'+x.toFixed(1)+'" y="'+(y+4.5)+'">'+esc(lf[0])+'</text></g>';
+    });
+    nodes[b.id]={t:b.label,d:b.d,br:b.id};
+    lines='<path class="ln" data-br="'+b.id+'" d="M400 280 Q'+((400+mp[0])/2).toFixed(1)+' '+((280+mp[1])/2).toFixed(1)+' '+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+'" style="stroke:'+b.c+';stroke-width:4"/>'+lines;
+    nds+='<g class="nd main" data-id="'+b.id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(b.label)+'" style="--c:'+b.c+'"><rect x="'+(mp[0]-78).toFixed(1)+'" y="'+(mp[1]-19).toFixed(1)+'" width="156" height="38" rx="19"/><text x="'+mp[0].toFixed(1)+'" y="'+(mp[1]+5).toFixed(1)+'">'+esc(b.label)+'</text></g>';
+  });
+  h=lines+'<g class="nd root" data-id="root" tabindex="0" role="button" aria-label="Fungsi dan peran sistem operasi"><circle cx="400" cy="280" r="60"/><text x="400" y="274">Sistem</text><text x="400" y="292">operasi</text></g>'+nds;
+  svg.innerHTML=h;
+  function sel(id){
+    var n=nodes[id];
+    $$(".nd",svg).forEach(function(g){g.classList.toggle("on",g.dataset.id===id);});
+    var br=n.br;
+    $$(".ln",svg).forEach(function(l){l.classList.toggle("dim",!!br&&l.dataset.br!==br)});
+    $$(".nd.leaf,.nd.main",svg).forEach(function(g){g.classList.toggle("dim",!!br&&g.dataset.br!==br)});
+    if(!br){$$(".ln,.nd",svg).forEach(function(g){g.classList.remove("dim")})}
+    $("#mmInfo").innerHTML='<b class="t">'+esc(n.t)+'</b><br>'+esc(n.d);
+  }
+  $$(".nd",svg).forEach(function(g){
+    g.addEventListener("click",function(){sel(g.dataset.id)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g.dataset.id)}});
+  });
+}
+buildMM();
+
+/* ===== anatomi kotak dialog ===== */
+function R(x,y,w,h,c,st){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+(c||"")+'"'+(st?' style="'+st+'"':"")+'/>'}
+function T(x,y,t,c){return '<text x="'+x+'" y="'+y+'" class="wtx '+(c||"")+'">'+esc(t)+'</text>'}
+function L(x1,y1,x2,y2,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||"wln")+'"/>'}
+function frame(color,title,tabs){
+  var s=R(8,6,584,318,"wbg","rx:12")+'<path d="M8 34V18a12 12 0 0 1 12-12h560a12 12 0 0 1 12 12v16z" style="fill:'+color+'"/>'+T(22,25,title,"w");
+  s+='<circle cx="540" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="558" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="576" cy="20" r="5" fill="#fff" opacity=".5"/>';
+  s+=R(8,34,584,24,"wtab");
+  var x=16;tabs.forEach(function(t,i){var w=t.length*6.4+18;if(i===0)s+=R(x-4,36,w,22,"wrib","rx:5");s+=T(x+4,50,t,i===0?"":"g");x+=w+4});
+  return s;
+}
+function HS(id,n,x,y,w,h,label,bx,by){
+  var cx=(bx!==undefined)?bx:x+w-10,cy=(by!==undefined)?by:(h>26?y+h-10:y+h/2);
+  return '<g class="hs" data-id="'+id+'" tabindex="0" role="button" aria-label="'+n+'. '+esc(label)+'"><rect class="hit" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/><circle class="bdg" cx="'+cx+'" cy="'+cy+'" r="8"/><text class="bdgt" x="'+cx+'" y="'+(cy+4)+'">'+n+'</text></g>';
+}
+function dlgFrame(color,title){
+  var s=R(8,6,584,318,"wgray","rx:12")+R(56,14,488,304,"wbg","rx:8");
+  s+='<path d="M56 42V22a8 8 0 0 1 8-8h472a8 8 0 0 1 8 8v20z" style="fill:'+color+'"/>'+T(70,33,title,"w")+T(522,33,"✕","w");
+  return s;
+}
+function radio(x,y,on){return '<circle cx="'+x+'" cy="'+y+'" r="7" class="cell"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="3.5" style="fill:var(--accent)"/>':"")}
+function chk(x,y,on){return R(x-7,y-7,14,14,"cell","rx:2")+(on?'<path d="M'+(x-4)+' '+y+'l3 3 5-6" fill="none" stroke="var(--good)" stroke-width="2.5"/>':"")}
+
+
+/* ===== kartu istilah ===== */
+var CARDS=[["Sistem operasi","Perangkat lunak dasar yang mengelola sumber daya komputer dan menjadi perantara antara pengguna, aplikasi, dan perangkat keras.","Contoh: Windows, macOS, Linux, Android."],["Sumber daya komputer","Hal yang dibutuhkan program untuk berjalan: CPU, memori, perangkat input/output, penyimpanan, dan jaringan.","Dikelola oleh sistem operasi."],["Alokasi","Pembagian sumber daya kepada proses atau aplikasi yang membutuhkannya.","Contoh: membagi RAM untuk tiap aplikasi."],["Kernel","Inti sistem operasi yang langsung mengelola CPU, memori, dan perangkat.","Berada di lapisan dekat perangkat keras."],["Memori (RAM)","Penyimpanan sementara untuk program dan data yang sedang dipakai.","Isinya hilang saat perangkat dimatikan."],["Penyimpanan","Tempat menyimpan data secara permanen.","Contoh: flash disk, SSD, HDD."],["Berkas (file)","Kumpulan data yang diberi nama dan disimpan di penyimpanan.","Sistem operasi mengelola save, copy, sort, delete."],["Driver","Perangkat lunak yang menerjemahkan perintah umum menjadi sinyal untuk satu perangkat.","Contoh: driver printer."],["Antarmuka pengguna","Cara pengguna berinteraksi dengan sistem: ikon dan jendela, layar sentuh, atau perintah teks.","Peran 1 dalam daftar Buku Siswa."],["Izin (permission)","Persetujuan pengguna agar aplikasi boleh mengakses sumber daya tertentu.","Contoh: izin kamera, lokasi, kontak."],["Autentikasi (login)","Pemeriksaan identitas sebelum pengguna memakai sistem.","Contoh: PIN, sandi, sidik jari."],["Pembaruan sistem","Versi baru sistem operasi yang memperbaiki celah keamanan dan kinerja.","Pasang secara berkala."],["Sistem operasi tertanam","Sistem operasi ringan yang tertanam pada perangkat khusus.","Contoh: router, smart TV, mesin cuci pintar."],["Sistem operasi waktu nyata","Sistem operasi yang menjamin tugas selesai dalam batas waktu tertentu.","Contoh: alat medis, kendali industri."],["Sumber terbuka","Perangkat lunak yang kode sumbernya terbuka untuk dipelajari dan diubah.","Contoh: kernel Linux."]];
+
+var fcOrder=CARDS.map(function(c,i){return i}),fcI=0,fcSeen={};
+function paintCard(){
+  var c=CARDS[fcOrder[fcI]];
+  $("#fcard").classList.remove("flip");
+  $("#fcNo").textContent="Kartu "+(fcI+1)+" dari "+CARDS.length;
+  $("#fcTerm").textContent=c[0];$("#fcDef").textContent=c[1];$("#fcEx").textContent=c[2];
+  fcSeen[fcOrder[fcI]]=1;if(Object.keys(fcSeen).length>=CARDS.length)mark("kartu","Semua kartu istilah sudah dibuka ✓");
+}
+$("#fcard").addEventListener("click",function(){this.classList.toggle("flip")});
+$("#fcNext").addEventListener("click",function(){fcI=(fcI+1)%CARDS.length;paintCard()});
+$("#fcPrev").addEventListener("click",function(){fcI=(fcI-1+CARDS.length)%CARDS.length;paintCard()});
+$("#fcShuf").addEventListener("click",function(){fcOrder=shuffle(fcOrder);fcI=0;paintCard();toast("Kartu diacak")});
+paintCard();
+
+
+/* ===== penjelajah sumber daya dan kategori OS ===== */
+var RSINFO=[["CPU (prosesor)","Mengeksekusi instruksi. Sistem operasi membaginya lewat penjadwal proses sehingga banyak aplikasi mendapat giliran (multitasking). Contoh: musik dan catatan bergantian memakai CPU."],["Memori (RAM)","Tempat program dan data yang sedang dipakai. Sistem operasi mengalokasikan memori ke tiap aplikasi, melindunginya agar tidak saling menimpa, dan membebaskannya ketika aplikasi ditutup. Contoh: membuka video memakai banyak ruang RAM."],["Perangkat input dan output","Keyboard, layar sentuh, layar, printer, speaker. Sistem operasi memakai driver untuk berkomunikasi, antrean dan buffer untuk perangkat yang lambat, serta interupsi untuk menanggapi sinyal perangkat."],["Penyimpanan dan berkas","Flash disk, SSD, HDD. Sistem berkas mengatur nama, folder, lokasi, dan izin berkas; sistem operasi menyimpan, menyalin, mengurutkan, dan menghapus berkas."],["Jaringan","Wi-Fi dan kabel LAN. Sistem operasi mengelola koneksi, alamat, dan pengiriman data agar peramban dan aplikasi lain dapat berkomunikasi lewat jaringan."]];
+(function(){
+  function sel(i){$$(".stn").forEach(function(g){g.classList.toggle("on",+g.dataset.s===i)});$("#rsInfo").innerHTML='<b class="t">'+esc(RSINFO[i][0])+'</b><br>'+esc(RSINFO[i][1])}
+  $$(".stn").forEach(function(g){g.addEventListener("click",function(){sel(+g.dataset.s)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(+g.dataset.s)}})});
+})();
+var OSC=[
+ {n:"Komputer",r:[["Windows","Dibuat Microsoft; antarmuka jendela, mouse, dan keyboard","Laptop dan PC di sekolah dan kantor"],["macOS","Dibuat Apple","MacBook, iMac"],["Linux","Kernel sumber terbuka; tersedia dalam banyak distribusi (Ubuntu, Debian)","Komputer, server, dan banyak perangkat lain"]],i:"Buku Siswa menyebut Windows, macOS, dan Linux sebagai sistem operasi komputer yang banyak dipakai."},
+ {n:"Ponsel dan tablet",r:[["Android","Dibangun di atas kernel Linux; dipakai banyak merek","Ponsel dan tablet berbagai merek"],["iOS","Dibuat Apple; hanya untuk perangkat Apple","iPhone"]],i:"Antarmuka layar sentuh; sistem operasi ponsel juga mengelola baterai, sensor, dan izin aplikasi."},
+ {n:"Chromebook",r:[["ChromeOS","Dibuat Google; berpusat pada peramban","Chromebook di sekolah"]],i:"Cocok untuk kerja berbasis web dan pembelajaran daring."},
+ {n:"Tertanam dan waktu nyata",r:[["OS tertanam","Ringan, dibuat untuk tugas khusus","Router Wi-Fi, smart TV, mesin cuci pintar"],["OS waktu nyata (RTOS)","Menjamin tugas selesai tepat waktu","Alat medis, kendali industri, kendaraan"]],i:"Perangkat khusus tidak butuh semua fitur komputer umum, jadi sistem operasinya kecil dan efisien."},
+ {n:"Server",r:[["Linux (server)","Stabil dan sumber terbuka","Situs web, surel, penyimpanan"],["Windows Server","Dibuat Microsoft","Layanan jaringan kantor dan sekolah"]],i:"Server melayani banyak pengguna lewat jaringan, sehingga manajemen sumber daya dan keamanan sangat penting."}];
+(function(){
+  var seg=$("#osSeg");
+  function show(k){var s=OSC[k];$("#osTab").innerHTML='<tr><th>Contoh</th><th>Keterangan</th><th>Dipakai pada</th></tr>'+s.r.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'}).join("");$("#osInfo").innerHTML='<b class="t">Catatan:</b> '+esc(s.i);$$("#osSeg button").forEach(function(b,j){b.setAttribute("aria-pressed",j===k?"true":"false")})}
+  OSC.forEach(function(s,k){var b=mk('<button type="button" aria-pressed="'+(k===0)+'">'+esc(s.n)+'</button>');b.addEventListener("click",function(){show(k)});seg.appendChild(b)});
+  show(0);
+})();
+
+
+/* ===== util praktik ===== */
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function chalRender(ul,items){ul.innerHTML=items.map(function(i){return '<li'+(i.b?' class="bonus"':'')+'><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tx">'+i.t+'</span></li>'}).join("")}
+function chalSet(ul,flags){var seen=ul._seen||(ul._seen=[]);$$("li",ul).forEach(function(li,k){var f=!!flags[k];li.classList.toggle("done",f);if(f&&!seen[k]){seen[k]=1;if(ul._ready)toast("Misi tercapai ✓")}if(!f)seen[k]=0});ul._ready=true}
+var LAY=["CPU (prosesor)","Memori (RAM)","Perangkat input dan output","Penyimpanan dan berkas","Jaringan","Keamanan dan akses"];
+function setMsg(el,t,ok){el.className="msg show"+(ok?" okk":"");el.innerHTML=t}
+
+/* ===== Praktik 1: manajer sumber daya ===== */
+var RMAPP=[["Catat setoran",2,1,"#9EDDB4"],["Musik",3,1,"#D2B5EE"],["Cetak rekap",2,1,"#F8B98A"],["Spreadsheet",4,2,"#F2DA8C"],["Peramban",5,2,"#9CC8F2"],["Video",6,3,"#F2AFC0"]];
+var RMTOT=16,RMOS=2,rmRun={},rmRefused=null,f1=[false,false,false,false],m1Ul=$("#l1Chal");
+chalRender(m1Ul,[{t:"Jalankan tiga aplikasi sekaligus."},{t:"Buka aplikasi sampai memori penuh, lalu coba buka satu lagi (sistem operasi akan menolak)."},{t:"Tutup satu aplikasi, lalu buka aplikasi yang tadi ditolak."},{t:"Jalankan empat aplikasi sekaligus dan amati porsi CPU tiap aplikasi.",b:1}]);
+function rmUsed(){var u=0;RMAPP.forEach(function(a,i){if(rmRun[i])u+=a[1]});return u}
+function rmPaint(){
+  var cells=[],i,k;for(k=0;k<RMOS;k++)cells.push({t:"OS",c:""});
+  RMAPP.forEach(function(a,i){if(rmRun[i])for(k=0;k<a[1];k++)cells.push({t:a[0].charAt(0),c:a[3]})});
+  while(cells.length<RMTOT)cells.push({t:"",c:"",free:1});
+  $("#rmMem").innerHTML=cells.map(function(c,j){return '<span class="tk'+(j<RMOS?" os":"")+(c.free?" idle":"")+'" style="'+(c.c?"background:"+c.c:"")+'">'+(c.free?"":esc(c.t))+'</span>'}).join("");
+  var used=RMOS+rmUsed(),tw=0;RMAPP.forEach(function(a,i){if(rmRun[i])tw+=a[2]});
+  $("#rmStat").innerHTML='Memori terpakai: <b>'+used+' / '+RMTOT+' blok ('+Math.round(used/RMTOT*100)+'%)</b> · aplikasi berjalan: <b>'+Object.keys(rmRun).filter(function(x){return rmRun[x]}).length+'</b>';
+  var h="";RMAPP.forEach(function(a,i){if(rmRun[i]){var p=Math.round(a[2]/tw*100);h+='<div class="rmbar"><span class="nm">'+esc(a[0])+'</span><span class="bar"><i style="width:'+p+'%;background:'+a[3]+'"></i></span><b>'+p+'%</b></div>'}});
+  $("#rmCpu").innerHTML=h||'<p class="small">Belum ada aplikasi berjalan; CPU menganggur.</p>';
+  $$("#rmApps button").forEach(function(b,i){b.setAttribute("aria-pressed",rmRun[i]?"true":"false");b.querySelector(".go").textContent=rmRun[i]?"Tutup":"Buka"});
+}
+function rmToggle(i){
+  var a=RMAPP[i];
+  if(rmRun[i]){rmRun[i]=false;setMsg($("#rmMsg"),"<b>"+esc(a[0])+" ditutup.</b> Sistem operasi membebaskan "+a[1]+" blok memori dan membagi ulang CPU.",true)}
+  else if(RMOS+rmUsed()+a[1]>RMTOT){rmRefused=i;f1[1]=true;setMsg($("#rmMsg"),"<b>Memori tidak cukup untuk "+esc(a[0])+".</b> Butuh "+a[1]+" blok, tersisa "+(RMTOT-RMOS-rmUsed())+". Sistem operasi menolak (atau menunggu) sampai ada aplikasi yang ditutup.",false)}
+  else{rmRun[i]=true;if(rmRefused===i){f1[2]=true;rmRefused=null}setMsg($("#rmMsg"),"<b>"+esc(a[0])+" dibuka.</b> Sistem operasi mengalokasikan "+a[1]+" blok memori dan memberi bobot CPU "+a[2]+".",true)}
+  var n=Object.keys(rmRun).filter(function(x){return rmRun[x]}).length;if(n>=3)f1[0]=true;if(n>=4)f1[3]=true;
+  rmPaint();chalSet(m1Ul,f1);if(f1[0]&&f1[1]&&f1[2])mark("lab1","Praktik 1 selesai ✓");
+}
+(function(){var box=$("#rmApps");RMAPP.forEach(function(a,i){var b=mk('<button type="button" class="rmapp" aria-pressed="false"><span class="sw" style="background:'+a[3]+'"></span><span class="in"><b>'+esc(a[0])+'</b><small>memori '+a[1]+' blok · CPU bobot '+a[2]+'</small></span><span class="go">Buka</span></button>');b.addEventListener("click",function(){rmToggle(i)});box.appendChild(b)})})();
+$("#rmRst").addEventListener("click",function(){rmRun={};rmRefused=null;$("#rmMsg").className="msg";rmPaint()});
+rmPaint();chalSet(m1Ul,f1);
+
+/* ===== pembuat latihan pilihan (praktik 2-5) ===== */
+function qlab(c){
+  var box=$(c.box),ok={},err=0;
+  function paint(){var n=Object.keys(ok).length;$(c.score).textContent="Benar: "+n+" / "+c.items.length+" · salah: "+err}
+  function build(){
+    box.innerHTML="";ok={};err=0;
+    c.items.forEach(function(t,i){
+      var sc=mk('<div class="sc"><div class="tx">'+(i+1)+". "+esc(t.t)+'</div>'+(t.x||"")+'<div class="bt"></div><div class="why"></div></div>');
+      (t.o||c.o).forEach(function(nm,k){
+        var b=mk('<button type="button">'+esc(nm)+'</button>');
+        b.addEventListener("click",function(){
+          if(ok[i])return;var why=$(".why",sc);
+          if(k===t.a){ok[i]=1;sc.classList.remove("no");sc.classList.add("ok");b.classList.add("right");$$(".bt button",sc).forEach(function(x){x.disabled=true});why.innerHTML="<b>Tepat.</b> "+esc(t.w)}
+          else{err++;sc.classList.add("no");b.classList.add("wrong");b.disabled=true;why.innerHTML="<b>Belum tepat.</b> "+esc(c.hint)}
+          paint();
+          if(Object.keys(ok).length===c.items.length){mark(c.key,c.done);toast(err===0?"Sempurna, tanpa salah ✓":"Selesai ✓")}
+        });
+        $(".bt",sc).appendChild(b);
+      });
+      box.appendChild(sc);
+    });
+    paint();
+  }
+  $(c.rst).addEventListener("click",build);build();
+}
+
+/* ===== Praktik 2: sumber daya apa? ===== */
+qlab({box:"#q2Box",score:"#q2Score",rst:"#q2Rst",key:"lab2",done:"Praktik 2 selesai ✓",
+ o:["CPU","Memori (RAM)","Perangkat input/output","Penyimpanan dan berkas","Jaringan","Keamanan dan akses"],
+ hint:"Tanyakan: apa yang sedang dibagi atau dilindungi, giliran waktu, ruang RAM, perangkat, penyimpanan, koneksi, atau izin akses?",
+ items:[
+  {t:"Aplikasi musik dan catatan bergantian memakai prosesor tiap 100 ms.",a:0,w:"Pembagian waktu prosesor adalah pengelolaan CPU lewat penjadwal."},
+  {t:"Dua aplikasi dicegah saling membaca atau menimpa data di RAM.",a:1,w:"Sistem operasi mengalokasikan dan melindungi memori tiap proses."},
+  {t:"Printer baru dicolok lalu driver-nya dimuat.",a:2,w:"Driver dan antrean mengelola perangkat input dan output."},
+  {t:"Foto disimpan di folder Galeri dan dicari lagi besok.",a:3,w:"Sistem berkas mengelola penyimpanan dan berkas."},
+  {t:"Ponsel tersambung ke Wi-Fi sekolah dan peramban memuat halaman.",a:4,w:"Sistem operasi mengelola koneksi dan komunikasi dengan perangkat jaringan."},
+  {t:"Ponsel meminta PIN atau sidik jari sebelum dapat dipakai.",a:5,w:"Login dan izin adalah pengelolaan keamanan sistem."},
+  {t:"Aplikasi video butuh 6 blok memori sehingga aplikasi lain perlu ditutup.",a:1,w:"Memori terbatas; sistem operasi mengalokasikan sesuai ketersediaan."},
+  {t:"Keyboard USB ditekan dan huruf muncul di layar.",a:2,w:"Keyboard dan layar adalah perangkat input dan output yang dikelola sistem operasi."}]});
+
+/* ===== Praktik 3: perangkat dan sistem operasi ===== */
+qlab({box:"#q3Box",score:"#q3Score",rst:"#q3Rst",key:"lab3",done:"Praktik 3 selesai ✓",
+ o:["Windows","macOS","Linux","Android","iOS","OS tertanam"],
+ hint:"Ingat ciri tiap sistem operasi: pembuat, perangkat sasaran, dan nama fitur yang khas.",
+ items:[
+  {t:"Laptop yang dibuka Task Manager dengan Ctrl + Shift + Esc.",a:0,w:"Task Manager adalah alat bawaan Windows."},
+  {t:"MacBook milik guru.",a:1,w:"MacBook memakai macOS buatan Apple."},
+  {t:"Komputer yang menjalankan Ubuntu atau Debian.",a:2,w:"Ubuntu dan Debian adalah distribusi Linux."},
+  {t:"Ponsel yang memasang aplikasi lewat Google Play.",a:3,w:"Google Play adalah toko aplikasi Android."},
+  {t:"iPhone yang memasang aplikasi lewat App Store.",a:4,w:"iPhone memakai iOS buatan Apple."},
+  {t:"Router Wi-Fi dengan program kecil di dalam chipnya.",a:5,w:"Perangkat khusus memakai sistem operasi tertanam yang ringan."},
+  {t:"Raspberry Pi yang memakai Raspberry Pi OS (turunan Debian).",a:2,w:"Raspberry Pi OS adalah turunan Debian, sehingga termasuk keluarga Linux."},
+  {t:"Mesin cuci pintar yang harus menanggapi sensor tepat waktu.",a:5,w:"Kontrol perangkat memakai sistem operasi tertanam, sering bersifat waktu nyata."}]});
+
+/* ===== Praktik 4: izin aplikasi ===== */
+qlab({box:"#q4Box",score:"#q4Score",rst:"#q4Rst",key:"lab4",done:"Praktik 4 selesai ✓",
+ o:["Izinkan","Tolak"],
+ hint:"Tanyakan: apakah fungsi aplikasi benar-benar memerlukan akses itu? Berikan izin seperlunya.",
+ items:[
+  {t:"Aplikasi senter meminta akses kontak.",a:1,w:"Senter tidak membutuhkan kontak; tolak."},
+  {t:"Aplikasi peta meminta lokasi saat dipakai untuk navigasi.",a:0,w:"Navigasi membutuhkan lokasi; izinkan, sebaiknya hanya saat aplikasi dipakai."},
+  {t:"Aplikasi kamera ingin memakai kamera dan menyimpan foto.",a:0,w:"Fungsi utamanya memerlukan kamera dan penyimpanan; izinkan."},
+  {t:"Permainan sederhana meminta membaca pesan SMS.",a:1,w:"Tidak ada alasan permainan membaca SMS; tolak."},
+  {t:"Aplikasi panggilan video meminta mikrofon saat panggilan dimulai.",a:0,w:"Panggilan video memerlukan mikrofon; izinkan."},
+  {t:"Aplikasi kalkulator meminta lokasi terus-menerus.",a:1,w:"Kalkulator tidak butuh lokasi; tolak."}]});
+
+/* ===== Praktik 5: diagnosis perangkat lambat ===== */
+function tm(rows){return '<div class="tablebox"><table class="t"><tr><th>Proses</th><th>CPU</th><th>Memori</th><th>Disk</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("")+'</table></div>'}
+qlab({box:"#q5Box",score:"#q5Score",rst:"#q5Rst",key:"lab5",done:"Praktik 5 selesai ✓",
+ hint:"Baca tabel: sumber daya mana yang paling terbebani, dan siapa penyebabnya? Pilih tindakan yang tepat sasaran dan aman.",
+ items:[
+  {t:"Laptop lambat. Total memori terpakai 92%. Apa tindakan yang paling tepat?",x:tm([["Peramban (14 tab)","45%","3,9 GB","1%"],["Spreadsheet","8%","1,2 GB","0%"],["Musik","3%","0,3 GB","0%"]]),o:["Mengganti wallpaper","Menghapus driver layar","Tutup tab dan aplikasi yang tidak dipakai","Mematikan keamanan perangkat"],a:2,w:"Memori hampir penuh karena banyak tab; menutup yang tidak dipakai membebaskan memori dan CPU."},
+  {t:"Komputer terasa macet setelah dinyalakan. Disk 100% oleh “Pembaruan sistem” dan sedang mengunduh. Tindakan yang tepat adalah …",x:tm([["Pembaruan sistem","12%","0,6 GB","100%"],["Antivirus","4%","0,4 GB","8%"]]),o:["Mematikan paksa dengan menahan tombol daya","Membiarkan pembaruan selesai sambil menjaga daya tetap tersambung","Menghapus folder sistem","Mencabut baterai saat pembaruan berjalan"],a:1,w:"Pembaruan sedang bekerja dan menandakan disk sibuk; memutus daya atau mematikan paksa dapat merusak sistem."},
+  {t:"Satu aplikasi menampilkan status “Tidak merespons” dan memakai CPU 98%. Tindakan yang tepat adalah …",x:tm([["Aplikasi X (tidak merespons)","98%","1,1 GB","0%"],["Peramban","6%","0,8 GB","0%"]]),o:["Membeli CPU baru","Memperbesar huruf","Menonaktifkan Wi-Fi","Akhiri tugas aplikasi X lewat Task Manager atau paksa berhenti"],a:3,w:"Proses yang macet menghabiskan CPU; mengakhirinya membebaskan sumber daya bagi proses lain."},
+  {t:"Baterai ponsel cepat habis. Pengaturan baterai menunjukkan Layar 38%, Game 31%, Peramban 9%. Tindakan yang tepat adalah …",x:'<div class="tablebox"><table class="t"><tr><th>Pemakai baterai</th><th>Porsi</th></tr><tr><td>Layar</td><td>38%</td></tr><tr><td>Game (berjalan di latar)</td><td>31%</td></tr><tr><td>Peramban</td><td>9%</td></tr><tr><td>Lainnya</td><td>22%</td></tr></table></div>',o:["Menutup pengaturan baterai","Menurunkan kecerahan layar dan menutup game yang berjalan di latar","Menambah volume suara","Memperbanyak aplikasi di latar"],a:1,w:"Layar dan game adalah pemakai energi terbesar; mengurangi keduanya menghemat baterai."}]});
+
+/* ===== latihan ===== */
+var MCQ=[
+ {lv:"L1",q:"Yang <b>bukan</b> sumber daya komputer yang dikelola sistem operasi adalah …",o:["Jumlah murid di dalam kelas","CPU (prosesor)","Memori","Perangkat input dan output"],a:0,w:"Sistem operasi mengelola sumber daya komputer: CPU, memori, perangkat input/output, penyimpanan, dan jaringan."},
+ {lv:"L1",q:"Menurut Buku Siswa, sistem operasi yang menjalankan ponsel pintar adalah …",o:["Android","Microsoft Word","Google Chrome","Windows Defender"],a:0,w:"Android adalah sistem operasi ponsel pintar; tiga lainnya adalah aplikasi."},
+ {lv:"L1",q:"Peran sistem operasi yang memastikan hanya pengguna berhak yang dapat memakai perangkat, misalnya lewat login, adalah …",o:["Mengelola keamanan sistem","Mengelola memori","Mengurutkan berkas","Mencetak dokumen"],a:0,w:"Sistem operasi menjaga sistem dari akses yang tidak berwenang, misalnya dengan sistem login."},
+ {lv:"L2",q:"Dua aplikasi sama-sama membutuhkan memori. Tugas sistem operasi adalah …",o:["Membagi memori dan menjaga agar data tiap aplikasi tidak saling menimpa","Membiarkan aplikasi berebut memori","Mematikan semua aplikasi","Menambah RAM secara otomatis"],a:0,w:"Pengelola memori mengalokasikan ruang dan melindunginya antaraplikasi."},
+ {lv:"L2",q:"Mengapa aplikasi untuk Windows tidak otomatis berjalan di Android?",o:["Tiap sistem operasi menyediakan panggilan sistem dan antarmuka pemrograman yang berbeda","Android tidak punya CPU","Windows tidak boleh dipakai di ponsel","Karena layar ponsel kecil"],a:0,w:"Aplikasi dibuat untuk sistem operasi tertentu karena cara meminta layanan ke sistem operasi berbeda-beda."},
+ {lv:"L2",q:"Printer baru dicolok dan langsung dikenali. Bagian yang berperan terutama adalah …",o:["Driver perangkat yang dikelola sistem operasi","Wallpaper desktop","Pemeriksa ejaan","Baterai CPU"],a:0,w:"Sistem operasi memuat driver untuk menerjemahkan perintah umum menjadi sinyal khusus perangkat."},
+ {lv:"L2",q:"Router Wi-Fi, mesin cuci pintar, dan smart TV biasanya memakai sistem operasi jenis …",o:["Tertanam (embedded)","Hanya Windows desktop","Tidak memakai perangkat lunak sama sekali","Hanya macOS"],a:0,w:"Perangkat khusus memakai sistem operasi tertanam yang ringan dan dibuat untuk tugas tertentu."},
+ {lv:"L3",q:"Ponsel terasa lambat dan pengaturan menunjukkan memori hampir penuh karena banyak aplikasi terbuka. Tindakan yang paling tepat adalah …",o:["Menutup aplikasi yang tidak dipakai, lalu mulai ulang bila perlu","Menambah kecerahan layar","Mengganti wallpaper","Menonaktifkan semua pembaruan"],a:0,w:"Menutup aplikasi membebaskan memori dan CPU; mulai ulang membersihkan proses yang menumpuk."},
+ {lv:"L3",q:"Aplikasi senter meminta izin membaca kontak. Keputusan yang tepat adalah …",o:["Menolak, karena senter tidak membutuhkan kontak","Mengizinkan karena aplikasinya gratis","Mengizinkan lalu lupa","Mematikan semua pengaturan keamanan"],a:0,w:"Prinsip akses seperlunya: berikan izin hanya yang benar-benar dibutuhkan fungsi aplikasi."}].map(function(q,i){return rot(q,(i*3+2)%4)});
+var MULTI=[
+ {lv:"L1",q:"Pilih <b>semua</b> sumber daya komputer yang dikelola sistem operasi.",o:["CPU","Memori","Perangkat input dan output","Warna cat dinding ruang kelas","Merek tas pengguna"],a:[0,1,2],w:"CPU, memori, dan perangkat input/output (juga penyimpanan dan jaringan) dikelola sistem operasi."},
+ {lv:"L2",q:"Pilih <b>semua</b> yang merupakan sistem operasi.",o:["Windows","Linux","Android","Microsoft Word","Google Chrome"],a:[0,1,2],w:"Word dan Chrome adalah aplikasi yang berjalan di atas sistem operasi."},
+ {lv:"L3",q:"Pilih <b>semua</b> kebiasaan pengguna yang membantu sistem operasi mengelola sumber daya dengan baik.",o:["Menutup aplikasi yang tidak dipakai","Memasang pembaruan sistem","Memulai ulang perangkat sesekali","Membuka puluhan tab sekaligus tanpa menutupnya","Menonaktifkan pembaruan selamanya"],a:[0,1,2],w:"Tiga kebiasaan pertama menjaga memori, CPU, dan keamanan; dua lainnya membebani sumber daya atau membuka celah."}].map(function(q,i){return rot(q,(i+2)%5)});
+var TFQ=[
+ {lv:"L1",q:"Sistem operasi hanya berupa tampilan layar (antarmuka).",o:["Benar","Salah"],a:1,w:"Antarmuka hanyalah salah satu peran; sistem operasi juga mengelola CPU, memori, berkas, perangkat, dan keamanan."},
+ {lv:"L1",q:"Windows, macOS, dan Linux adalah contoh sistem operasi komputer.",o:["Benar","Salah"],a:0,w:"Ketiganya disebut Buku Siswa sebagai sistem operasi yang banyak dipakai."},
+ {lv:"L1",q:"Android adalah aplikasi, bukan sistem operasi.",o:["Benar","Salah"],a:1,w:"Android adalah sistem operasi ponsel pintar."},
+ {lv:"L2",q:"RAM menyimpan data secara permanen walau perangkat dimatikan.",o:["Benar","Salah"],a:1,w:"RAM bersifat sementara; penyimpanan (flash, SSD, HDD) menyimpan data permanen."},
+ {lv:"L2",q:"Pembaruan sistem operasi dapat menutup celah keamanan.",o:["Benar","Salah"],a:0,w:"Pembaruan sering memuat perbaikan keamanan dan kinerja."},
+ {lv:"L2",q:"Satu aplikasi boleh membaca memori milik aplikasi lain tanpa batas.",o:["Benar","Salah"],a:1,w:"Sistem operasi melindungi memori tiap proses."},
+ {lv:"L2",q:"Sistem operasi menangani interupsi dan kesalahan (error).",o:["Benar","Salah"],a:0,w:"Itu salah satu peran sistem operasi menurut Buku Siswa."},
+ {lv:"L2",q:"Router dan mesin cuci pintar dapat memakai sistem operasi tertanam.",o:["Benar","Salah"],a:0,w:"Perangkat khusus memakai sistem operasi ringan sesuai kebutuhannya."},
+ {lv:"L3",q:"Membuka sangat banyak aplikasi tidak pernah memengaruhi kinerja asalkan layarnya besar.",o:["Benar","Salah"],a:1,w:"Kinerja bergantung pada CPU dan memori, bukan ukuran layar."}].map(function(q,i){return rot(q,(i%2))});
+var MATCH=[["Memberi giliran 100 ms kepada tiap aplikasi","0"],["Menentukan bagian RAM untuk tiap aplikasi dan melindunginya","1"],["Mengatur driver printer dan layar sentuh","2"],["Menyimpan, menyalin, mengurutkan, dan menghapus berkas","3"],["Mengatur koneksi Wi-Fi dan pengiriman data ke peramban","4"],["Meminta login dan izin sebelum aplikasi memakai kamera","5"]];
+var SHORT=[["Perangkat lunak dasar yang mengelola sumber daya komputer disebut sistem …",["operasi"],"Sistem operasi."],["Sistem operasi ponsel pintar buatan Google adalah …",["android"],"Android."],["Sistem operasi ponsel iPhone buatan Apple adalah …",["ios"],"iOS."],["Sistem operasi dengan kernel sumber terbuka yang banyak dipakai pada server adalah …",["linux"],"Linux."],["Perangkat lunak yang menerjemahkan perintah umum menjadi sinyal untuk perangkat tertentu disebut …",["driver"],"Driver."]];
+var ORDER=[
+ {q:"Urutkan peran sistem operasi saat aplikasi dibuka.",s:["Pengguna mengetuk ikon aplikasi","Sistem operasi memuat program ke memori dan membuat proses","Penjadwal memberi giliran CPU","Aplikasi menampilkan halaman awal di layar"]},
+ {q:"Urutkan penanganan saat flash disk dicolok.",s:["Flash disk dicolok dan perangkat mengirim interupsi","Sistem operasi mendeteksi perangkat dan memuat driver","Sistem berkas membaca nama dan isi berkas","Antarmuka menampilkan isi flash disk"]},
+ {q:"Urutkan tindakan saat ponsel terasa lambat.",s:["Perhatikan gejala (lambat atau panas)","Periksa aplikasi yang memakai memori atau CPU terbanyak","Tutup aplikasi yang tidak dipakai","Mulai ulang bila masih lambat"]}];
+var URAIAN=[
+ {lv:"L2",q:"Jelaskan fungsi sistem operasi sebagai pengelola sumber daya komputer. Sebutkan tiga sumber daya dan satu contoh pengelolaannya masing-masing.",key:"Sistem operasi mengalokasikan, mengatur, dan melindungi pemakaian sumber daya agar banyak aplikasi dapat berjalan secara efisien, adil, dan aman. Contoh: CPU dibagi lewat penjadwal proses (tiap aplikasi dapat giliran 100 ms); memori dibagi dan dilindungi sehingga data aplikasi tidak saling menimpa; perangkat input/output dikelola lewat driver dan antrean (misalnya antrean cetak).",rub:["Menyebut sistem operasi mengalokasikan dan mengatur sumber daya","Menyebut tiga sumber daya yang benar","Memberi contoh pengelolaan untuk tiap sumber daya","Menyebut tujuan: efisien, adil, atau aman"]},
+ {lv:"L2",q:"Sebutkan tiga contoh sistem operasi pada perangkat yang berbeda. Jelaskan satu persamaan dan satu perbedaannya.",key:"Contoh: Windows pada laptop, Android pada ponsel, sistem operasi tertanam pada router. Persamaan: semuanya mengelola CPU, memori, perangkat, dan memberi antarmuka. Perbedaan: perangkat sasaran dan antarmukanya (Windows memakai mouse dan jendela, Android layar sentuh, router tanpa layar), serta aplikasi yang didukung berbeda.",rub:["Tiga contoh sistem operasi yang benar dan sesuai perangkat","Menyebut satu persamaan (fungsi mengelola sumber daya)","Menyebut satu perbedaan (perangkat, antarmuka, aplikasi)","Bahasa jelas dan runtut"]},
+ {lv:"L3",q:"Aplikasi senter meminta akses kamera, mikrofon, dan kontak. Analisis dari peran sistem operasi di bidang keamanan, lalu putuskan izin mana yang kamu berikan dan beri alasan.",key:"Sistem operasi melindungi sumber daya sensitif dengan meminta izin pengguna dan membatasi akses aplikasi. Senter hanya perlu menyalakan lampu kilat (kadang akses kamera untuk lampu), sehingga izin mikrofon dan kontak ditolak. Izin kamera diberikan hanya bila fitur senter benar-benar memerlukannya; prinsipnya akses seperlunya, dan izin dapat dicabut di pengaturan.",rub:["Menyebut peran keamanan: izin dan pembatasan akses","Menolak izin yang tidak relevan (mikrofon dan kontak)","Memberi alasan prinsip akses seperlunya","Menyebut izin dapat dicabut di pengaturan"]},
+ {lv:"L3",q:"Refleksikan satu pengalaman perangkatmu lambat atau baterainya boros. Sumber daya apa yang kemungkinan terbebani, apa peran sistem operasi, dan dua tindakan perbaikan yang akan kamu lakukan?",key:"Contoh: ponsel lambat karena banyak aplikasi terbuka sehingga memori hampir penuh dan CPU dibagi ke banyak proses. Sistem operasi membagi CPU dan memori dan, bila memori penuh, memindahkan data ke penyimpanan yang lebih lambat. Tindakan: menutup aplikasi yang tidak dipakai; memasang pembaruan dan memulai ulang; mengosongkan penyimpanan; mengurangi kecerahan layar bila baterai boros.",rub:["Mengidentifikasi sumber daya yang terbebani (CPU, memori, baterai, penyimpanan)","Menjelaskan peran sistem operasi","Dua tindakan perbaikan yang masuk akal","Menghubungkan dengan pengalaman nyata"]}];
+var REFQ=["Dari lima praktik, mana yang paling membantumu memahami sistem operasi sebagai pengelola sumber daya? Jelaskan alasanmu.","Bagian mana yang masih membingungkan (misalnya perbedaan memori dan penyimpanan, atau peran driver)? Apa rencanamu?","Sebutkan satu kebiasaan baru yang akan kamu lakukan pada perangkatmu setelah mempelajari peran sistem operasi, dan kaitkan dengan hemat energi atau umur perangkat."];
+var RATE=["Saya dapat menjelaskan fungsi sistem operasi sebagai pengelola sumber daya.","Saya dapat menyebutkan sumber daya komputer yang dikelola sistem operasi.","Saya dapat menyebutkan contoh sistem operasi pada komputer, ponsel, dan perangkat tertanam.","Saya dapat menjelaskan peran sistem operasi dalam keamanan dan izin aplikasi.","Saya dapat menghubungkan gejala perangkat lambat dengan sumber daya yang terbebani.","Saya dapat merefleksikan penerapan peran sistem operasi pada perangkat sehari-hari."];
+var LEVELS=["Belum","Mulai paham","Paham","Bisa mengajarkan"];
+var PLEDGE=["Saya akan menutup aplikasi yang tidak dipakai agar memori dan baterai tidak terbuang.","Saya akan memasang pembaruan sistem operasi secara berkala.","Saya akan memeriksa izin aplikasi dan menolak izin yang tidak diperlukan.","Saya akan memeriksa pemakaian baterai atau memori sebelum menyalahkan perangkat.","Saya akan merawat perangkat agar tahan lama dan mengurangi limbah elektronik (Adiwiyata)."];
+
+function setScore(id,t){var e=$("#sc-"+id);if(e)e.textContent=t}
+/* pilihan ganda */
+function buildMCQ(){var box=$("#qb-mcq");box.innerHTML="";setScore("mcq","");
+  MCQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+/* benar-salah */
+function buildTF(){var box=$("#qb-tf");box.innerHTML="";setScore("tf","");
+  TFQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+/* periksa per bagian (pilihan ganda dan benar-salah) */
+function chkSection(id,total,msg){
+  var qs=$$("#qb-"+id+" .q");
+  if(qs.some(function(d){return d.dataset.sel===undefined&&!d.dataset.ans})){toast("Jawab semua soal pada bagian ini dulu");return}
+  var c=0;qs.forEach(function(d){if(d.dataset.ans){if(d.classList.contains("ok"))c++}else if(d.reveal())c++});
+  setScore(id,"Skor: "+c+" / "+total);mark(id,msg)}
+function chkMCQ(){chkSection("mcq",MCQ.length,"Pilihan ganda selesai ✓")}
+function chkTF(){chkSection("tf",TFQ.length,"Benar-salah selesai ✓")}
+/* kompleks */
+function buildMulti(){var box=$("#qb-multi");box.innerHTML="";setScore("multi","");
+  MULTI.forEach(function(q,i){var d=mk('<div class="q" data-i="'+i+'"><div class="qt">'+(i+1)+". "+q.q+'<span class="lv">'+q.lv+'</span></div><div class="ops"></div><div class="fb"></div></div>');
+    q.o.forEach(function(t,j){var b=mk('<button class="op" type="button" aria-pressed="false" data-j="'+j+'"><span class="l">'+LETTERS[j]+"</span><span>"+t+"</span></button>");b.addEventListener("click",function(){if(d.dataset.chk)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});$(".ops",d).appendChild(b)});box.appendChild(d)})}
+function chkMulti(){var c=0;
+  $$("#qb-multi .q").forEach(function(d){var q=MULTI[+d.dataset.i],sel=[];d.dataset.chk="1";
+    $$(".op",d).forEach(function(b,j){var on=b.getAttribute("aria-pressed")==="true";if(on)sel.push(j);b.disabled=true;if(q.a.indexOf(j)>=0)b.classList.add("right");else if(on)b.classList.add("wrong")});
+    var ok=sel.length===q.a.length&&sel.every(function(x){return q.a.indexOf(x)>=0});if(ok)c++;d.classList.add(ok?"ok":"no");
+    var fb=$(".fb",d);fb.innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> Jawaban benar: "+q.a.map(function(x){return LETTERS[x]}).join(", ")+". ")+q.w;fb.classList.add("show")});
+  setScore("multi","Skor: "+c+" / "+MULTI.length);mark("multi","Ganda kompleks selesai ✓")}
+/* menjodohkan */
+function buildMatch(){var box=$("#qb-match");box.innerHTML="";setScore("match","");
+  MATCH.forEach(function(m,i){var r=mk('<div class="mrow"><span>'+(i+1)+". "+m[0]+'</span><select class="msel" data-i="'+i+'" aria-label="Pasangan butir '+(i+1)+'"><option value="">— pilih —</option>'+LAY.map(function(l,k){return '<option value="'+k+'">'+esc(l)+'</option>'}).join("")+'</select></div>');box.appendChild(r)})}
+function chkMatch(){var sels=$$("#qb-match select"),c=0;
+  if(sels.some(function(s){return !s.value})){toast("Lengkapi semua pasangan dulu");return}
+  sels.forEach(function(s){var ok=s.value===MATCH[+s.dataset.i][1];s.classList.remove("okf","nof");s.classList.add(ok?"okf":"nof");if(ok)c++});
+  setScore("match","Skor: "+c+" / "+MATCH.length);mark("match","Menjodohkan selesai ✓")}
+/* isian */
+function norm(s){return String(s).toLowerCase().replace(/[\s.…]+/g,"").replace(/^\./,"")}
+function buildShort(){var box=$("#qb-short");box.innerHTML="";setScore("short","");
+  SHORT.forEach(function(q,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+esc(q[0])+'</div><input class="in-t" type="text" data-i="'+i+'" autocomplete="off" aria-label="Jawaban nomor '+(i+1)+'" style="max-width:340px;width:100%"><div class="fb"></div></div>');box.appendChild(d)});
+  $$("#qb-short input").forEach(function(ip){ip.addEventListener("keydown",function(e){if(e.key==="Enter")chkShort()})})}
+function chkShort(){var c=0;
+  $$("#qb-short .q").forEach(function(d){var ip=$("input",d),q=SHORT[+ip.dataset.i],v=norm(ip.value);var ok=q[1].some(function(a){return norm(a)===v})&&v!=="";if(ok)c++;d.classList.remove("ok","no");d.classList.add(ok?"ok":"no");var fb=$(".fb",d);fb.innerHTML=ok?"<b>Tepat.</b>":"<b>Belum tepat.</b> Jawaban: "+esc(q[2]);fb.classList.add("show")});
+  setScore("short","Skor: "+c+" / "+SHORT.length);mark("short","Isian singkat selesai ✓")}
+/* mengurutkan */
+var ordState=[];
+function buildOrder(){var box=$("#qb-order");box.innerHTML="";setScore("order","");ordState=[];
+  ORDER.forEach(function(o,si){var idx=o.s.map(function(x,i){return i}),sh2=shuffle(idx),tries=0;while(sh2.every(function(v,i){return v===i})&&tries++<10)sh2=shuffle(idx);ordState[si]=sh2;
+    var d=mk('<div class="q" data-s="'+si+'"><div class="qt">'+(si+1)+". "+esc(o.q)+'</div><div class="list"></div></div>');box.appendChild(d);paintOrder(si)})}
+function paintOrder(si){var d=$('#qb-order .q[data-s="'+si+'"] .list'),o=ORDER[si];d.innerHTML="";
+  ordState[si].forEach(function(v,pos){var r=mk('<div class="ar"><span class="no">'+(pos+1)+'</span><span class="nm">'+esc(o.s[v])+'</span><button type="button" aria-label="Naik">▲</button><button type="button" aria-label="Turun">▼</button></div>');
+    var bs=$$("button",r);bs[0].addEventListener("click",function(){mv(si,pos,-1)});bs[1].addEventListener("click",function(){mv(si,pos,1)});d.appendChild(r)})}
+function mv(si,pos,dir){var a=ordState[si],n=pos+dir;if(n<0||n>=a.length)return;var t=a[pos];a[pos]=a[n];a[n]=t;paintOrder(si)}
+function chkOrder(){var c=0,tot=0;
+  ORDER.forEach(function(o,si){var rows=$$('#qb-order .q[data-s="'+si+'"] .ar');ordState[si].forEach(function(v,pos){tot++;var ok=v===pos;if(ok)c++;rows[pos].classList.remove("ok","bad");rows[pos].classList.add(ok?"ok":"bad")})});
+  setScore("order","Skor: "+c+" / "+tot+" langkah di tempat yang benar");mark("order","Mengurutkan selesai ✓")}
+/* uraian */
+var urState={};
+function buildUraian(){var box=$("#qb-uraian");box.innerHTML="";
+  URAIAN.forEach(function(u,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+esc(u.q)+'<span class="lv">'+u.lv+'</span></div><textarea class="in-t" rows="4" placeholder="Tulis jawabanmu di sini…" aria-label="Jawaban uraian '+(i+1)+'"></textarea><div class="btnrow"><button class="btn small" type="button">Lihat kunci dan rubrik</button></div><div class="rv2" hidden><div class="callout green"><b class="h">Kunci (contoh jawaban)</b><p>'+esc(u.key)+'</p></div><b>Rubrik penilaian diri</b> <small>(ketuk butir yang sudah kamu penuhi)</small><ul class="chal rub"></ul><b class="uscore"></b></div></div>');
+    var ta=$("textarea",d),btn=$("button",d),rv=$(".rv2",d),ul=$(".rub",d);chalRender(ul,u.rub.map(function(t){return {t:esc(t)}}));
+    function upd(){var n=$$("li.done",ul).length;$(".uscore",d).textContent="Butir terpenuhi: "+n+" / "+u.rub.length}
+    $$("li",ul).forEach(function(li){li.tabIndex=0;li.setAttribute("role","checkbox");li.setAttribute("aria-checked","false");function tg(){li.classList.toggle("done");li.setAttribute("aria-checked",li.classList.contains("done")?"true":"false");upd()}li.addEventListener("click",tg);li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tg()}})});
+    upd();
+    btn.addEventListener("click",function(){if(ta.value.trim().length<20){toast("Tulis jawabanmu dulu (minimal beberapa kalimat)");return}rv.hidden=false;btn.disabled=true;urState[i]=1;if(Object.keys(urState).length===URAIAN.length)mark("uraian","Soal uraian selesai ✓")});
+    box.appendChild(d)})}
+/* tantangan 90 detik */
+var pool=MCQ.concat(TFQ),tt=null,tgm={};
+function buildTantang(){
+  var box=$("#qb-tantang"),best=sget("best",0);
+  box.innerHTML='<div class="row"><div>Waktu <span class="timer" id="tmr">90</span> detik</div><div>Benar: <b id="tgOk">0</b> · Terjawab: <b id="tgN">0</b> · Terbaik: <b id="tgBest">'+best+'</b></div></div><div id="tgQ"></div><div class="btnrow"><button class="btn warn" type="button" id="tgGo">Mulai tantangan</button></div><div class="msg" id="tgRes"></div>';
+  $("#tgGo").addEventListener("click",startTG);
+}
+function startTG(){
+  clearInterval(tt);tgm={t:90,ok:0,n:0,q:shuffle(pool),i:0};$("#tgRes").className="msg";$("#tgGo").disabled=true;$("#tmr").textContent="90";$("#tgOk").textContent="0";$("#tgN").textContent="0";
+  nextTG();
+  tt=setInterval(function(){tgm.t--;$("#tmr").textContent=tgm.t;if(tgm.t<=0)endTG()},1000);
+}
+function nextTG(){
+  var host=$("#tgQ");host.innerHTML="";
+  if(tgm.i>=tgm.q.length){endTG();return}
+  var q=tgm.q[tgm.i];
+  var e=mcEl(q,tgm.i,function(i2,j,ok){tgm.n++;if(ok)tgm.ok++;$("#tgOk").textContent=tgm.ok;$("#tgN").textContent=tgm.n;setTimeout(function(){if(tgm.t>0){tgm.i++;nextTG()}},850)},{noNum:true});
+  host.appendChild(e);
+}
+function endTG(){
+  clearInterval(tt);$("#tmr").textContent="0";$("#tgQ").innerHTML="";$("#tgGo").disabled=false;$("#tgGo").textContent="Main lagi";
+  var best=sget("best",0);if(tgm.ok>best){best=tgm.ok;sset("best",best)}$("#tgBest").textContent=best;
+  var r=$("#tgRes");r.className="msg show okk";r.innerHTML="<b>Waktu habis.</b> Kamu menjawab benar "+tgm.ok+" dari "+tgm.n+" soal."+(tgm.ok>=5?" Target tercapai ✓":" Target: 5 jawaban benar. Coba lagi!");
+  if(tgm.ok>=5)mark("tantang","Tantangan 90 detik tercapai ✓");
+}
+var BUILD={mcq:buildMCQ,multi:buildMulti,tf:buildTF,match:buildMatch,short:buildShort,order:buildOrder};
+var CHECK={mcq:chkMCQ,tf:chkTF,multi:chkMulti,match:chkMatch,short:chkShort,order:chkOrder};
+Object.keys(BUILD).forEach(function(k){BUILD[k]()});buildUraian();buildTantang();
+$$("[data-rst]").forEach(function(b){b.addEventListener("click",function(){BUILD[b.dataset.rst]();toast("Soal diulang")})});
+$$("[data-chk]").forEach(function(b){b.addEventListener("click",function(){CHECK[b.dataset.chk]()})});
+var SUBS=[["mcq","Pilihan ganda"],["multi","Ganda kompleks"],["tf","Benar-salah"],["match","Menjodohkan"],["short","Isian singkat"],["order","Mengurutkan"],["uraian","Uraian"],["tantang","Tantangan 90 detik"]];
+(function(){var seg=$("#subSeg");SUBS.forEach(function(s,i){var b=mk('<button type="button" aria-pressed="'+(i===0)+'">'+s[1]+"</button>");b.addEventListener("click",function(){$$("#subSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});SUBS.forEach(function(t){$("#sub-"+t[0]).hidden=(t[0]!==s[0])})});seg.appendChild(b)})})();
+
+/* ===== refleksi ===== */
+
+var REF=sget("ref",{who:"",kls:"",t:{},r:{},p:{}});
+(function(){
+  var rb=$("#refBox");
+  rb.innerHTML='<div class="fld"><label>Nama<input type="text" id="rfName" maxlength="60" autocomplete="off"></label><label>Kelas<input type="text" id="rfKls" maxlength="20" autocomplete="off" style="width:110px"></label></div>';
+  REFQ.forEach(function(q,i){rb.appendChild(mk('<div style="margin:8px 0"><b>'+(i+1)+". "+esc(q)+'</b><textarea class="in-t" rows="3" data-i="'+i+'" aria-label="Refleksi '+(i+1)+'"></textarea></div>'))});
+  $("#rfName").value=REF.who||"";$("#rfKls").value=REF.kls||"";
+  $$("#refBox textarea").forEach(function(t){t.value=REF.t[t.dataset.i]||"";t.addEventListener("input",function(){REF.t[t.dataset.i]=t.value;sset("ref",REF)})});
+  $("#rfName").addEventListener("input",function(){REF.who=this.value;sset("ref",REF)});$("#rfKls").addEventListener("input",function(){REF.kls=this.value;sset("ref",REF)});
+  var rt=$("#rateBox");
+  RATE.forEach(function(r,i){var h='<div class="rw"><div>'+esc(r)+'</div><div class="ch" role="radiogroup" aria-label="'+esc(r)+'">';LEVELS.forEach(function(l,j){h+='<label><input type="radio" name="rt'+i+'" value="'+j+'"'+(REF.r[i]===j?" checked":"")+">"+l+"</label>"});h+="</div></div>";var e=mk(h);$$("input",e).forEach(function(x){x.addEventListener("change",function(){REF.r[i]=+x.value;sset("ref",REF)})});rt.appendChild(e)});
+  var pb=$("#protBox"),seg=mk('<div class="seg" style="flex-direction:column;align-items:stretch"></div>');
+  PLEDGE.forEach(function(p,i){var b=mk('<button type="button" aria-pressed="'+(REF.p[i]?"true":"false")+'" style="border-radius:12px;text-align:left;justify-content:flex-start">'+esc(p)+"</button>");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");REF.p[i]=on;sset("ref",REF)});seg.appendChild(b)});pb.appendChild(seg);
+})();
+$("#refSave").addEventListener("click",function(){
+  var tn=Object.keys(REF.t).filter(function(k){return (REF.t[k]||"").trim().length>=10}).length,rn=Object.keys(REF.r).length;
+  if(tn>=2&&rn>=3){sset("ref",REF);mark("refleksi","Refleksi tersimpan ✓")}else toast("Isi minimal 2 pertanyaan refleksi dan 3 penilaian diri")
+});
+$("#refDl").addEventListener("click",function(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  var t="REFLEKSI BK7-TM21 · FUNGSI DAN PERAN SISTEM OPERASI SEBAGAI PENGELOLA SUMBER DAYA\nInformatika Fase E · Kelas X\n\nNama : "+(REF.who||"-")+"\nKelas: "+(REF.kls||"-")+"\nKemajuan: "+n+" / "+PROG.length+"\n\n";
+  REFQ.forEach(function(q,i){t+=(i+1)+". "+q+"\n   "+((REF.t[i]||"-").replace(/\n/g,"\n   "))+"\n\n"});
+  t+="PENILAIAN DIRI\n";RATE.forEach(function(r,i){t+="- "+r+": "+(REF.r[i]!==undefined?LEVELS[REF.r[i]]:"-")+"\n"});
+  t+="\nRENCANA TINDAK LANJUT\n";var any=false;PLEDGE.forEach(function(p,i){if(REF.p[i]){t+="- "+p+"\n";any=true}});if(!any)t+="-\n";
+  t+="\nDisusun oleh Parida Indrawati, S.Pd., mata pelajaran Informatika, SMA Negeri 2 Tanjung Raja.\n";
+  try{var blob=new Blob([t],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Refleksi BK7-TM21.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast("Catatan diunduh")}catch(e){toast("Peramban tidak mendukung unduhan")}
+});
+
+/* ===== pencarian sumber ===== */
+var srcItems=$$("#p-sumber .src .it");
+function srcFilter(){var q=$("#srcQ").value.trim().toLowerCase(),n=0;srcItems.forEach(function(it){var m=!q||it.textContent.toLowerCase().indexOf(q)>=0;it.style.display=m?"":"none";if(m)n++});$("#srcN").textContent=q?n+" sumber cocok":""}
+$("#srcQ").addEventListener("input",srcFilter);
+
+/* ===== mulai ===== */
+updProg();
+(function(){var h=(location.hash||"").replace("#","");showTab(TABS.indexOf(h)>=0?h:"diagnostik",true);window.scrollTo(0,0)})();
+window.addEventListener("hashchange",function(){var h=(location.hash||"").replace("#","");if(TABS.indexOf(h)>=0)showTab(h,true)});
+
+
+})();
+</script>
+<script src="../assets/js/daftar-materi.js"></script>
+<script src="../assets/js/script.js"></script>
+</body>
+</html>

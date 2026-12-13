@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LD4-TM2 Integrasi Aplikasi Perkantoran dan OLE</title>
+<meta name="description" content="Materi interaktif LD4-TM2 Informatika Kelas X (Fase E): memahami dan mengoperasikan perangkat lunak perkantoran secara terintegrasi dengan OLE (Object Linking and Embedding). Lengkap dengan diagnostik, peta pikiran, simulator tautan, latihan, dan refleksi. Berfungsi tanpa internet.">
+<meta name="theme-color" content="#1F4E79">
+<meta name="author" content="Parida Indrawati, S.Pd., SMA Negeri 2 Tanjung Raja">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Crect x='6' y='7' width='10' height='13' rx='1.5' fill='%2378B0F0'/%3E%3Crect x='12' y='11' width='10' height='13' rx='1.5' fill='%2362C885'/%3E%3Crect x='17' y='15' width='10' height='11' rx='1.5' fill='%23F28F52'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fs:11pt;
+  --bg:#F1F5FA;--surface:#FFFFFF;--fg:#17222E;--muted:#4F5E6E;--line:#D1DBE6;--line2:#B0BFCF;
+  --navy:#1F4E79;--accent:#C9561A;--blue:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--gold:#9A5F08;--purple:#6B3FA0;
+  --doc:#1F5FA8;--sheet:#1D7A3C;--slide:#C9561A;
+  --t-navy:#E6EFF8;--t-orange:#FDEBDD;--t-blue:#DCEBFA;--t-green:#DDF2E3;--t-purple:#EDE3F7;--t-bad:#FBE3DF;--t-gold:#FFF3D6;
+  --t-doc:#DCE9F8;--t-sheet:#DDF2E3;--t-slide:#FDEBDD;
+  --head:#E5EBF1;--btn:#1F4E79;--btn-fg:#FFFFFF;--hero:#1F4E79;--hero2:#16395B;--hero-fg:#FFFFFF;--hero-sub:#CFE0F1;
+  --code-bg:#E9EEF4;--focus:#E8702A;--shadow:0 2px 12px rgba(20,40,70,.09);
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+    --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+    --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+    --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+    --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+    --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+  --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+  --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+  --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+  --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+  --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:62px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px));overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:var(--font);text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem;color:var(--hero-fg)}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+h3{font-size:1.1rem;color:var(--navy);margin:1rem 0 .4rem}
+h4{font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 .6rem}
+b,strong{font-weight:700}
+small,.small{font-size:.88rem;color:var(--muted)}
+a{color:var(--blue)}
+code,.k{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--code-bg);color:var(--navy);padding:0 .3rem;border-radius:4px;white-space:nowrap}
+kbd{font-family:inherit;font-size:.86rem;font-weight:700;background:var(--surface);border:1.5px solid var(--line2);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--navy);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+li{margin:.2rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-fg);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:24px max(14px,env(safe-area-inset-left,0px)) 20px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.hero .txt{max-width:560px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(340px,38%);pointer-events:none;z-index:0}
+@media (max-width:700px){.hart{opacity:.28;width:70%;right:-30px;top:60px}}
+.eyebrow{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub);margin:0 0 .4rem;padding-right:50px}
+.hero .tp{margin:.7rem 0 0;color:var(--hero-fg);font-size:1.04rem}
+.hero .sub{color:var(--hero-sub);margin-top:.5rem;font-size:.94rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:999px;padding:1px 11px}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tools button{min-height:42px;padding:0 14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tools button:hover{background:rgba(255,255,255,.24)}
+.heroprog{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.heroprog .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.heroprog .bar{background:rgba(255,255,255,.25);margin-top:6px}
+.heroprog .bar i{background:#FFC857}
+.thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:var(--hero-fg);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.thm .ic{width:20px;height:20px}
+.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.blink{animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:0 max(14px,env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--navy)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
+main{padding-top:16px}
+section.pane[hidden]{display:none}
+section.pane{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== kartu & komponen dasar ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.card.itp{border-left:6px solid var(--navy)}
+.card.lab{border-left:6px solid var(--accent)}
+.card.doc{border-left:6px solid var(--doc)}.card.sheet{border-left:6px solid var(--sheet)}.card.slide{border-left:6px solid var(--slide)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ttl{display:flex;gap:10px;align-items:center}
+.ibub{width:40px;height:40px;border-radius:12px;background:var(--t-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.ibub .ic{width:23px;height:23px}
+.ibub.o{background:var(--t-orange);color:var(--accent)}.ibub.g{background:var(--t-green);color:var(--good)}.ibub.p{background:var(--t-purple);color:var(--purple)}.ibub.d{background:var(--t-doc);color:var(--doc)}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--t-navy);color:var(--navy)}
+.pill.ok{background:var(--t-green);color:var(--good)}.pill.o{background:var(--t-orange);color:var(--accent)}.pill.d{background:var(--t-doc);color:var(--doc)}
+.btn{min-height:42px;background:var(--btn);color:var(--btn-fg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line2)}
+.btn.small{min-height:38px;padding:0 11px;font-size:.9rem}
+.btn.warn{background:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--good);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tablebox{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;min-width:300px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--head)}
+table.t td.n{text-align:right}table.t td.c{text-align:center}
+.callout{border-left:5px solid var(--accent);background:var(--t-orange);padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0}
+.callout.blue{border-left-color:var(--blue);background:var(--t-blue)}
+.callout.green{border-left-color:var(--good);background:var(--t-green)}
+.callout.gold{border-left-color:var(--gold);background:var(--t-gold)}
+.callout.purple{border-left-color:var(--purple);background:var(--t-purple)}
+.callout b.h{display:block;margin-bottom:2px}
+.callout>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c,var(--navy));border-radius:11px;padding:10px 12px;background:var(--surface)}
+.kc>b{display:block;color:var(--c,var(--navy));margin-bottom:2px}
+.kc p{margin:0;font-size:.96rem}
+.kc .ex{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+.c-blue{--c:var(--doc)}.c-green{--c:var(--sheet)}.c-gold{--c:var(--gold)}.c-red{--c:var(--bad)}.c-orange{--c:var(--slide)}.c-navy{--c:var(--navy)}.c-purple{--c:var(--purple)}
+
+/* accordion */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-weight:700;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.body{padding:10px 14px 12px}
+details.acc>.body>*:first-child{margin-top:0}details.acc>.body>*:last-child{margin-bottom:0}
+details.ans{border-left:5px solid var(--good);background:var(--t-green)}
+details.ans .ic{color:var(--good)}
+details.ref{border-left:5px solid var(--blue);background:var(--t-blue)}
+details.ref .ic{color:var(--blue)}
+.accbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}
+
+/* peta konsep (HTML) */
+.cmap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cm-root{text-align:center;background:var(--navy);color:var(--surface);border-radius:12px;padding:10px;font-weight:700}
+.cm-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cm-b{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.cm-b h4{color:var(--c)}
+.cm-b ul{margin:.3rem 0 .4rem;padding-left:1.1rem}
+.cm-b a{font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* peta pikiran SVG */
+.svgbox{margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.svgbox.min svg{min-width:600px}
+.svgbox text{font:600 13px var(--font);fill:var(--fg);text-anchor:middle}
+.svgbox text.s{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.svgbox text.h{font-weight:800}
+.mm .ln{fill:none;stroke-width:2.5;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mm .nd{cursor:pointer;outline:none}
+.mm .nd rect{stroke-width:2;fill:var(--surface);transition:fill .2s,transform .2s}
+.mm .nd text{font-size:12.5px;pointer-events:none}
+.mm .nd:hover rect,.mm .nd:focus-visible rect{fill:var(--t-gold)}
+.mm .nd.on rect{fill:var(--t-orange);stroke-width:3}
+.mm .dim{opacity:.28}
+.mm .nd.main rect{fill:var(--c);stroke:var(--c)}
+.mm .nd.main text{fill:#fff;font-weight:800;font-size:13.5px}
+.mm .root circle{fill:var(--navy);stroke:var(--accent);stroke-width:4}
+.mm .root text{fill:#fff;font-weight:800;font-size:13.5px}
+.mminfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:9px 13px;min-height:4.6em}
+.mminfo b.t{color:var(--navy)}
+
+/* anatomi jendela */
+.win .wbg{fill:var(--surface);stroke:var(--line2);stroke-width:2}
+.win .wbar{fill:var(--c0,var(--doc))}
+.win .wtab{fill:var(--head)}
+.win .wrib{fill:var(--t-navy);stroke:var(--line)}
+.win .wpg{fill:#fff;stroke:var(--line2)}
+.win .wgray{fill:var(--head)}
+.win .wln{stroke:var(--line2);stroke-width:3;stroke-linecap:round}
+.win .wtx{font:600 10.5px var(--font);fill:var(--fg);text-anchor:start}
+.win .wtx.c{text-anchor:middle}
+.win .wtx.r{text-anchor:end}
+.win .wtx.w{fill:#fff}
+.win .wtx.g{fill:var(--muted);font-weight:500}
+.win .cell{fill:var(--surface);stroke:var(--line2)}
+.win .hdr{fill:var(--head);stroke:var(--line2)}
+.win .hs{cursor:pointer;outline:none}
+.win .hs rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:5;transition:.2s}
+.win .hs:hover rect.hit,.win .hs:focus-visible rect.hit{fill:rgba(232,112,42,.15);stroke:var(--accent)}
+.win .hs.on rect.hit{fill:rgba(232,112,42,.22);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.win .bdg{fill:var(--accent)}
+.win .bdgt{font:800 11px var(--font);fill:#fff;text-anchor:middle}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:40px;padding:0 13px;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.seg button.d[aria-pressed="true"]{background:var(--doc);border-color:var(--doc);color:#fff}
+.seg button.s[aria-pressed="true"]{background:var(--sheet);border-color:var(--sheet);color:#fff}
+.seg button.p[aria-pressed="true"]{background:var(--slide);border-color:var(--slide);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"].d,[data-theme="dark"] .seg button[aria-pressed="true"].s,[data-theme="dark"] .seg button[aria-pressed="true"].p{color:#0F141B}
+.dayinfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 13px;min-height:5em}
+.dayinfo b.t{color:var(--navy)}
+.tag{display:inline-block;font-size:.76rem;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:4px}
+.tag.d{background:var(--t-doc);color:var(--doc)}.tag.s{background:var(--t-sheet);color:var(--sheet)}.tag.p{background:var(--t-slide);color:var(--slide)}
+
+/* tiga pilar */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.pil{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:13px;padding:12px 14px;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.pil:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pil .big{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pil .big svg{width:46px;height:46px;flex:none}
+.pil h4{color:var(--c)}
+.pil ul{padding-left:1.1rem;margin:.3rem 0}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.step{border:1.5px solid var(--navy);border-radius:11px;padding:8px;background:var(--t-navy);text-align:center;font-size:.94rem}
+.step .n{width:27px;height:27px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.step b{display:block;color:var(--navy)}
+.step.o{border-color:var(--accent);background:var(--t-orange)}.step.o .n{background:var(--accent)}.step.o b{color:var(--accent)}
+.step.g{border-color:var(--good);background:var(--t-green)}.step.g .n{background:var(--good)}.step.g b{color:var(--good)}
+.flowsvg .arr{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;animation:dash 1.2s linear infinite;stroke-linecap:round}
+.flowsvg .box{stroke-width:3;fill:var(--surface)}
+.flowsvg text{font:700 13px var(--font);fill:var(--fg);text-anchor:middle}
+.flowsvg text.s{font:500 11.5px var(--font);fill:var(--muted)}
+
+/* timeline TM */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.tl .tm{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface);position:relative}
+.tl .tm.now{border-color:var(--accent);background:var(--t-orange)}
+.tl .tm b.n{display:inline-block;background:var(--navy);color:var(--surface);border-radius:8px;padding:0 9px;margin-bottom:4px}
+.tl .tm.now b.n{background:var(--accent);color:#fff}
+
+/* perbandingan */
+.cmpgrid th.hd{white-space:nowrap}
+table.t td.yes{color:var(--good);font-weight:700}
+table.t td.no{color:var(--bad);font-weight:700}
+
+/* tipe data / chips */
+.dataraw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dataraw span{background:var(--t-navy);border:1.5px solid var(--navy);border-radius:8px;padding:2px 12px;font-weight:700}
+.info{display:none;background:var(--t-green);border:2px solid var(--good);border-radius:10px;padding:8px 12px;margin-top:6px}
+.info.show{display:block}
+.status{margin:8px 0;padding:8px 12px;border-radius:9px;background:var(--t-navy);display:grid;gap:2px;min-height:3.2em}
+.msg{margin-top:6px;padding:7px 11px;border-radius:9px;background:var(--t-bad);display:none}
+.msg.show{display:block}.msg.okk{background:var(--t-green)}
+.note{background:var(--t-orange);border:2px dashed var(--accent);border-radius:10px;padding:10px 12px;font-style:italic}
+
+/* kartu hafalan */
+.fc{perspective:1000px;margin:10px 0}
+.fcard{position:relative;display:block;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;text-align:center;background:none;border:0;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);overflow:auto}
+.face.front{background:var(--surface)}
+.face.front .term{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.face.back{background:var(--navy);color:var(--surface);transform:rotateY(180deg)}
+.face .hint{font-size:.86rem;color:var(--muted)}
+.face.back .ex{font-size:.92rem;opacity:.92}
+.fcnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fcnav .btn{flex:1 1 90px}
+
+/* ===== praktik umum ===== */
+.fld{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.fld label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fld input,.fld select,.in-t{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--fg)}
+textarea.in-t{min-height:80px;width:100%;padding:8px 10px;line-height:1.5;resize:vertical}
+.tin{width:100%;min-width:0;min-height:40px;border:1.5px solid var(--line2);border-radius:6px;padding:0 8px;background:var(--surface);text-align:left}
+.tin.ok{border-color:var(--good);background:var(--t-green)}.tin.no{border-color:var(--bad);background:var(--t-bad)}
+.bar{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .35s}
+.chal{list-style:none;padding:0;margin:8px 0}
+.chal li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);transition:background .25s,border-color .25s}
+.chal .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:.25s}
+.chal .ck .ic{width:14px;height:14px;stroke-width:3.5}
+.chal li.done{background:var(--t-green);border-color:var(--good)}
+.chal li.done .ck{background:var(--good);border-color:var(--good);color:#fff;transform:scale(1.1)}
+.chal li.bonus .tx::before{content:"\2605  ";color:var(--gold)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.donebadge{display:none}.card.isdone .donebadge{display:inline-block}
+
+/* editor dokumen */
+.dtool{display:flex;gap:4px;flex-wrap:wrap;background:var(--t-doc);border:1px solid var(--line2);border-radius:10px 10px 0 0;padding:6px;border-bottom:0}
+.dtool button{min-width:40px;min-height:38px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.dtool button:hover{border-color:var(--doc)}
+.dtool button.act{background:var(--doc);color:#fff;border-color:var(--doc)}
+.dtool .sp{width:1px;background:var(--line2);margin:2px 3px}
+.dpage{background:var(--head);border:1px solid var(--line2);border-radius:0 0 10px 10px;padding:12px;max-height:520px;overflow:auto}
+.dpaper{background:#fff;color:#111;min-height:340px;max-width:620px;margin:0 auto;padding:22px 26px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:11pt;line-height:1.5;outline:none}
+.dpaper:focus{box-shadow:0 0 0 3px var(--focus),0 2px 10px rgba(0,0,0,.2)}
+.dpaper h1{font-size:1.6rem;color:#1F3864;margin:0 0 .5rem}
+.dpaper h2{font-size:1.25rem;color:#2F5496;margin:.8rem 0 .3rem}
+.dpaper table{border-collapse:collapse;width:100%;margin:.5rem 0}
+.dpaper td,.dpaper th{border:1px solid #888;padding:4px 8px}
+.dpaper p{color:#111}
+.dstat{display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);padding:5px 4px}
+
+/* spreadsheet */
+.fbar{display:flex;gap:6px;align-items:center;margin:6px 0}
+.fbar .nb{width:76px;text-align:center;font-weight:700;color:var(--sheet);min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);padding:0 4px}
+.fbar .fx{font-weight:800;font-style:italic;color:var(--sheet);padding:0 4px}
+.fbar input.fi{flex:1;min-width:0;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;padding:0 9px;background:var(--surface);font-family:Consolas,"Liberation Mono",monospace;font-size:.95rem}
+.sheetbox{overflow:auto;border:1px solid var(--line2);border-radius:8px;background:var(--surface);max-height:420px;-webkit-overflow-scrolling:touch}
+table.sh{border-collapse:collapse;font-size:.94rem;width:100%}
+table.sh th{background:var(--head);border:1px solid var(--line2);font-weight:700;color:var(--muted);padding:2px 6px;position:sticky;top:0;z-index:1;min-width:76px}
+table.sh th.rh{position:sticky;left:0;z-index:2;min-width:34px;width:34px;text-align:center}
+table.sh th.on{background:var(--t-sheet);color:var(--sheet)}
+table.sh td{border:1px solid var(--line);padding:0;height:34px}
+table.sh td input{width:100%;height:100%;min-height:32px;border:0;background:transparent;padding:0 7px;color:var(--fg);outline:none}
+table.sh td.sel{outline:3px solid var(--sheet);outline-offset:-2px;background:var(--t-sheet)}
+table.sh td.num input{text-align:right}
+table.sh td.err input{color:var(--bad);font-weight:700}
+table.sh td.hdrc input{font-weight:700}
+table.sh td.fm input{color:var(--navy)}
+.chartbox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);margin-top:8px}
+.chartbox svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+.chartbox .b{transition:height .4s,y .4s}
+.chartbox text{font:600 11px var(--font);fill:var(--fg)}
+
+/* slide editor */
+.sgrid>*,.labgrid>*{min-width:0}
+.sgrid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+@media (max-width:640px){.sgrid{grid-template-columns:1fr}}
+.film{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:2px}
+@media (max-width:640px){.film{flex-direction:row;max-height:none;overflow-x:auto}}
+.thumb{flex:none;width:120px;aspect-ratio:16/9;border:2px solid var(--line2);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#fff;padding:0}
+.thumb.on{border-color:var(--slide);box-shadow:0 0 0 2px var(--t-slide)}
+.thumb .no{position:absolute;left:3px;top:2px;font-size:.7rem;font-weight:800;background:var(--slide);color:#fff;border-radius:4px;padding:0 4px;z-index:2}
+.thumb{container-type:inline-size}.thumb .sl{position:absolute;inset:0}
+.stage{aspect-ratio:16/9;width:100%;border:1px solid var(--line2);border-radius:8px;overflow:hidden;position:relative;container-type:inline-size}
+.sl{--bg1:#fff;--fg1:#1b2430;--ac1:#C9561A;background:var(--bg1);color:var(--fg1);width:100%;height:100%;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;font-family:Calibri,Carlito,"Segoe UI",sans-serif;position:relative}
+.sl.th-biru{--bg1:#EAF1FB;--fg1:#10294a;--ac1:#1F5FA8}
+.sl.th-hijau{--bg1:#E8F5EC;--fg1:#10361e;--ac1:#1D7A3C}
+.sl.th-gelap{--bg1:#16212e;--fg1:#f1f5f9;--ac1:#FFC857}
+.sl .stt{font-size:6.4cqw;font-weight:800;color:var(--ac1);line-height:1.15;margin:0 0 2.5cqw}
+.sl.lay-judul{text-align:center;align-items:center}
+.sl.lay-judul .stt{font-size:8.5cqw}
+.sl .ssub{font-size:3.6cqw;opacity:.9}
+.sl ul{margin:0;padding-left:5cqw;font-size:3.9cqw;line-height:1.4}
+.sl li{margin:.6cqw 0}
+.sl.lay-dua .cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+.sl .bar2{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:var(--ac1)}
+.sl.lay-judul .bar2{width:100%;height:1.8cqw;top:auto;bottom:0}
+.sl .pic{width:100%;aspect-ratio:4/3;border-radius:1.5cqw;background:var(--ac1);opacity:.85;display:grid;place-items:center;color:#fff;font-size:3.2cqw;font-weight:700}
+.sshow{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}
+.sshow.on{display:flex}
+.sshow .stage{width:min(96vw,calc(96vh * 16 / 9));border:0;border-radius:0}
+.sshow .ctl{color:#fff;margin-top:10px;display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap;justify-content:center}
+.sshow .ctl button{min-height:42px;min-width:44px;border-radius:8px;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:0 12px}
+.tr-pudar{animation:trp .6s ease}.tr-geser{animation:trg .5s ease}.tr-zoom{animation:trz .5s ease}
+@keyframes trp{from{opacity:0}to{opacity:1}}
+@keyframes trg{from{transform:translateX(100%)}to{transform:none}}
+@keyframes trz{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.anim-muncul li{opacity:0;animation:trp .5s forwards}
+.anim-muncul li:nth-child(1){animation-delay:.3s}.anim-muncul li:nth-child(2){animation-delay:.8s}.anim-muncul li:nth-child(3){animation-delay:1.3s}.anim-muncul li:nth-child(4){animation-delay:1.8s}.anim-muncul li:nth-child(5){animation-delay:2.3s}.anim-muncul li:nth-child(6){animation-delay:2.8s}.anim-muncul li:nth-child(n+7){animation-delay:3.2s}
+
+/* skenario */
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.sc .tx{font-weight:700;margin-bottom:6px}
+.sc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.sc .bt button{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sc .bt button.d:hover{border-color:var(--doc)}.sc .bt button.s:hover{border-color:var(--sheet)}.sc .bt button.p:hover{border-color:var(--slide)}
+.sc .why{display:none;margin-top:6px;font-size:.94rem}
+.sc.ok{border-color:var(--good);background:var(--t-green)}.sc.no{border-color:var(--bad);background:var(--t-bad)}
+.sc.ok .why,.sc.no .why{display:block}
+.sc .bt button.right{border-color:var(--good);background:var(--t-green)}.sc .bt button.wrong{border-color:var(--bad);background:var(--t-bad)}
+
+/* pintasan */
+.keyq{text-align:center;padding:16px 10px;border:2px dashed var(--line2);border-radius:14px;background:var(--surface)}
+.keyq .act{font-size:1.25rem;font-weight:800;color:var(--navy)}
+.keyq .combo{margin-top:8px;display:flex;gap:6px;justify-content:center;min-height:42px}
+.keyq .combo kbd{font-size:1.1rem;padding:3px 12px}
+.keyq.ok{border-color:var(--good);background:var(--t-green)}.keyq.no{border-color:var(--bad);background:var(--t-bad);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* kuis */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:10px;background:var(--surface)}
+.q.ok{border-color:var(--good);background:var(--t-green)}.q.no{border-color:var(--bad);background:var(--t-bad)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .lv{font-size:.74rem;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px;background:var(--t-navy);color:var(--navy);vertical-align:1px}
+.q .op{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:4px 10px;margin:4px 0}
+.q .op .l{width:27px;height:27px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:700;flex:none}
+.q .op:hover:not(:disabled){border-color:var(--blue)}
+.q .op.right{border-color:var(--good);background:var(--t-green)}.q .op.wrong{border-color:var(--bad);background:var(--t-bad)}
+.q .op:disabled{cursor:default;opacity:1;color:inherit}
+.q .op[aria-pressed="true"]{border-color:var(--blue);background:var(--t-blue)}
+.q .op.right[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.q .op.wrong[aria-pressed="true"]{border-color:var(--bad);background:var(--t-bad)}
+.q .fb{display:none;margin-top:6px;font-size:.95rem}.q .fb.show{display:block}
+.q .fld{margin:4px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.mrow>span{flex:1 1 220px}.mrow select{flex:1 1 200px}
+select.msel{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+select.msel.okf{border-color:var(--good);background:var(--t-green)}select.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.ar{display:flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:var(--t-navy);border-radius:9px;padding:3px 6px;margin:4px 0}
+.ar .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.ar .nm{flex:1;font-weight:600}
+.ar button{min-width:42px;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:700;color:var(--navy)}
+.ar.ok{border-color:var(--good);background:var(--t-green)}.ar.bad{border-color:var(--bad);background:var(--t-bad)}
+.rub .chal li{cursor:pointer}
+.timer{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub[hidden]{display:none}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.jump a{min-height:38px;display:inline-flex;align-items:center;padding:0 13px;border:1.5px solid var(--line2);border-radius:19px;background:var(--surface);color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jump a:hover{border-color:var(--navy)}
+
+/* refleksi */
+.prog{display:grid;gap:10px}
+.prog .r{display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center}
+@media (max-width:520px){.prog .r{grid-template-columns:1fr 1fr 48px}}
+.rate{display:grid;gap:8px;margin:8px 0}
+.rate .rw{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.rate .ch{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate .ch label{flex:1 1 90px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1.5px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:700;text-align:center;font-size:.9rem;padding:0 6px}
+.rate .ch input{position:absolute;opacity:0;pointer-events:none}
+.rate .ch label:has(input:checked){background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.rate .ch label:has(input:focus-visible){outline:3px solid var(--focus)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.stat{background:var(--t-blue);border-radius:11px;padding:8px 11px}
+.stat small{display:block}.stat b{font-size:1.2rem;color:var(--navy)}
+.src{display:grid;gap:8px}
+.src .it{border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--surface)}
+.src .it a{font-weight:700;overflow-wrap:anywhere}
+.src .it small{display:block;margin-top:2px}
+.search{display:flex;gap:6px;align-items:center;margin:6px 0}
+.search input{flex:1;min-height:42px;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--surface)}
+
+.toast{width:max-content;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--navy);color:var(--surface);padding:9px 16px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--surface);display:none;place-items:center;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0}
+#top.on{display:grid}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+footer b{color:var(--navy)}
+.noscript{background:var(--t-bad);padding:12px;margin:12px 0;border-radius:8px}
+
+/* animasi muncul */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  nav.tabs,.tools,#top,#rbar,.btnrow,.toast,.heroprog,.accbar,.fld,.hart,.thm,.dtool,.fbar{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  h1,.hero .tp,.hero .sub,.eyebrow{color:#000}
+  .card,details.acc{break-inside:avoid;box-shadow:none}
+  section.pane[hidden]{display:block!important}
+  .sub[hidden]{display:block!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .svgbox{overflow:visible}
+  details.acc:not([open])>.body{display:block}
+}
+
+/* ===== TM2: OLE ===== */
+.lnkflow{animation:dash 1.4s linear infinite}
+.mini{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 10px;min-width:0}
+.mini.sheet{border-top:5px solid var(--sheet)}.mini.doc{border-top:5px solid var(--doc)}.mini.slide{border-top:5px solid var(--slide)}.mini.dlg{border-top:5px solid var(--gold)}
+.mh{font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mh.gold{color:var(--gold);justify-content:center}
+.mini small{display:block;color:var(--muted);margin-top:4px}
+.st{font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--t-green);color:var(--good)}
+.st:empty{display:none}.st.bad{background:var(--t-bad);color:var(--bad)}.st.warn{background:var(--t-gold);color:var(--gold)}
+.cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(120px,.6fr) minmax(0,1.1fr);gap:10px;align-items:stretch;outline:none}
+.cpgrid:focus-visible{box-shadow:0 0 0 3px var(--focus);border-radius:12px}
+.olegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.olegrid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr) minmax(0,1.3fr);gap:10px;margin:8px 0;align-items:start}
+@media (max-width:760px){.cpgrid,.olegrid,.olegrid3{grid-template-columns:1fr}}
+table.mt{border-collapse:collapse;width:100%;font-size:.94rem}
+table.mt th{background:var(--head);border:1px solid var(--line2);padding:3px 7px;text-align:left}
+table.mt td{border:1px solid var(--line);padding:3px 7px}
+table.mt td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.mt tr.pick td{background:var(--t-sheet);outline:2px solid var(--sheet);outline-offset:-2px}
+table.mt tr.rowb{cursor:pointer}
+table.mt tr.rowb:focus-visible{outline:3px solid var(--focus)}
+table.mt tr.tot td{font-weight:800;background:var(--head)}
+table.mt.ed input{width:76px;min-height:32px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);text-align:right;padding:0 6px}
+table.mt.ed input.flash,.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--focus)}}
+.clipcol{border:2px dashed var(--gold);border-radius:12px;padding:8px;background:var(--t-gold);display:flex;flex-direction:column}
+.clipbox{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;min-height:90px;font-size:.92rem;color:var(--muted)}
+.clipbox .ci{width:100%;background:var(--surface);border:1.5px solid var(--gold);border-radius:8px;padding:2px 6px;color:var(--fg);font-weight:600}
+.clipbox .k{font-weight:800;color:var(--gold)}
+.cpdoc{min-height:120px;background:#fff;color:#111;border-radius:6px;padding:8px 10px;font-size:.94rem;box-shadow:inset 0 0 0 1px var(--line2)}
+.cpdoc .ln{padding:1px 0;border-bottom:1px dotted #bbb;animation:pop .35s ease}
+.cpdoc .ph{color:#777;font-style:italic}
+@keyframes pop{from{background:#FFF3D6;transform:translateX(-6px)}to{background:transparent;transform:none}}
+.oledoc{background:#fff;color:#111;border-radius:6px;padding:10px 12px;min-height:150px;box-shadow:inset 0 0 0 1px var(--line2);font-size:.94rem}
+.oledoc .hd{font-weight:800;color:#1F3864;margin-bottom:4px}
+.oledoc .none{color:#777;font-style:italic}
+.oleobj{border:2px solid #999;border-radius:8px;padding:6px 8px;margin:8px 0;position:relative;cursor:pointer;background:#fff}
+.oleobj.e{border-color:var(--bad)}.oleobj.l{border-color:#1D7A3C}.oleobj.x{border-color:#999;border-style:dashed}
+.oleobj:focus-visible{outline:3px solid var(--focus)}
+.oleobj .tg{display:inline-flex;gap:6px;align-items:center;font-size:.76rem;font-weight:800;border-radius:999px;padding:0 9px;margin-bottom:4px}
+.oleobj.e .tg{background:#FBE3DF;color:#9C2A1A}.oleobj.l .tg{background:#DDF2E3;color:#1D7A3C}.oleobj.x .tg{background:#eee;color:#555}
+.oleobj .tg.stale{background:#FFF3D6;color:#7A4B00;margin-left:4px}
+.oleobj .eb{position:absolute;right:6px;top:6px;min-height:30px;border:1.5px solid #999;border-radius:6px;background:#fff;color:#222;font-size:.8rem;font-weight:700;padding:0 8px}
+.oleobj table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:2px}
+.oleobj td,.oleobj th{border:1px solid #999;padding:1px 6px;color:#111}
+.oleobj td.n{text-align:right}
+.oleobj th{background:#e9eef4;text-align:left}
+.oleobj tr.tot td{font-weight:800;background:#f1f1f1}
+.oleobj input{width:64px;min-height:28px;text-align:right;border:1.5px solid #1F4E79;border-radius:5px;color:#111;background:#fff}
+.oleobj .err{color:#B8321F;font-weight:800;padding:8px 4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:4px}
+.bars i{flex:1;background:var(--sheet);border-radius:3px 3px 0 0;position:relative;min-width:12px;transition:height .4s}
+.oleobj.e .bars i{background:#C9561A}
+.bars i::after{content:attr(data-l);position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:.62rem;color:#555;white-space:nowrap}
+.bars{margin-bottom:16px}
+.icobox{display:flex;gap:8px;align-items:center;font-weight:700;color:#1D7A3C}
+.icobox svg{width:34px;height:34px;stroke:#1D7A3C;fill:none;stroke-width:1.8}
+.sizebar{display:grid;gap:6px;margin:8px 0}
+.sizebar .sr{display:grid;grid-template-columns:130px 1fr 70px;gap:8px;align-items:center;font-size:.9rem}
+.sizebar .tr{background:var(--head);border-radius:6px;height:14px;overflow:hidden}
+.sizebar .tr i{display:block;height:100%;background:var(--doc);transition:width .5s}
+.oleslide{background:#fff;color:#111;border-radius:6px;min-height:190px;padding:8px 12px;box-shadow:inset 0 0 0 1px var(--line2);overflow:visible;font-size:.9rem}
+.oleslide .st1{font-weight:800;color:var(--slide);font-size:1.05rem;margin-bottom:4px}
+.oleslide .objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.oleslide .oleobj{margin:0;font-size:.82rem}
+.mini.dlg label{display:flex;flex-direction:column;gap:2px;font-weight:700;margin:4px 0}
+.mini.dlg label.rd{flex-direction:row;align-items:center;gap:6px;font-weight:600;min-height:34px}
+.mini.dlg input[type=checkbox],.mini.dlg input[type=radio]{width:18px;height:18px}
+.mini.dlg select,.fld select{min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);padding:0 6px;max-width:100%}
+.fs{display:grid;gap:6px;font-size:.92rem}
+.fs .fo{border:1.5px solid var(--line2);border-radius:8px;padding:4px 8px;background:var(--surface)}
+.fs .fo b{display:block}
+.fs .fi2{display:flex;gap:6px;align-items:center;padding-left:6px;font-family:Consolas,"Liberation Mono",monospace;font-size:.88rem}
+.fs .fi2.hl{color:var(--good);font-weight:800}
+.lnkbox{font-family:Consolas,"Liberation Mono",monospace;font-size:.9rem;background:var(--code-bg);border-radius:8px;padding:6px 9px;margin-bottom:6px;overflow-wrap:anywhere}
+
+</style>
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("ld4tm2.theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+<symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5l4 2.5-4 2.5z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 21c3-5 6-8 11-10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+</svg>
+
+<div id="rbar"></div>
+<div class="wrap">
+<header class="hero" id="mulai"><div class="in">
+<svg class="hart" viewBox="0 0 400 300" aria-hidden="true">
+  <g class="fl1"><g transform="rotate(-7 90 140)"><rect x="30" y="58" width="130" height="165" rx="10" fill="#fff"/><rect x="30" y="58" width="130" height="26" rx="10" fill="#78B0F0"/><rect x="30" y="74" width="130" height="10" fill="#78B0F0"/><rect x="46" y="98" width="98" height="7" rx="3.5" fill="#1F5FA8"/><g stroke="#B7C6D6" stroke-width="5" stroke-linecap="round"><path d="M46 120h98M46 134h88M46 148h98M46 162h70"/></g><rect x="46" y="176" width="40" height="30" rx="4" fill="#DCE9F8"/><path d="M96 182h48M96 194h40" stroke="#B7C6D6" stroke-width="5" stroke-linecap="round"/></g></g>
+  <g class="fl2"><g transform="rotate(4 215 105)"><rect x="150" y="18" width="140" height="160" rx="10" fill="#fff"/><rect x="150" y="18" width="140" height="26" rx="10" fill="#62C885"/><rect x="150" y="34" width="140" height="10" fill="#62C885"/><g stroke="#B7D6C0" stroke-width="2"><path d="M150 70h140M150 96h140M150 122h140M150 148h140M196 44v134M243 44v134"/></g><rect x="199" y="99" width="41" height="20" fill="#DDF2E3" stroke="#1D7A3C" stroke-width="2.5"/><g fill="#1D7A3C"><rect x="160" y="152" width="24" height="22" rx="2" opacity=".5"/><rect x="205" y="138" width="24" height="36" rx="2" opacity=".75"/><rect x="252" y="124" width="24" height="50" rx="2"/></g></g></g>
+  <g class="fl3"><g transform="rotate(-3 300 200)"><rect x="205" y="130" width="175" height="120" rx="10" fill="#fff"/><rect x="205" y="130" width="175" height="22" rx="10" fill="#F28F52"/><rect x="205" y="142" width="175" height="10" fill="#F28F52"/><rect x="220" y="166" width="90" height="9" rx="4" fill="#C9561A"/><g stroke="#E5C3AF" stroke-width="5" stroke-linecap="round"><path d="M220 187h80M220 201h70M220 215h76"/></g><circle cx="342" cy="200" r="22" fill="#FDEBDD" stroke="#C9561A" stroke-width="3"/><path d="M335 190l18 10-18 10z" fill="#C9561A"/></g></g>
+  <g fill="none" stroke="#FFC857" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" class="lnkflow"><path d="M150 100C132 100 120 112 112 130"/><path d="M290 110C320 118 330 128 330 150"/></g>
+  <g fill="#FFC857"><circle cx="372" cy="40" r="5" class="blink"/><circle cx="20" cy="30" r="4"/><circle cx="360" cy="270" r="4"/></g>
+</svg>
+<button class="thm" id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<div class="txt">
+<div class="eyebrow">Informatika · Fase E · Kelas X · Literasi Digital (LD4)</div>
+<h1>LD4-TM2 · Integrasi Aplikasi Perkantoran dan OLE</h1>
+<p class="tp"><b>Tujuan pembelajaran:</b> memahami dan mengoperasikan perangkat lunak perkantoran (pengolah dokumen, lembar kerja, presentasi) secara terintegrasi dengan <i>Object Linking and Embedding</i> (OLE).</p>
+<div class="sub">Mulai dari <b>Diagnostik</b>, lanjut ke <b>Materi</b>, coba <b>Ruang praktik</b> (simulator salin-tempel, embedding, linking, dan tautan putus), kerjakan <b>Latihan</b>, lalu isi <b>Refleksi</b>. <b>Halaman ini bekerja tanpa internet</b>; hanya tautan di tab Sumber yang butuh internet.</div>
+<div class="heroprog" aria-live="polite"><div class="row"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 19</span></div><div class="bar"><i id="hpBar"></i></div></div>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="Bagian halaman"><div class="in" id="tabs" role="tablist">
+<button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Diagnostik</button>
+<button role="tab" data-t="materi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Materi</button>
+<button role="tab" data-t="praktik" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>Ruang praktik</button>
+<button role="tab" data-t="latihan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Latihan</button>
+<button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Refleksi</button>
+<button role="tab" data-t="sumber" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Sumber</button>
+</div></nav>
+<noscript><div class="noscript">Halaman ini memakai JavaScript untuk bagian interaktif. Aktifkan JavaScript di browser.</div></noscript>
+
+<main>
+
+<!-- ===================== DIAGNOSTIK ===================== -->
+<section class="pane" id="p-diagnostik">
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Skenario: angka laporan harus selalu terbaru</h2></div>
+<div class="svgbox"><svg viewBox="0 0 560 200" role="img" aria-label="Ilustrasi sekolah Adiwiyata dengan pohon dan tiga tempat sampah terpilah" style="max-width:640px">
+<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F5"/><stop offset="1" stop-color="#EAF6FC"/></linearGradient></defs>
+<rect width="560" height="200" rx="14" fill="url(#gsky)"/>
+<circle cx="500" cy="42" r="22" fill="#FFD166"><animate attributeName="r" values="22;24;22" dur="4s" repeatCount="indefinite"/></circle>
+<g fill="#fff" opacity=".9"><ellipse cx="90" cy="40" rx="34" ry="11"/><ellipse cx="116" cy="34" rx="24" ry="10"/><ellipse cx="380" cy="30" rx="30" ry="9"/></g>
+<rect y="150" width="560" height="50" fill="#7BC47F"/><rect y="150" width="560" height="6" fill="#5FAE66"/>
+<g><rect x="60" y="78" width="210" height="74" fill="#F6E7C8" stroke="#B89B62" stroke-width="2"/><path d="M50 80 165 40 280 80z" fill="#C9561A"/><rect x="152" y="112" width="26" height="40" fill="#8A5A2B"/><g fill="#9CCBEA" stroke="#5B8FB5" stroke-width="2"><rect x="76" y="94" width="32" height="26"/><rect x="118" y="94" width="24" height="26"/><rect x="188" y="94" width="24" height="26"/><rect x="222" y="94" width="32" height="26"/></g><text x="165" y="72" style="font:800 12px Calibri,Carlito,sans-serif;fill:#fff;text-anchor:middle">SMAN 2 TANJUNG RAJA</text></g>
+<g><rect x="326" y="104" width="12" height="48" fill="#8A5A2B"/><circle cx="332" cy="92" r="30" fill="#3E9B52"/><circle cx="314" cy="106" r="20" fill="#4FB063"/><circle cx="352" cy="104" r="20" fill="#4FB063"/></g>
+<g><rect x="384" y="116" width="42" height="36" rx="4" fill="#F2C230"/><rect x="380" y="110" width="50" height="8" rx="3" fill="#C99A12"/><text x="405" y="139" style="font:800 9px Calibri,Carlito,sans-serif;fill:#5a4300;text-anchor:middle">PLASTIK</text>
+<rect x="436" y="116" width="42" height="36" rx="4" fill="#3B82C4"/><rect x="432" y="110" width="50" height="8" rx="3" fill="#2A639B"/><text x="457" y="139" style="font:800 9px Calibri,Carlito,sans-serif;fill:#fff;text-anchor:middle">KERTAS</text>
+<rect x="488" y="116" width="42" height="36" rx="4" fill="#3E9B52"/><rect x="484" y="110" width="50" height="8" rx="3" fill="#2B7A3C"/><text x="509" y="139" style="font:800 8px Calibri,Carlito,sans-serif;fill:#fff;text-anchor:middle">ORGANIK</text></g>
+</svg></div>
+<p>Data bank sampah <b>SMA Negeri 2 Tanjung Raja</b> dicatat di <b>satu berkas lembar kerja</b> yang diperbarui setiap minggu. Tabel dan grafiknya dipakai di <b>laporan</b> (pengolah dokumen) dan <b>slide paparan</b> (presentasi). Kepala sekolah meminta:</p>
+<ol><li>Tabel dan grafik di laporan serta slide <b>selalu sama</b> dengan data terbaru.</li><li>Tidak perlu <b>mengetik ulang</b> atau menyalin ulang setiap minggu.</li><li>Laporan tetap dapat dibuka dan dibaca saat <b>dikirim ke orang lain</b>.</li></ol>
+<div class="callout gold"><b class="h">Catatan</b><p>Semua data dalam halaman ini fiktif dan hanya untuk latihan. Pertanyaan pemandu: <b>bagaimana cara memindahkan data antaraplikasi, dan kapan salinan cukup, kapan perlu tautan?</b></p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">Ingat kembali bekalmu</h2></div>
+<p class="small">Catatan singkat dari materi sebelumnya. Baca dulu, lalu jawab pertanyaan diagnostik di bawah.</p>
+<div class="callout blue"><b class="h">Dari TM1 · Tiga aplikasi perkantoran</b><p><b>Lembar kerja</b> menghitung data dalam sel dan membuat grafik. <b>Pengolah dokumen</b> menyusun teks, tabel, dan gambar menjadi laporan. <b>Presentasi</b> memaparkan pesan lewat slide. Ketiganya sering dipakai untuk <b>satu proyek yang sama</b>.</p></div>
+<div class="callout blue"><b class="h">Dari BK7 · Sistem operasi</b><p>Sistem operasi mengelola penyimpanan dan sumber daya komputer. Berkas disimpan pada <b>lokasi (folder)</b> tertentu dan memiliki <b>nama</b>. Aplikasi meminta sistem operasi untuk membuka dan menyimpan berkas. Ingat dua hal ini, karena <b>tautan</b> antarberkas bergantung pada lokasi dan nama berkas.</p></div>
+<div class="callout gold"><b class="h">Catatan</b><p>Diagnostik ini <b>tidak dinilai</b>. Tujuannya agar kamu dan guru tahu bagian mana yang perlu diperkuat.</p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><h2 style="margin:0">Pertanyaan diagnostik</h2></div>
+<p class="small">Lima pertanyaan pengetahuan awal, lalu tiga pertanyaan <b>survei</b> (tidak ada jawaban benar atau salah).</p>
+<div id="diagBox"></div><div class="msg" id="diagRes"></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="diagRst">Ulangi diagnostik</button><button class="btn small" type="button" data-tab="materi">Lanjut ke Materi</button></div>
+</div>
+</section>
+
+<!-- ===================== MATERI ===================== -->
+<section class="pane" id="p-materi" hidden>
+<div class="card rv" id="tujuan"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Mulai dari pertanyaan</h2></div>
+<ul><li>Tabel di laporan <b>disalin</b> dari lembar kerja. Setelah data diubah, apakah tabel di laporan ikut berubah? Mengapa?</li><li>Apa bedanya <b>menyimpan salinan</b> dengan <b>menyimpan alamat</b> sebuah berkas?</li><li>Jika berkas sumber dipindah ke folder lain, apa yang terjadi pada objek yang <b>tertaut</b> padanya?</li></ul>
+<nav class="jump" aria-label="Navigasi cepat materi"><a data-go="itp1">ITP-1 Konsep OLE</a><a data-go="itp2">ITP-2 Mengintegrasikan data</a><a data-go="itp3">ITP-3 Memperbarui tautan</a><a data-go="peta">Peta pikiran</a><a data-go="kartu">Kartu istilah</a><a data-go="rangkuman">Rangkuman</a></nav></div>
+
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Tujuan dan indikator</h2></div>
+<div class="tablebox"><table class="t">
+<tr><th>Capaian (CP)</th><td>Murid mampu memahami pemanfaatan perangkat teknologi yang lebih beragam untuk pengolah dokumen, lembar kerja, dan presentasi.</td></tr>
+<tr><th>TP · TM2</th><td><b>Memahami dan mengoperasikan perangkat lunak perkantoran (pengolah dokumen, lembar kerja, presentasi) secara terintegrasi dengan <i>Object Linking and Embedding</i> (OLE).</b></td></tr>
+</table></div>
+<div class="tablebox"><table class="t"><tr><th>ITP</th><th>Murid mampu…</th><th>Ada di</th></tr>
+<tr><td><b>1</b></td><td>menjelaskan konsep <i>Object Linking and Embedding</i> (OLE) dalam integrasi perangkat lunak perkantoran.</td><td>Materi A · Praktik 1, 5 · Latihan</td></tr>
+<tr><td><b>2</b></td><td>mengintegrasikan data lembar kerja ke dalam dokumen atau presentasi menggunakan OLE.</td><td>Materi B · Praktik 2, 3</td></tr>
+<tr><td><b>3</b></td><td>memperbarui tautan objek OLE ketika data sumber berubah.</td><td>Materi C · Praktik 2, 3, 4</td></tr></table></div>
+<h3>Perjalanan LD4</h3>
+<div class="tl"><div class="tm"><b class="n">TM1</b><p style="margin:0">Fungsi dan fitur dasar tiga aplikasi perkantoran.</p></div>
+<div class="tm now"><b class="n">TM2 · sekarang</b><p style="margin:0">Integrasi antaraplikasi dengan <i>Object Linking and Embedding</i> (OLE).</p></div>
+<div class="tm"><b class="n">TM3</b><p style="margin:0"><i>Mail merge</i> dan daftar isi otomatis pada dokumen panjang.</p></div></div>
+</div>
+
+<details class="acc rv"><summary>Catatan untuk guru: alur Pembelajaran Mendalam, TPACK-STEM, dan asesmen</summary><div class="body">
+<p class="small">Bagian ini boleh dibuka atau ditutup. Isinya usulan; silakan sesuaikan dengan kondisi kelas.</p>
+<div class="tablebox"><table class="t"><tr><th>Pengalaman belajar</th><th>Kegiatan murid</th><th>Fitur halaman</th><th>Waktu</th></tr>
+<tr><td><b>Memahami</b> (berkesadaran)</td><td>Menggali masalah “angka tidak sinkron”, memahami clipboard, membedakan salinan, embedding, dan linking.</td><td>Diagnostik, Materi A, Praktik 1, peta pikiran, kartu istilah</td><td>± 35 menit</td></tr>
+<tr><td><b>Mengaplikasi</b> (bermakna)</td><td>Menyisipkan data Excel ke Word dan PowerPoint sebagai objek tertanam dan tertaut, lalu memperbarui dan memperbaiki tautan.</td><td>Materi B dan C, Praktik 2–4</td><td>± 60 menit</td></tr>
+<tr><td><b>Merefleksi</b> (menggembirakan)</td><td>Memilih metode integrasi yang tepat, mengerjakan latihan, menilai diri, merencanakan kebiasaan kerja berkas.</td><td>Praktik 5, Latihan, Refleksi</td><td>± 35 menit</td></tr></table></div>
+<h3>TPACK-STEM</h3>
+<ul><li><b>Content:</b> integrasi aplikasi perkantoran, clipboard, OLE (embedding dan linking), pembaruan dan pemutusan tautan.</li><li><b>Pedagogy:</b> inkuiri lewat simulasi “ubah data sumber, amati hasilnya”, diskusi kasus, tutor sebaya, refleksi.</li><li><b>Technology:</b> Word, Excel, PowerPoint (atau Docs, Sheets, Slides, LibreOffice); simulator pada halaman ini bila perangkat terbatas.</li><li><b>Science:</b> data berat sampah dari pengamatan nyata di sekolah.</li><li><b>Engineering:</b> merancang alur data dari satu sumber ke banyak keluaran, termasuk cara menangani kegagalan (tautan putus).</li><li><b>Mathematics:</b> penjumlahan dan rata-rata data berkala, grafik batang.</li></ul>
+<h3>Dimensi Profil Lulusan yang relevan</h3>
+<p>Penalaran kritis (memilih salinan, embedding, atau linking), kolaborasi (berbagi berkas sumber dalam tim), komunikasi (laporan dan paparan yang konsisten), kemandirian (menelusuri penyebab tautan putus), kewargaan (budaya efisien dan hemat kertas ala Adiwiyata).</p>
+<h3>Miskonsepsi yang sering muncul</h3>
+<ul><li>“Tabel yang ditempel (Ctrl+V) akan ikut berubah kalau Excel diubah.”</li><li>“Objek tertaut menyimpan datanya sendiri di dalam dokumen.”</li><li>“Memindahkan berkas sumber ke folder lain tidak berpengaruh.”</li><li>“Mengedit objek tertanam akan mengubah berkas Excel aslinya.”</li><li>“Mengirim laporan yang berisi tautan berarti penerima otomatis ikut menerima datanya.”</li></ul>
+<h3>Diferensiasi dan asesmen</h3>
+<ul><li><b>Remedial:</b> ulangi Praktik 1 dan 5, kartu istilah, serta latihan pilihan ganda dan benar-salah.</li><li><b>Pengayaan:</b> uraian HOTS, Tantangan 90 detik, mencoba <i>Link to spreadsheet</i> di Google Docs atau Slides, mengaitkan konsep tautan dengan <i>pointer</i> pada pemrograman.</li><li><b>Asesmen:</b> awal (Diagnostik), formatif (Praktik dan Latihan otomatis), sumatif (uraian dengan rubrik, produk proyek, Refleksi).</li></ul>
+<h3>Catatan teknis</h3>
+<p>Simulator di halaman ini <b>meniru</b> perilaku konsep (disederhanakan); letak menu dan istilah antarversi aplikasi dapat berbeda. Setelah konsep dipahami, arahkan murid mencobanya pada aplikasi sungguhan di perangkat sekolah. Ukuran berkas pada Praktik 2 hanya ilustrasi.</p>
+</div></details>
+
+<!-- PETA PIKIRAN -->
+<div class="card rv" id="peta"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div>
+<p class="small">Ketuk atau tekan Enter pada simpul untuk membaca penjelasannya. Geser ke samping bila layar sempit.</p>
+<div class="svgbox min mm"><svg id="mmSvg" viewBox="0 55 800 450" role="group" aria-label="Peta pikiran integrasi aplikasi perkantoran dan OLE"></svg></div>
+<div class="mminfo" id="mmInfo" aria-live="polite"><b class="t">Pilih salah satu simpul.</b></div>
+<details class="acc" style="margin-top:10px"><summary>Versi teks peta konsep</summary><div class="body">
+<div class="cmap"><div class="cm-root">Integrasi aplikasi perkantoran dan OLE</div>
+<div class="cm-br">
+<div class="cm-b c-blue"><h4>Salin dan tempel</h4><ul><li>Salin (Copy), potong (Cut), tempel (Paste)</li><li>Clipboard: penampung sementara</li><li>Hasil: salinan statis</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-green"><h4>Fitur integrasi</h4><ul><li>Insert Chart (grafik)</li><li>Tempel Khusus (Paste Special)</li><li>Insert Object</li></ul><a data-go="itp2">ITP-2</a></div>
+<div class="cm-b c-orange"><h4>OLE</h4><ul><li>Embedding: salinan tertanam</li><li>Linking: tautan ke berkas sumber</li><li>Objek, aplikasi sumber dan tujuan</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-purple"><h4>Merawat tautan</h4><ul><li>Perbarui tautan</li><li>Ubah sumber, putuskan tautan</li><li>Penyebab tautan putus</li></ul><a data-go="itp3">ITP-3</a></div>
+</div></div></details>
+</div>
+
+<div class="accbar"><button class="btn ghost small" type="button" id="accOpen">Buka semua pengayaan</button><button class="btn ghost small" type="button" id="accClose">Tutup semua</button></div>
+
+<!-- ITP 1 -->
+<div class="card itp rv" id="itp1"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">A. Konsep integrasi dan OLE</h2></div><button class="btn small" data-paham="1" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Integrasi dan OLE</b><p><b>Integrasi antaraplikasi</b> berarti data atau objek dari satu aplikasi dipakai di aplikasi lain tanpa membuatnya dari awal. <b>OLE</b> (<i>Object Linking and Embedding</i>) adalah teknologi yang memungkinkan <b>objek</b> dari satu aplikasi (misalnya tabel Excel) ditampilkan di dokumen aplikasi lain, dengan dua cara: <b>embedding</b> (objek <b>tertanam</b>, disimpan di dalam dokumen) dan <b>linking</b> (objek <b>tertaut</b>, dokumen hanya menyimpan <b>alamat</b> berkas sumber). Bahasan ini mengikuti Buku Siswa Bab 3 B, bagian integrasi dan OLE (sekitar hlm. 136–148).</p></div>
+
+<h3>Tiga jalur memindahkan data</h3>
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 250" role="img" aria-label="Data dari lembar kerja dapat dibawa ke dokumen dan presentasi lewat salin-tempel, fitur Insert Chart, atau OLE" style="max-width:720px">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>
+<rect class="box" x="14" y="50" width="170" height="130" rx="16" stroke="var(--sheet)"/><rect x="14" y="50" width="170" height="30" rx="16" fill="var(--sheet)"/><rect x="14" y="66" width="170" height="14" fill="var(--sheet)"/><text x="99" y="71" style="fill:#fff">Lembar kerja (sumber)</text>
+<g stroke="var(--line2)" stroke-width="1.5"><path d="M30 102h138M30 122h138M30 142h138M30 162h138M78 86v86M124 86v86"/></g><g fill="var(--sheet)"><rect x="36" y="146" width="14" height="14" opacity=".5"/><rect x="84" y="132" width="14" height="28" opacity=".75"/><rect x="130" y="110" width="14" height="50"/></g>
+<rect class="box" x="520" y="10" width="186" height="100" rx="16" stroke="var(--doc)"/><rect x="520" y="10" width="186" height="28" rx="16" fill="var(--doc)"/><rect x="520" y="24" width="186" height="14" fill="var(--doc)"/><text x="613" y="30" style="fill:#fff">Dokumen / presentasi</text>
+<g stroke="var(--line2)" stroke-width="5" stroke-linecap="round"><path d="M540 56h100M540 72h140M540 88h110"/></g>
+<rect class="box" x="520" y="130" width="186" height="100" rx="16" stroke="var(--slide)"/><rect x="520" y="130" width="186" height="28" rx="16" fill="var(--slide)"/><rect x="520" y="144" width="186" height="14" fill="var(--slide)"/><text x="613" y="150" style="fill:#fff">Tujuan lain</text>
+<rect x="540" y="168" width="146" height="50" rx="6" fill="var(--t-slide)" stroke="var(--slide)" stroke-width="2"/><g fill="var(--slide)"><rect x="560" y="196" width="14" height="14" opacity=".5"/><rect x="584" y="186" width="14" height="24" opacity=".75"/><rect x="608" y="176" width="14" height="34"/></g><path d="M636 180h38M636 192h30M636 204h34" stroke="var(--slide)" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+<path d="M188 90C320 70 400 50 514 52" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><path class="arr" d="M188 118C320 120 400 124 514 126" marker-end="url(#ah)"/><path class="arr" d="M188 150C320 180 400 190 514 192" marker-end="url(#ah)" style="stroke:var(--purple)"/>
+<text x="352" y="38" style="fill:var(--blue)">① Salin–tempel: salinan statis</text><text x="352" y="112" style="fill:var(--accent)">② Insert Chart: grafik dibuat di tujuan</text><text x="352" y="214" style="fill:var(--purple)">③ OLE: tertanam atau tertaut</text></svg></div>
+<div class="tablebox"><table class="t"><tr><th>Jalur</th><th>Apa yang terjadi</th><th>Ikut berubah bila sumber diubah?</th></tr>
+<tr><td><b>Salin–tempel biasa</b></td><td>Isi disalin lewat <i>clipboard</i>, lalu ditempel sebagai teks, tabel, atau gambar yang berdiri sendiri.</td><td>Tidak</td></tr>
+<tr><td><b>Fitur integrasi</b> (mis. Insert Chart)</td><td>Fitur di aplikasi tujuan membuka lembar data dan membuat grafik di dalam dokumen atau slide.</td><td>Tidak ke berkas lain (datanya ikut tertanam di dokumen)</td></tr>
+<tr><td><b>OLE · Embedding</b></td><td>Objek asli (mis. lembar kerja) <b>disematkan</b> ke dokumen; dapat diedit dengan aplikasi asalnya dari dalam dokumen.</td><td>Tidak</td></tr>
+<tr><td><b>OLE · Linking</b></td><td>Dokumen menampilkan objek dan <b>menyimpan alamat</b> berkas sumber.</td><td>Ya, setelah tautan diperbarui</td></tr></table></div>
+
+<h3>Clipboard: tempat singgah sementara</h3>
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 170" role="img" aria-label="Alur salin dan tempel: sumber, clipboard, tujuan" style="max-width:720px">
+<rect class="box" x="14" y="30" width="190" height="96" rx="16" stroke="var(--sheet)"/><text x="109" y="68">Sumber</text><text class="s" x="109" y="88">sel Excel yang dipilih</text>
+<rect class="box" x="266" y="30" width="190" height="96" rx="16" stroke="var(--gold)"/><text x="361" y="68">Clipboard</text><text class="s" x="361" y="88">memori sementara sistem</text><text class="s" x="361" y="106">menyimpan isi terakhir saja</text>
+<rect class="box" x="518" y="30" width="190" height="96" rx="16" stroke="var(--doc)"/><text x="613" y="68">Tujuan</text><text class="s" x="613" y="88">dokumen Word</text>
+<path class="arr" d="M208 78H260" marker-end="url(#ah)"/><path class="arr" d="M460 78H512" marker-end="url(#ah)"/>
+<text class="s" x="234" y="20">Ctrl+C / Ctrl+X</text><text class="s" x="486" y="20">Ctrl+V</text>
+<text class="s" x="360" y="156">Salin = sumber tetap · Potong = sumber berpindah · Tempel = dapat diulang</text></svg></div>
+<div class="grid3"><div class="kc c-blue"><b>Salin (Copy)</b><p>Membuat <b>salinan</b> ke clipboard. Sumber tetap ada.</p><span class="ex">Ctrl + C</span></div><div class="kc c-orange"><b>Potong (Cut)</b><p>Memindahkan isi ke clipboard; di sumber isi <b>hilang</b> (berpindah ke tujuan).</p><span class="ex">Ctrl + X</span></div><div class="kc c-green"><b>Tempel (Paste)</b><p>Menaruh isi clipboard di tujuan. Dapat diulang selama clipboard belum tertimpa.</p><span class="ex">Ctrl + V</span></div></div>
+
+<h3>Embedding dan linking: apa yang disimpan di dokumen?</h3>
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 270" role="img" aria-label="Embedding: dokumen menyimpan salinan data. Linking: dokumen menyimpan alamat ke berkas sumber" style="max-width:720px">
+<rect class="box" x="14" y="12" width="330" height="116" rx="16" stroke="var(--doc)"/><text x="179" y="36" class="h">EMBEDDING · tertanam</text>
+<rect x="34" y="50" width="160" height="62" rx="8" fill="var(--t-doc)" stroke="var(--doc)" stroke-width="2"/><text x="114" y="72" style="font-size:12px">Laporan.docx</text><rect x="48" y="80" width="132" height="22" rx="4" fill="var(--t-sheet)" stroke="var(--sheet)"/><text class="s" x="114" y="95">salinan data</text>
+<text class="s" x="268" y="74">Data ikut tersimpan</text><text class="s" x="268" y="92">di dalam dokumen</text><text class="s" x="268" y="110">berkas lebih besar</text>
+<rect class="box" x="376" y="12" width="330" height="116" rx="16" stroke="var(--slide)"/><text x="541" y="36" class="h">LINKING · tertaut</text>
+<rect x="396" y="50" width="130" height="62" rx="8" fill="var(--t-doc)" stroke="var(--doc)" stroke-width="2"/><text x="461" y="72" style="font-size:12px">Laporan.docx</text><rect x="408" y="80" width="106" height="22" rx="4" fill="var(--t-gold)" stroke="var(--gold)"/><text class="s" x="461" y="95">alamat berkas</text>
+<path class="arr" d="M530 92H590" marker-end="url(#ah)"/><rect x="594" y="62" width="100" height="50" rx="8" fill="var(--t-sheet)" stroke="var(--sheet)" stroke-width="2"/><text x="644" y="84" style="font-size:12px">rekap.xlsx</text><text class="s" x="644" y="100">data asli</text>
+<text x="360" y="172" class="h">Data sumber diubah → apa yang terjadi di dokumen?</text>
+<rect x="30" y="186" width="310" height="70" rx="12" fill="var(--t-bad)" stroke="var(--bad)" stroke-width="2"/><text x="185" y="212" class="h">Embedding: tetap seperti saat disisipkan</text><text class="s" x="185" y="234">Salinan berdiri sendiri. Aman dikirim,</text><text class="s" x="185" y="250">tetapi tidak otomatis terbaru.</text>
+<rect x="380" y="186" width="310" height="70" rx="12" fill="var(--t-green)" stroke="var(--good)" stroke-width="2"/><text x="535" y="212" class="h">Linking: ikut berubah setelah diperbarui</text><text class="s" x="535" y="234">Selalu merujuk data asli, tetapi bergantung</text><text class="s" x="535" y="250">pada berkas sumber di lokasinya.</text></svg></div>
+<div class="tablebox"><table class="t cmpgrid"><tr><th></th><th>Embedding (tertanam)</th><th>Linking (tertaut)</th></tr>
+<tr><th class="hd">Data disimpan di…</th><td>Di dalam berkas dokumen tujuan</td><td>Di berkas sumber; dokumen hanya menyimpan alamatnya</td></tr>
+<tr><th class="hd">Bila sumber diubah</th><td>Objek <b>tidak</b> berubah</td><td>Objek <b>ikut berubah</b> setelah tautan diperbarui</td></tr>
+<tr><th class="hd">Ukuran dokumen</th><td>Cenderung lebih besar</td><td>Lebih kecil</td></tr>
+<tr><th class="hd">Berkas sumber diperlukan?</th><td>Tidak</td><td>Ya, pada lokasi yang sama</td></tr>
+<tr><th class="hd">Mengedit dari dokumen</th><td>Klik dua kali; yang berubah hanya salinan di dokumen</td><td>Klik dua kali membuka berkas sumber; yang berubah data asli</td></tr>
+<tr><th class="hd">Cocok untuk</th><td>Dokumen yang dikirim ke orang lain; data “foto” pada waktu tertentu</td><td>Data yang terus diperbarui; satu sumber dipakai banyak dokumen</td></tr></table></div>
+<p class="small">Sumber ringkas: halaman bantuan Microsoft <i>Linked objects and embedded objects</i> (lihat tab Sumber).</p>
+
+<div class="callout purple"><b class="h">Jembatan ke pemrograman: salinan dan rujukan</b><p>Embedding mirip <b>menyalin nilai</b>; linking mirip <b>menyimpan rujukan (alamat)</b> ke data aslinya. Pada pemrograman, variabel yang menyimpan alamat data disebut <b>pointer</b> atau <b>referensi</b>. Mengubah data asli akan terlihat lewat semua rujukannya, tetapi mengubah salinan tidak memengaruhi aslinya.</p></div>
+
+<h3>Ciri mana milik embedding, ciri mana milik linking?</h3>
+<p class="small">Ketuk satu ciri untuk melihat jenis dan alasannya.</p>
+<div class="dataraw" id="tdBox"></div>
+<div class="info" id="tdInfo" aria-live="polite"></div>
+
+<h3>Jelajahi kotak dialog</h3>
+<p class="small">Pilih kotak dialog, lalu ketuk bagian gambar (atau tombol di bawahnya) untuk mengetahui namanya dan gunanya. Letak dan istilah dapat sedikit berbeda antarversi dan antaraplikasi.</p>
+<div class="seg" id="anaSeg" role="group" aria-label="Pilih kotak dialog"></div>
+<div class="svgbox min win"><svg id="anaSvg" viewBox="0 0 600 330" role="group" aria-label="Gambar kotak dialog" style="max-width:680px"></svg></div>
+<div class="seg" id="anaChips" role="group" aria-label="Bagian kotak dialog"></div>
+<div class="dayinfo" id="anaInfo" aria-live="polite"><b class="t">Pilih salah satu bagian kotak dialog.</b></div>
+
+<div class="callout gold"><b class="h">Jawaban ITP-1</b><p>OLE memungkinkan objek dari satu aplikasi dipakai di aplikasi lain. <b>Embedding</b>: objek disimpan di dalam dokumen tujuan sebagai salinan yang berdiri sendiri. <b>Linking</b>: dokumen hanya menyimpan tautan ke berkas sumber sehingga tampilan dapat mengikuti perubahan data sumber. Salin–tempel biasa hanya membuat salinan statis tanpa hubungan dengan sumber.</p></div>
+</div>
+
+<!-- ITP 2 -->
+<div class="card itp rv" id="itp2"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">B. Mengintegrasikan data lembar kerja ke dokumen dan presentasi</h2></div><button class="btn small" data-paham="2" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">POLA KERJA</b><p><b>1) Siapkan sumber (simpan berkas) → 2) pilih metode (salin, embedding, atau linking) → 3) sisipkan di tujuan → 4) periksa tampilan → 5) simpan semua berkas bersama</b>. Berikut “resep” untuk tiap tujuan. Nama menu dapat berbeda antarversi; yang penting alurnya.</p></div>
+<div class="seg" id="resepSeg" role="group" aria-label="Pilih tujuan"></div>
+<div id="resepBox"></div>
+<p class="small">Latihan langsung ada di <a data-go="lab2" href="#">Praktik 2</a> (Excel ke Word) dan <a data-go="lab3" href="#">Praktik 3</a> (Excel ke PowerPoint).</p>
+
+<h3>Memilih bentuk tempel</h3>
+<div class="tablebox"><table class="t"><tr><th>Bentuk tempel</th><th>Hasil</th><th>Dapat disunting?</th><th>Ikut berubah?</th></tr>
+<tr><td><b>Tempel biasa / ikuti format</b></td><td>Tabel biasa di dokumen (format sumber atau format tujuan)</td><td>Ya, sebagai tabel dokumen</td><td>Tidak</td></tr>
+<tr><td><b>Gambar</b></td><td>Foto tampilan tabel</td><td>Tidak</td><td>Tidak</td></tr>
+<tr><td><b>Embed</b> (objek lembar kerja)</td><td>Objek Excel tertanam</td><td>Ya, dengan Excel dari dalam dokumen</td><td>Tidak</td></tr>
+<tr><td><b>Tempel tautan</b> (Paste Link)</td><td>Objek Excel tertaut</td><td>Ya, lewat berkas sumber</td><td>Ya</td></tr>
+<tr><td><b>Hanya teks</b> (Keep Text Only)</td><td>Isi sel sebagai teks</td><td>Ya</td><td>Tidak</td></tr></table></div>
+
+<h3>Pengayaan: mengekspor presentasi menjadi video</h3>
+<div class="callout green"><b class="h">Aktivitas 10.3-06-P (Buku Siswa)</b><p>Presentasi yang sudah matang dapat diekspor menjadi <b>video</b> (misalnya <i>File ▸ Export ▸ Create a Video</i> di PowerPoint) agar mudah dibagikan tanpa memerlukan berkas sumber. Ini bukan OLE, tetapi sejalan dengan prinsip: <b>bagikan hasil akhir yang berdiri sendiri</b>, bukan berkas yang bergantung pada berkas lain.</p></div>
+
+<h3>Pintasan keyboard untuk integrasi</h3>
+<div class="tablebox"><table class="t" id="scTable"><tr><th>Pintasan</th><th>Fungsi</th><th>Berlaku di</th></tr></table></div>
+<p class="small">Pada macOS, tombol <kbd>Ctrl</kbd> umumnya diganti <kbd>Cmd</kbd>. Coba pintasan salin, potong, dan tempel langsung di <a data-go="lab1" href="#">Praktik 1</a>.</p>
+
+<div class="callout gold"><b class="h">Jawaban ITP-2</b><p>Simpan berkas Excel, blok dan salin tabel, lalu di Word pakai <b>Tempel Khusus</b> (pilih tempel biasa/embed untuk salinan tertanam, atau <b>Tempel tautan</b> untuk linking). Di PowerPoint, <b>Insert ▸ Object ▸ Create from file</b>, pilih berkas, lalu centang <b>Link</b> bila ingin tertaut. Grafik baru dapat dibuat dengan <b>Insert ▸ Chart</b>.</p></div>
+</div>
+
+<!-- ITP 3 -->
+<div class="card itp rv" id="itp3"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">C. Memperbarui dan merawat tautan</h2></div><button class="btn small" data-paham="3" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Pembaruan tautan</b><p>Objek tertaut tidak menyimpan data sendiri, jadi ia perlu <b>diperbarui</b> agar menampilkan data terbaru. Pembaruan dapat berjalan <b>otomatis</b> (saat dokumen dibuka atau data berubah) atau <b>manual</b> (kamu yang memintanya). Agar berhasil, berkas sumber harus <b>ada di lokasi dan dengan nama yang sama</b> seperti saat tautan dibuat.</p></div>
+
+<h3>Alur pembaruan tautan</h3>
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 200" role="img" aria-label="Alur: data sumber diubah dan disimpan, tautan diperbarui otomatis atau manual, objek di dokumen menampilkan data baru" style="max-width:720px">
+<rect class="box" x="14" y="26" width="170" height="92" rx="16" stroke="var(--sheet)"/><text x="99" y="62">1. Ubah data sumber</text><text class="s" x="99" y="84">lalu simpan berkas</text>
+<rect class="box" x="276" y="26" width="170" height="92" rx="16" stroke="var(--gold)"/><text x="361" y="62">2. Perbarui tautan</text><text class="s" x="361" y="84">otomatis atau manual</text><text class="s" x="361" y="102">(klik kanan ▸ Update Link)</text>
+<rect class="box" x="538" y="26" width="170" height="92" rx="16" stroke="var(--doc)"/><text x="623" y="62">3. Objek berubah</text><text class="s" x="623" y="84">tampil data terbaru</text>
+<path class="arr" d="M188 72H270" marker-end="url(#ah)"/><path class="arr" d="M450 72H532" marker-end="url(#ah)"/>
+<text class="s" x="360" y="160">Jika langkah 2 gagal: periksa lokasi dan nama berkas sumber → Ubah sumber atau Putuskan tautan.</text><text class="s" x="360" y="180">Di Google Docs/Slides, tombol Update muncul di pojok objek tertaut.</text></svg></div>
+
+<h3>Mengelola tautan: Edit Links to Files</h3>
+<div class="tablebox"><table class="t"><tr><th>Tindakan</th><th>Fungsi</th><th>Kapan dipakai</th></tr>
+<tr><td><b>Update Now</b> (Perbarui sekarang)</td><td>Mengambil data terbaru dari berkas sumber</td><td>Setelah sumber berubah, mode manual</td></tr>
+<tr><td><b>Open Source</b></td><td>Membuka berkas sumber di aplikasinya</td><td>Ingin mengubah data asli</td></tr>
+<tr><td><b>Change Source</b> (Ubah sumber)</td><td>Mengarahkan tautan ke lokasi atau berkas baru</td><td>Berkas sumber dipindah atau diganti nama</td></tr>
+<tr><td><b>Break Link</b> (Putuskan tautan)</td><td>Memutus hubungan; isi tetap tampil, tetapi menjadi tertanam/statis</td><td>Tidak ingin lagi mengikuti sumber, atau akan dikirim ke orang lain</td></tr>
+<tr><td><b>Automatic / Manual update</b></td><td>Mengatur pembaruan otomatis atau manual</td><td>Ingin mengontrol kapan data berubah</td></tr></table></div>
+<p class="small">Letak menu: <b>File ▸ Info ▸ Edit Links to Files</b> pada Word atau PowerPoint (muncul bila berkas memiliki tautan; simpan berkas lebih dulu bila tidak terlihat). Rujukan: halaman bantuan Microsoft <i>Update or remove a broken link to an external file</i>.</p>
+
+<h3>Mengapa tautan putus, dan apa solusinya?</h3>
+<div class="tablebox"><table class="t"><tr><th>Gejala</th><th>Penyebab umum</th><th>Solusi</th></tr>
+<tr><td>Muncul pesan galat saat memperbarui</td><td>Berkas sumber <b>dipindah</b> ke folder lain</td><td>Kembalikan berkas, atau <b>Change Source</b> ke lokasi baru</td></tr>
+<tr><td>Muncul pesan galat saat memperbarui</td><td>Berkas sumber <b>diganti nama</b> atau dihapus</td><td>Kembalikan nama, atau <b>Change Source</b>; bila dihapus, pulihkan dari cadangan</td></tr>
+<tr><td>Laporan dibuka di komputer lain, objek tidak mau diperbarui</td><td>Hanya berkas dokumen yang dikirim; <b>alamat</b> tautan tidak ada di komputer itu</td><td>Kirim berkas sumber juga dengan struktur folder yang sama, atau <b>putuskan tautan</b>/ekspor <b>PDF</b> sebelum mengirim</td></tr>
+<tr><td>Angka tidak berubah padahal sumber diubah</td><td>Mode <b>manual</b>, atau sumber belum disimpan</td><td>Simpan sumber, lalu <b>Update Now</b></td></tr>
+<tr><td>Peringatan keamanan saat membuka</td><td>Dokumen berisi tautan ke berkas lain</td><td>Perbarui hanya bila dokumen berasal dari sumber yang kamu percayai</td></tr></table></div>
+
+<div class="svgbox min"><svg class="flowsvg" viewBox="0 0 720 250" role="img" aria-label="Diagram keputusan memperbaiki tautan yang tidak berubah" style="max-width:720px">
+<rect class="box" x="250" y="6" width="220" height="40" rx="12" stroke="var(--navy)"/><text x="360" y="31">Objek tertaut tidak berubah?</text>
+<path class="arr" d="M300 48L170 92" marker-end="url(#ah)"/><path class="arr" d="M420 48L550 92" marker-end="url(#ah)"/>
+<rect class="box" x="40" y="94" width="260" height="46" rx="12" stroke="var(--gold)"/><text x="170" y="114" style="font-size:12px">Berkas sumber ada di lokasi</text><text x="170" y="130" style="font-size:12px">dan nama yang sama?</text>
+<rect class="box" x="430" y="94" width="260" height="46" rx="12" stroke="var(--sheet)"/><text x="560" y="114" style="font-size:12px">Ya, dan sumber sudah disimpan:</text><text x="560" y="130" style="font-size:12px">mode otomatis atau manual?</text>
+<path class="arr" d="M170 142V176" marker-end="url(#ah)"/><path class="arr" d="M560 142V176" marker-end="url(#ah)"/>
+<rect class="box" x="40" y="178" width="260" height="62" rx="12" stroke="var(--bad)"/><text x="170" y="202" style="font-size:12px">Tidak: kembalikan berkas atau</text><text x="170" y="220" style="font-size:12px">Change Source; lalu Update Now.</text>
+<rect class="box" x="430" y="178" width="260" height="62" rx="12" stroke="var(--good)"/><text x="560" y="202" style="font-size:12px">Manual: Update Now / F9.</text><text x="560" y="220" style="font-size:12px">Otomatis: tutup lalu buka ulang dokumen.</text></svg></div>
+
+<h3>Kebiasaan baik saat memakai tautan</h3>
+<div class="grid3">
+<div class="kc c-blue"><b>Satu folder proyek</b><p>Simpan berkas sumber dan dokumen dalam satu folder yang rapi, lalu jangan dipindah-pindah.</p></div>
+<div class="kc c-green"><b>Nama berkas tetap</b><p>Beri nama yang jelas sejak awal; jangan mengganti nama berkas sumber setelah ditautkan.</p></div>
+<div class="kc c-orange"><b>Simpan sebelum perbarui</b><p>Simpan perubahan di berkas sumber, baru perbarui tautan.</p></div>
+<div class="kc c-gold"><b>Sebelum mengirim</b><p>Putuskan tautan, ekspor ke PDF, atau kirim berkas sumber bersama dokumen.</p></div>
+<div class="kc c-red"><b>Waspada sumber asing</b><p>Perbarui tautan hanya untuk dokumen dari sumber yang tepercaya.</p></div>
+<div class="kc c-purple"><b>Cadangkan</b><p>Simpan cadangan berkas sumber di dua tempat agar data tidak hilang.</p></div>
+</div>
+<div class="callout gold"><b class="h">Jawaban ITP-3</b><p>Ubah dan simpan data di berkas sumber, lalu perbarui tautan (otomatis atau manual: <i>Update Link</i>/<i>Update Now</i>). Bila gagal, periksa lokasi dan nama berkas sumber, gunakan <i>Change Source</i>, atau <i>Break Link</i> bila tidak lagi memerlukan tautan.</p></div>
+</div>
+
+<!-- KARTU ISTILAH -->
+<div class="card rv" id="kartu"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Kartu istilah</h2></div>
+<p class="small">Ketuk kartu untuk membaliknya. Gunakan tombol untuk berpindah. Tombol <b>Acak</b> mengacak urutan kartu.</p>
+<div class="fc"><button class="fcard" id="fcard" type="button" aria-live="polite"><div class="face front"><div class="hint" id="fcNo"></div><div class="term" id="fcTerm"></div><div class="hint">ketuk untuk melihat artinya</div></div><div class="face back"><div id="fcDef"></div><div class="ex" id="fcEx"></div></div></button></div>
+<div class="fcnav"><button class="btn ghost small" type="button" id="fcPrev">Sebelumnya</button><button class="btn ghost small" type="button" id="fcShuf">Acak</button><button class="btn small" type="button" id="fcNext">Berikutnya</button></div>
+</div>
+
+<!-- RANGKUMAN -->
+<div class="card rv" id="rangkuman"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">Rangkuman inti</h2></div>
+<div class="tablebox"><table class="t"><tr><th></th><th>Salin–tempel</th><th>Embedding</th><th>Linking</th></tr>
+<tr><th>Hubungan dengan sumber</th><td>Tidak ada</td><td>Tidak ada (salinan objek asli)</td><td>Ada (alamat berkas sumber)</td></tr>
+<tr><th>Bila sumber berubah</th><td>Tidak berubah</td><td>Tidak berubah</td><td>Berubah setelah diperbarui</td></tr>
+<tr><th>Ukuran dokumen</th><td>Kecil–sedang</td><td>Lebih besar</td><td>Kecil</td></tr>
+<tr><th>Risiko utama</th><td>Data usang</td><td>Data usang dan berkas besar</td><td>Tautan putus</td></tr></table></div>
+<ul><li><b>OLE</b> memungkinkan objek dari satu aplikasi dipakai di aplikasi lain lewat <b>embedding</b> atau <b>linking</b>.</li><li>Embedding = <b>salinan</b> di dalam dokumen; linking = <b>rujukan (alamat)</b> ke berkas sumber.</li><li>Objek tertaut ikut berubah setelah <b>diperbarui</b>; tautan akan <b>putus</b> bila berkas sumber dipindah, diganti nama, atau dihapus.</li><li>Kelola tautan lewat <i>Edit Links to Files</i>: <i>Update Now</i>, <i>Change Source</i>, <i>Break Link</i>.</li><li>Sebelum mengirim dokumen, <b>putuskan tautan</b>, ekspor ke PDF, atau sertakan berkas sumber.</li></ul>
+<div class="callout blue"><b class="h">Jembatan ke TM3</b><p>Setelah data dan objek terhubung dengan baik, bagaimana membuat <b>surat massal</b> yang berisi nama berbeda untuk tiap penerima, dan <b>daftar isi otomatis</b> untuk laporan yang panjang? Itu pokok bahasan <b>TM3</b>: <i>mail merge</i> dan daftar isi.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-tab="praktik">Lanjut ke Ruang praktik</button></div>
+</div>
+</section>
+
+<!-- ===================== PRAKTIK ===================== -->
+<section class="pane" id="p-praktik" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Ruang praktik</h2></div>
+<p>Lima kegiatan untuk <b>mengoperasikan</b> integrasi antaraplikasi. Simulator menirukan perilaku konsepnya (disederhanakan) dengan skenario Bank Sampah Adiwiyata. Selesaikan <b>misi</b> di tiap kegiatan; tanda centang muncul otomatis.</p>
+<nav class="jump" aria-label="Navigasi cepat praktik"><a data-go="lab1">1 Salin dan tempel</a><a data-go="lab2">2 Embedding vs linking</a><a data-go="lab3">3 Excel ke slide</a><a data-go="lab4">4 Tautan putus</a><a data-go="lab5">5 Pilih metode</a></nav></div>
+
+<div class="card lab doc rv" id="lab1"><div class="row"><div class="ttl"><span class="ibub d"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><h2 style="margin:0">Praktik 1 · Salin, potong, dan tempel lewat clipboard</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Pindahkan baris data dari tabel Excel ke laporan Word. Ketuk baris untuk memilihnya, lalu pakai tombol atau pintasan <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> (klik area latihan dulu).</p>
+<div class="cpgrid" id="cpLab" tabindex="0" aria-label="Area latihan salin, potong, tempel">
+<div class="mini sheet"><div class="mh">Excel · rekap_sampah.xlsx</div><table class="mt" id="cpSrc"></table><small>Ketuk baris untuk memilih.</small></div>
+<div class="clipcol"><div class="mh gold">Clipboard</div><div class="clipbox" id="cpClip" aria-live="polite">kosong</div></div>
+<div class="mini doc"><div class="mh">Word · Laporan.docx</div><div class="cpdoc" id="cpDst" aria-live="polite"></div></div></div>
+<div class="btnrow"><button class="btn small" type="button" id="cpCopy">Salin (Ctrl+C)</button><button class="btn small warn" type="button" id="cpCut">Potong (Ctrl+X)</button><button class="btn small" type="button" id="cpPaste">Tempel (Ctrl+V)</button><button class="btn ghost small" type="button" id="cpRst">Reset</button></div>
+<div class="msg" id="cpMsg" aria-live="polite"></div>
+<div class="labgrid"><div><b>Misi</b><ul class="chal" id="l1Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Clipboard hanya menampung <b>satu isi terakhir</b>. Salin lagi sebelum menempel akan <b>menimpa</b> isi sebelumnya.</p></div></div></div>
+</div>
+
+<div class="card lab sheet rv" id="lab2"><div class="row"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Praktik 2 · Excel ke Word: embedding atau linking?</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Sisipkan tabel dari Excel ke Word sebagai objek <b>tertanam</b> dan <b>tertaut</b>, lalu ubah data sumber dan amati objek mana yang berubah.</p>
+<div class="olegrid">
+<div class="mini sheet"><div class="mh">Excel · rekap_sampah.xlsx</div><table class="mt ed" id="l2T"></table><small>Ubah angka (kg). Perubahan dianggap tersimpan.</small></div>
+<div class="mini doc"><div class="mh">Word · Laporan.docx <span class="st" id="l2Stat"></span></div><div class="oledoc" id="l2Doc"></div></div></div>
+<div class="btnrow"><button class="btn small" type="button" id="l2Emb">Tempel Khusus ▸ Embed (tertanam)</button><button class="btn small warn" type="button" id="l2Lnk">Tempel Khusus ▸ Tempel tautan (Link)</button></div>
+<div class="fld"><label>Pembaruan tautan<select id="l2Mode"><option value="auto">Otomatis</option><option value="manual">Manual</option></select></label><button class="btn small" type="button" id="l2Upd">Perbarui tautan (F9)</button><button class="btn ghost small" type="button" id="l2Rst">Reset</button></div>
+<div class="sizebar" id="l2Size" aria-label="Ukuran Laporan.docx (ilustrasi)"></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="l2Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Klik dua kali (atau tombol <i>Edit objek</i>) pada objek. Objek <b>tertanam</b> dibuka sebagai salinan; objek <b>tertaut</b> membawamu ke berkas sumber. Ukuran berkas hanyalah ilustrasi.</p></div></div></div>
+</div>
+
+<div class="card lab slide rv" id="lab3"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-slide"/></svg></span><h2 style="margin:0">Praktik 3 · Excel ke PowerPoint dengan Insert Object</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Pada PowerPoint: <b>Insert ▸ Object ▸ Create from file</b>. Centang <b>Link</b> bila ingin objek tertaut. Sisipkan dua objek (satu tertanam, satu tertaut), ubah data sumber, lalu buka ulang presentasi.</p>
+<div class="olegrid3">
+<div class="mini sheet"><div class="mh">Excel · rekap_sampah.xlsx</div><table class="mt ed" id="l3T"></table></div>
+<div class="mini dlg"><div class="mh">Insert Object</div>
+<label class="rd"><input type="radio" disabled> Create new</label><label class="rd"><input type="radio" checked disabled> Create from file</label>
+<label>File<select id="l3File"><option>rekap_sampah.xlsx</option></select></label>
+<label class="rd"><input type="checkbox" id="l3Link"> Link</label><label class="rd"><input type="checkbox" id="l3Icon"> Display as icon</label>
+<button class="btn small" type="button" id="l3Ok">OK</button></div>
+<div class="mini slide"><div class="mh">PowerPoint · Slide 1</div><div class="oleslide" id="l3Slide"></div></div></div>
+<div class="btnrow"><button class="btn small warn" type="button" id="l3Reopen">Simpan, tutup, dan buka ulang presentasi</button><button class="btn ghost small" type="button" id="l3Rst">Reset</button></div>
+<div class="callout gold" id="l3Prompt" hidden><b class="h">Peringatan keamanan</b><p>Presentasi ini berisi tautan ke berkas lain. Perbarui tautan?</p><div class="btnrow"><button class="btn small" type="button" id="l3Yes">Perbarui</button><button class="btn ghost small" type="button" id="l3No">Jangan perbarui</button></div></div>
+<div class="msg" id="l3Msg" aria-live="polite"></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="l3Chal"></ul></div><div><div class="callout blue"><b class="h">Catatan</b><p>Objek tertaut menampilkan data dari berkas sumber. Bila memilih <b>Display as icon</b>, yang tampil hanya ikon berkas (klik dua kali untuk membukanya).</p></div></div></div>
+</div>
+
+<div class="card lab rv" id="lab4"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">Praktik 4 · Tautan putus: temukan dan perbaiki</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Laporan.docx berisi tabel yang <b>tertaut</b> ke <code>Data/rekap_sampah.xlsx</code>. Ubah lokasi atau nama berkas sumber, lihat akibatnya, lalu perbaiki lewat <b>Edit Links to Files</b>.</p>
+<div class="olegrid">
+<div class="mini"><div class="mh">Penjelajah berkas</div><div class="fs" id="l4Fs"></div>
+<div class="btnrow"><button class="btn small" type="button" id="l4Move">Pindahkan berkas sumber</button><button class="btn small" type="button" id="l4Ren">Ganti nama berkas sumber</button><button class="btn small" type="button" id="l4Edit">Ubah data sumber (+10 kg plastik)</button></div></div>
+<div class="mini doc"><div class="mh">Word · Laporan.docx <span class="st" id="l4Stat"></span></div><div class="oledoc" id="l4Doc"></div></div></div>
+<div class="mini"><div class="mh">File ▸ Info ▸ Edit Links to Files</div><div id="l4Links" class="lnkbox"></div>
+<div class="fld"><button class="btn small" type="button" id="l4Upd">Update Now</button><label>Change Source<select id="l4Src"></select></label><button class="btn small" type="button" id="l4Chg">Terapkan</button><button class="btn small warn" type="button" id="l4Brk">Break Link</button><button class="btn ghost small" type="button" id="l4Rst">Kembalikan semua</button></div></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="l4Send">Simulasikan: kirim hanya Laporan.docx ke komputer lain</button></div>
+<div class="msg" id="l4Msg" aria-live="polite"></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="l4Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Tautan menyimpan <b>alamat</b> (folder dan nama berkas). Bila alamat itu tidak lagi menunjuk ke berkas, tautan putus.</p></div></div></div>
+</div>
+
+<div class="card lab rv" id="lab5"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Praktik 5 · Detektif metode: salinan, embedding, atau linking?</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Baca tiap situasi, lalu pilih metode integrasi yang <b>paling tepat</b>. Selesai bila semua situasi terjawab dengan benar.</p>
+<div id="dtBox"></div><div class="row"><b id="dtScore">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="dtRst">Ulangi</button></div>
+</div>
+</section>
+
+<!-- ===================== LATIHAN ===================== -->
+<section class="pane" id="p-latihan" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Latihan</h2></div>
+<p>Pilih bentuk soal. Label <b>L1</b> memahami, <b>L2</b> mengaplikasi, <b>L3</b> merefleksi. Jawaban diperiksa setelah seluruh soal pada satu bagian selesai dijawab (tekan <b>Periksa</b>), kecuali soal uraian.</p>
+<div class="seg" id="subSeg" role="group" aria-label="Bentuk soal"></div></div>
+<div class="card sub" id="sub-mcq"><h3 style="margin-top:0">Pilihan ganda</h3><p class="small">Pilih satu jawaban untuk setiap soal, lalu tekan Periksa untuk melihat hasil dan penjelasannya.</p><div id="qb-mcq"></div><div class="btnrow"><button class="btn small" type="button" data-chk="mcq">Periksa</button><button class="btn ghost small" type="button" data-rst="mcq">Ulangi</button><b id="sc-mcq" class="score"></b></div></div>
+<div class="card sub" id="sub-multi" hidden><h3 style="margin-top:0">Pilihan ganda kompleks</h3><p class="small">Pilih <b>semua</b> jawaban yang benar, lalu tekan Periksa.</p><div id="qb-multi"></div><div class="btnrow"><button class="btn small" type="button" data-chk="multi">Periksa</button><button class="btn ghost small" type="button" data-rst="multi">Ulangi</button><b id="sc-multi" class="score"></b></div></div>
+<div class="card sub" id="sub-tf" hidden><h3 style="margin-top:0">Benar atau salah</h3><p class="small">Tentukan apakah setiap pernyataan benar atau salah, lalu tekan Periksa.</p><div id="qb-tf"></div><div class="btnrow"><button class="btn small" type="button" data-chk="tf">Periksa</button><button class="btn ghost small" type="button" data-rst="tf">Ulangi</button><b id="sc-tf" class="score"></b></div></div>
+<div class="card sub" id="sub-match" hidden><h3 style="margin-top:0">Menjodohkan</h3><p class="small">Pasangkan setiap butir dengan pilihan yang sesuai, lalu tekan Periksa.</p><div id="qb-match"></div><div class="btnrow"><button class="btn small" type="button" data-chk="match">Periksa</button><button class="btn ghost small" type="button" data-rst="match">Ulangi</button><b id="sc-match" class="score"></b></div></div>
+<div class="card sub" id="sub-short" hidden><h3 style="margin-top:0">Isian singkat</h3><p class="small">Ketik satu kata atau frasa singkat, lalu tekan Periksa atau Enter.</p><div id="qb-short"></div><div class="btnrow"><button class="btn small" type="button" data-chk="short">Periksa</button><button class="btn ghost small" type="button" data-rst="short">Ulangi</button><b id="sc-short" class="score"></b></div></div>
+<div class="card sub" id="sub-order" hidden><h3 style="margin-top:0">Mengurutkan</h3><p class="small">Susun langkah dengan tombol ▲ ▼, lalu tekan Periksa.</p><div id="qb-order"></div><div class="btnrow"><button class="btn small" type="button" data-chk="order">Periksa</button><button class="btn ghost small" type="button" data-rst="order">Acak ulang</button><b id="sc-order" class="score"></b></div></div>
+<div class="card sub" id="sub-uraian" hidden><h3 style="margin-top:0">Soal uraian (termasuk HOTS)</h3><p class="small">Tulis jawabanmu dulu, baru buka kunci dan rubrik. Centang butir rubrik yang sudah kamu penuhi untuk menilai dirimu.</p><div id="qb-uraian"></div></div>
+<div class="card sub" id="sub-tantang" hidden><h3 style="margin-top:0">Tantangan 90 detik</h3><p class="small">Jawab sebanyak mungkin dari soal acak (pilihan ganda dan benar-salah) sebelum waktu habis.</p><div id="qb-tantang"></div></div>
+</section>
+
+<!-- ===================== REFLEKSI ===================== -->
+<section class="pane" id="p-refleksi" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div>
+<p class="small">Catatan ini tersimpan di perangkatmu saja dan tidak dikirim ke mana pun. Gunakan tombol Unduh bila ingin menyerahkannya kepada guru.</p>
+<h3>Pertanyaan refleksi</h3><div id="refBox"></div>
+<h3>Penilaian diri</h3><div class="rate" id="rateBox"></div>
+<h3>Rencana tindak lanjutku</h3><p class="small">Ketuk komitmen yang akan kamu lakukan.</p><div id="protBox"></div>
+<div class="btnrow"><button class="btn" type="button" id="refSave">Simpan refleksi</button><button class="btn ghost" type="button" id="refDl"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Unduh catatan (.txt)</button></div></div>
+<div class="card rv"><h2>Ringkasan kemajuan</h2><div class="prog" id="progBox"></div>
+<div class="callout green" id="progMsg" style="margin-top:12px"><b class="h">Terus semangat</b><p>Kerjakan kegiatan yang belum selesai, lalu kembali ke sini.</p></div>
+<div class="btnrow"><button class="btn ghost" type="button" id="btnPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Cetak</button><button class="btn ghost" type="button" id="btnReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Ulang dari awal</button></div></div>
+</section>
+
+<!-- ===================== SUMBER ===================== -->
+<section class="pane" id="p-sumber" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div>
+<p class="small">Tautan ditemukan melalui pencarian pada 4–6 Desember 2026 dan dapat berubah. Nomor halaman mengacu pada edisi revisi yang digunakan penyusun; periksa kembali pada buku Anda.</p>
+<h3>Buku dan portal resmi Kemendikdasmen</h3>
+<div class="src">
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_X_Rev.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas X (revisi)</a><small>Subbab B “Otomatisasi dengan Perangkat Lunak Perkantoran”, bagian integrasi dan OLE (sekitar hlm. 136–148). Rujukan utama halaman ini.</small></div>
+<div class="it"><a href="https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BG_KLS_X_Rev.pdf" target="_blank" rel="noopener">Buku Guru Informatika Kelas X (revisi)</a><small>Panduan khusus Bab 3, tujuan pembelajaran X-LD-04, alur aktivitas plugged dan unplugged.</small></div>
+<div class="it"><a href="https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Informatika-BS-KLS-X.pdf" target="_blank" rel="noopener">Informatika BS KLS X (Pusat Perbukuan)</a><small>Tautan alternatif Buku Siswa pada situs Pusat Perbukuan.</small></div>
+<div class="it"><a href="https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Informatika-BG-KLS-X.pdf" target="_blank" rel="noopener">Informatika BG KLS X (Pusat Perbukuan)</a><small>Tautan alternatif Buku Guru.</small></div>
+<div class="it"><a href="https://rumah.pendidikan.go.id/ruang/murid" target="_blank" rel="noopener">Rumah Pendidikan · Ruang Murid</a><small>Pintu masuk layanan belajar untuk murid: sumber belajar, latihan soal, buku, dan Belajar.id.</small></div>
+<div class="it"><a href="https://murid.kemendikdasmen.go.id/sumber-belajar" target="_blank" rel="noopener">Sumber Belajar Kemendikdasmen</a><small>Portal pembelajaran digital interaktif untuk semua jenjang.</small></div>
+<div class="it"><a href="https://buku.kemendikdasmen.go.id/katalog" target="_blank" rel="noopener">Katalog Buku Kemendikdasmen</a><small>Buku teks dan nonteks resmi dari Pusat Perbukuan.</small></div>
+<div class="it"><a href="https://belajar.id" target="_blank" rel="noopener">Belajar.id</a><small>Akun belajar terpadu untuk layanan pendidikan digital.</small></div>
+</div>
+<h3>Panduan khusus integrasi dan OLE</h3>
+<div class="src">
+<div class="it"><a href="https://support.microsoft.com/en-us/Word/linked-objects-and-embedded-objects" target="_blank" rel="noopener">Linked objects and embedded objects (Microsoft)</a><small>Definisi objek tertaut dan tertanam, kapan memakai masing-masing (bahasa Inggris).</small></div>
+<div class="it"><a href="https://support.microsoft.com/en-US/Word/insert-an-object-in-word-or-outlook" target="_blank" rel="noopener">Insert an object in Word or Outlook (Microsoft)</a><small>Menyisipkan objek dari berkas, termasuk opsi Link to file dan Display as icon.</small></div>
+<div class="it"><a href="https://support.microsoft.com/en-us/powerpoint/insert-and-update-excel-data-in-powerpoint" target="_blank" rel="noopener">Insert and update Excel data in PowerPoint (Microsoft)</a><small>Langkah Insert ▸ Object ▸ Create from file ▸ Link, opsi tempel (Embed, Picture), dan Update Link.</small></div>
+<div class="it"><a href="https://support.microsoft.com/en-us/powerpoint/update-or-remove-a-broken-link-to-an-external-file" target="_blank" rel="noopener">Update or remove a broken link to an external file (Microsoft)</a><small>Edit Links to Files: Change Source, Update Now, Break Link.</small></div>
+<div class="it"><a href="https://support.microsoft.com/en-US/PowerPoint/import-content-from-other-applications-into-powerpoint" target="_blank" rel="noopener">Import content from other applications into PowerPoint (Microsoft)</a><small>Membawa konten dari aplikasi lain ke slide.</small></div>
+<div class="it"><a href="https://support.google.com/docs/answer/7009814?hl=en" target="_blank" rel="noopener">Link a chart, table, or slides to Google Docs or Slides</a><small>Padanan konsep tautan pada Google: Link to spreadsheet, tombol Update (bahasa Inggris).</small></div>
+<div class="it"><a href="https://help.libreoffice.org/latest/en-GB/text/shared/01/04150100.html" target="_blank" rel="noopener">Insert OLE Object (LibreOffice Help)</a><small>Objek OLE pada LibreOffice, sumber terbuka (bahasa Inggris).</small></div>
+</div>
+<h3>Panduan umum aplikasi perkantoran</h3>
+<div class="src">
+<div class="it"><a href="https://support.microsoft.com/id-id/word/" target="_blank" rel="noopener">Bantuan dan pembelajaran Word (Microsoft)</a><small>Dalam bahasa Indonesia.</small></div>
+<div class="it"><a href="https://support.microsoft.com/id-id/excel/" target="_blank" rel="noopener">Bantuan dan pembelajaran Excel (Microsoft)</a><small>Dalam bahasa Indonesia.</small></div>
+<div class="it"><a href="https://support.microsoft.com/id-id/powerpoint/" target="_blank" rel="noopener">Bantuan dan pembelajaran PowerPoint (Microsoft)</a><small>Dalam bahasa Indonesia.</small></div>
+<div class="it"><a href="https://support.google.com/a/users/answer/13982323?hl=en" target="_blank" rel="noopener">Google Workspace Learning Center</a><small>Pelatihan Docs, Sheets, dan Slides (bahasa Inggris).</small></div>
+<div class="it"><a href="https://documentation.libreoffice.org/en/english-documentation/" target="_blank" rel="noopener">Dokumentasi LibreOffice (Writer, Calc, Impress)</a><small>Panduan resmi perangkat lunak sumber terbuka (bahasa Inggris).</small></div>
+<div class="it"><a href="https://edu.gcfglobal.org/en/word/" target="_blank" rel="noopener">GCFGlobal · Word</a><small>Tutorial gratis dengan gambar langkah demi langkah (bahasa Inggris).</small></div>
+<div class="it"><a href="https://edu.gcfglobal.org/en/excel/" target="_blank" rel="noopener">GCFGlobal · Excel</a><small>Tutorial gratis (bahasa Inggris).</small></div>
+<div class="it"><a href="https://gcfglobal.org/en/powerpoint/" target="_blank" rel="noopener">GCFGlobal · PowerPoint</a><small>Tutorial gratis (bahasa Inggris).</small></div>
+</div>
+<h3>Pencarian cepat</h3>
+<div class="search"><input type="search" id="srcQ" placeholder="Cari sumber, misalnya: excel, slides, buku" aria-label="Cari sumber"><span class="small" id="srcN"></span></div>
+</div>
+</section>
+</main>
+
+<footer class="rv">
+<p>Disusun oleh <b>Parida Indrawati, S.Pd.</b><br>Mata pelajaran Informatika<br>SMA Negeri 2 Tanjung Raja</p>
+</footer>
+</div>
+
+<button id="top" type="button" aria-label="Kembali ke atas"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+/* ===== util ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY="ld4tm2.";
+function sget(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(html){var d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2200)}
+function debounce(f,ms){var t;return function(){var a=arguments,s=this;clearTimeout(t);t=setTimeout(function(){f.apply(s,a)},ms)}}
+
+/* ===== tema ===== */
+function curDark(){var a=document.documentElement.getAttribute("data-theme");if(a)return a==="dark";return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}
+function paintThemeIcon(){var u=$("#thm use");if(u)u.setAttribute("href",curDark()?"#i-sun":"#i-moon")}
+$("#thm").addEventListener("click",function(){var t=curDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("ld4tm2.theme",t)}catch(e){}paintThemeIcon()});
+paintThemeIcon();
+
+/* ===== kemajuan ===== */
+var PROG=[
+ {k:"diag",l:"Diagnostik",g:0},{k:"p1",l:"Paham ITP-1",g:0},{k:"p2",l:"Paham ITP-2",g:0},{k:"p3",l:"Paham ITP-3",g:0},{k:"kartu",l:"Kartu istilah",g:0},
+ {k:"lab1",l:"Praktik 1 · Salin dan tempel",g:1},{k:"lab2",l:"Praktik 2 · Embedding vs linking",g:1},{k:"lab3",l:"Praktik 3 · Excel ke slide",g:1},{k:"lab4",l:"Praktik 4 · Tautan putus",g:1},{k:"lab5",l:"Praktik 5 · Pilih metode",g:1},
+ {k:"mcq",l:"Pilihan ganda",g:2},{k:"multi",l:"Ganda kompleks",g:2},{k:"tf",l:"Benar-salah",g:2},{k:"match",l:"Menjodohkan",g:2},{k:"short",l:"Isian singkat",g:2},{k:"order",l:"Mengurutkan",g:2},{k:"uraian",l:"Uraian",g:2},{k:"tantang",l:"Tantangan 90 detik",g:2},
+ {k:"refleksi",l:"Refleksi",g:3}];
+var GROUPS=["Memahami","Mengaplikasi (praktik)","Latihan","Merefleksi"];
+var done=sget("done",{});
+function updProg(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  $("#hpTxt").textContent=n+" / "+PROG.length;$("#hpBar").style.width=(n/PROG.length*100)+"%";
+  $$("[data-paham]").forEach(function(b){b.setAttribute("aria-pressed",done["p"+b.dataset.paham]?"true":"false");b.textContent=done["p"+b.dataset.paham]?"Sudah paham ✓":"Saya paham"});
+  ["lab1","lab2","lab3","lab4","lab5"].forEach(function(k){var c=$("#"+k);if(c)c.classList.toggle("isdone",!!done[k])});
+  renderProgress();
+}
+function mark(k,msg){if(done[k])return;done[k]=1;sset("done",done);updProg();toast(msg||"Kemajuan tersimpan ✓")}
+function renderProgress(){
+  var box=$("#progBox");if(!box)return;
+  var h="";
+  GROUPS.forEach(function(g,gi){var items=PROG.filter(function(p){return p.g===gi});var c=items.filter(function(p){return done[p.k]}).length;var pc=Math.round(c/items.length*100);
+    h+='<div class="r"><b>'+g+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+c+'/'+items.length+'</span></div>'});
+  box.innerHTML=h;
+  var n=PROG.filter(function(p){return done[p.k]}).length;var m=$("#progMsg");
+  if(m){var left=PROG.filter(function(p){return !done[p.k]}).map(function(p){return p.l});
+    m.innerHTML=n===PROG.length?'<b class="h">Semua kegiatan selesai</b><p>Hebat! Kamu siap melanjutkan ke TM3 (mail merge dan daftar isi otomatis).</p>':'<b class="h">Terus semangat ('+n+' dari '+PROG.length+')</b><p>Belum selesai: '+esc(left.slice(0,6).join(", "))+(left.length>6?", dan lainnya":"")+'.</p>'}
+}
+$$("[data-paham]").forEach(function(b){b.addEventListener("click",function(){var k="p"+b.dataset.paham;if(done[k]){delete done[k];sset("done",done);updProg()}else mark(k,"Bagus! ITP-"+b.dataset.paham+" ditandai paham")})});
+
+/* ===== tab dan navigasi ===== */
+var TABS=["diagnostik","materi","praktik","latihan","refleksi","sumber"];
+function showTab(t,noscroll){
+  if(TABS.indexOf(t)<0)t="diagnostik";
+  TABS.forEach(function(n){var p=$("#p-"+n);if(p)p.hidden=(n!==t)});
+  $$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  if(!noscroll){var y=$("nav.tabs").offsetTop;window.scrollTo({top:Math.max(0,y-0),behavior:"smooth"})}
+  if(t==="refleksi")renderProgress();
+  revealAll();
+}
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+$$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+function goTo(id){
+  var e=document.getElementById(id);if(!e)return;
+  var p=e.closest("section.pane");if(p&&p.hidden)showTab(p.id.replace("p-",""),true);
+  setTimeout(function(){e.scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+document.addEventListener("click",function(ev){var a=ev.target.closest("[data-go]");if(a){ev.preventDefault();goTo(a.dataset.go)}});
+document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("a[data-go]")){ev.preventDefault();goTo(ev.target.dataset.go)}});
+$$("a[data-go]").forEach(function(a){a.setAttribute("role","button");a.tabIndex=0});
+
+/* ===== progres baca, kembali ke atas, reveal ===== */
+var topBtn=$("#top");
+window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;$("#rbar").style.width=(m>0?h.scrollTop/m*100:0)+"%";topBtn.classList.toggle("on",h.scrollTop>600)},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var io=null;
+function revealAll(){
+  var els=$$(".rv:not(.in)");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(e){io.observe(e)});
+}
+window.addEventListener("beforeprint",function(){$$(".rv").forEach(function(e){e.classList.add("in")})});
+$("#btnPrint").addEventListener("click",function(){window.print()});
+$("#btnReset").addEventListener("click",function(){
+  if(!window.confirm("Hapus semua kemajuan dan catatan di halaman ini?"))return;
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY)===0&&k!==KEY+"theme")localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+});
+$("#accOpen").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=true})});
+$("#accClose").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=false})});
+
+/* ===== pembangun soal pilihan ganda (dipakai diagnostik, latihan, tantangan) ===== */
+var LETTERS=["A","B","C","D","E"];
+function mcEl(q,i,onAns,opts){
+  opts=opts||{};
+  var d=mk('<div class="q"><div class="qt">'+(opts.noNum?'':(i+1)+'. ')+q.q+(q.lv?'<span class="lv">'+q.lv+'</span>':'')+'</div><div class="ops"></div><div class="fb" aria-live="polite"></div></div>');
+  var ops=$(".ops",d),btns=[];
+  function finish(j){
+    if(d.dataset.ans)return;d.dataset.ans="1";
+    var ok=(j===q.a);d.classList.add(ok?"ok":"no");
+    btns.forEach(function(x,k){x.disabled=true;if(k===q.a)x.classList.add("right");else if(k===j)x.classList.add("wrong")});
+    var fb=$(".fb",d);fb.innerHTML=(opts.survey?'':(ok?'<b>Tepat.</b> ':'<b>Belum tepat.</b> '))+(q.w||"");if(q.w||!opts.survey)fb.classList.add("show");
+    onAns&&onAns(i,j,ok);
+    return ok;
+  }
+  q.o.forEach(function(t,j){
+    var b=mk('<button class="op" type="button"'+(opts.defer?' aria-pressed="false"':'')+'><span class="l">'+LETTERS[j]+'</span><span>'+t+'</span></button>');
+    b.addEventListener("click",function(){
+      if(opts.defer){
+        if(d.dataset.ans)return;
+        btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");d.dataset.sel=String(j);return;
+      }
+      finish(j);
+    });
+    btns.push(b);ops.appendChild(b);
+  });
+  if(opts.defer)d.reveal=function(){return !!finish(+d.dataset.sel)};
+  return d;
+}
+
+
+/* ===== diagnostik ===== */
+var DIAG=[
+ {q:"Tempat penampungan sementara untuk isi yang baru disalin atau dipotong disebut …",o:["Clipboard","Folder dokumen","Tempat sampah","Kamus aplikasi"],a:0,w:"Clipboard adalah memori sementara yang dikelola sistem operasi; ia menyimpan isi terakhir yang disalin atau dipotong. Lihat Materi A.",sec:"itp1"},
+ {q:"Pada teks yang sedang dipilih, Ctrl + X berfungsi untuk …",o:["Menyalin","Memotong (memindahkan) ke clipboard","Menempel","Menyimpan berkas"],a:1,w:"Potong memindahkan isi: di tempat asal isi hilang, lalu dapat ditempel di tempat lain. Lihat Materi A.",sec:"itp1"},
+ {q:"Tabel Excel ditempel biasa (Ctrl + V) ke Word. Setelah data di Excel diubah, tabel di Word …",o:["Ikut berubah otomatis","Tetap seperti saat ditempel","Terhapus","Berubah menjadi gambar"],a:1,w:"Tempel biasa hanya membuat salinan statis tanpa hubungan dengan sumber. Lihat Materi A.",sec:"itp1"},
+ {q:"Agar tabel di laporan dapat mengikuti data terbaru di berkas Excel, tabel sebaiknya disisipkan sebagai …",o:["Gambar","Objek tertaut (linking)","Teks yang diketik ulang","Objek yang dikirim lewat pesan"],a:1,w:"Objek tertaut menyimpan alamat berkas sumber sehingga dapat diperbarui. Lihat Materi B.",sec:"itp2"},
+ {q:"Berkas Excel yang menjadi sumber objek tertaut dipindahkan ke folder lain. Akibatnya …",o:["Objek di dokumen otomatis ikut pindah","Tautan dapat putus karena alamat berkas berubah","Dokumen tidak lagi dapat dibuka sama sekali","Tidak ada akibat apa pun"],a:1,w:"Tautan menyimpan alamat. Bila alamat tak lagi menunjuk ke berkas, pembaruan gagal. Lihat Materi C.",sec:"itp3"}];
+var SURV=[
+ {q:"Seberapa sering kamu menyalin data dari satu aplikasi ke aplikasi lain?",o:["Hampir setiap hari","Beberapa kali sebulan","Jarang","Belum pernah"]},
+ {q:"Pernahkah angka di laporan berbeda dengan data terbaru karena lupa memperbarui?",o:["Sering","Pernah satu dua kali","Belum pernah","Tidak yakin"]},
+ {q:"Perangkat apa yang paling sering kamu pakai untuk belajar?",o:["Ponsel","Laptop","Komputer sekolah","Tablet"]}];
+var diagState=sget("diag",{a:{},s:{}});
+function buildDiag(){
+  var box=$("#diagBox");box.innerHTML="";
+  var SECN={itp1:"Materi A (konsep OLE)",itp2:"Materi B (mengintegrasikan data)",itp3:"Materi C (memperbarui tautan)"};
+  function recheck(){
+    var n=Object.keys(diagState.a).length;
+    if(n===DIAG.length){
+      var c=0,miss=[];DIAG.forEach(function(q,i){if(diagState.a[i]===q.a)c++;else if(miss.indexOf(q.sec)<0)miss.push(q.sec)});
+      var r=$("#diagRes");r.className="msg show okk";
+      r.innerHTML="<b>Kamu menjawab benar "+c+" dari "+DIAG.length+".</b> "+(miss.length?'Perkuat bagian: '+miss.map(function(s){return '<a data-go="'+s+'" href="#">'+SECN[s]+'</a>'}).join(", ")+".":"Bekalmu sudah baik. Lanjutkan ke Materi untuk memperdalam.");
+      mark("diag","Diagnostik selesai ✓");
+    }
+  }
+  DIAG.forEach(function(q,i){
+    var e=mcEl(q,i,function(i2,j){diagState.a[i2]=j;sset("diag",diagState);recheck()});
+    box.appendChild(e);
+    if(diagState.a[i]!==undefined){var bs=$$(".op",e);if(bs[diagState.a[i]])bs[diagState.a[i]].click()}
+  });
+  box.appendChild(mk('<h3>Survei awal <small>(tidak dinilai)</small></h3>'));
+  SURV.forEach(function(q,i){
+    var qq={q:q.q,o:q.o,a:-1,lv:"survei"};
+    var e=mcEl(qq,DIAG.length+i,function(i2,j){diagState.s[i]=j;sset("diag",diagState)},{survey:true});
+    box.appendChild(e);
+    var o=$$(".op",e);
+    o.forEach(function(b,j){b.addEventListener("click",function(){b.classList.remove("wrong");b.classList.add("sel");e.classList.remove("no");e.classList.add("ok")})});
+    if(diagState.s[i]!==undefined&&o[diagState.s[i]])o[diagState.s[i]].click();
+  });
+}
+buildDiag();
+$("#diagRst").addEventListener("click",function(){diagState={a:{},s:{}};sset("diag",diagState);$("#diagRes").className="msg";buildDiag();toast("Diagnostik diulang")});
+
+/* ===== peta pikiran (SVG) ===== */
+var MM=[
+ {id:"sal",label:"Salin dan tempel",c:"var(--doc)",ang:-145,span:[-170,-125],d:"Cara paling dasar memindahkan isi: lewat clipboard. Hasilnya salinan yang berdiri sendiri, tidak terhubung dengan sumber.",
+  leaf:[["Salin (Copy)","Membuat salinan isi ke clipboard; isi di sumber tetap ada. Pintasan Ctrl + C."],["Potong (Cut)","Memindahkan isi ke clipboard; di sumber isi hilang. Pintasan Ctrl + X."],["Tempel (Paste)","Menaruh isi clipboard di tujuan; dapat diulang selama clipboard belum tertimpa. Pintasan Ctrl + V."],["Clipboard","Memori sementara yang dikelola sistem operasi; menyimpan isi terakhir yang disalin atau dipotong."]]},
+ {id:"fit",label:"Fitur integrasi",c:"var(--sheet)",ang:-35,span:[-55,-10],d:"Fitur bawaan aplikasi untuk membawa data atau objek dari aplikasi lain.",
+  leaf:[["Insert Chart","Membuat grafik langsung di dokumen atau slide; lembar data terbuka otomatis dan ikut tersimpan di berkas itu."],["Tempel Khusus","Paste Special: memilih bentuk hasil tempel (objek, teks, gambar) dan memilih tempel biasa atau tempel tautan. Pintasan Ctrl + Alt + V."],["Insert Object","Menyisipkan objek dari berkas (Create from file) atau membuat objek baru; centang Link untuk objek tertaut."],["Format tempel","Pilihan hasil tempel: pakai format sumber, pakai gaya tujuan, gambar, atau hanya teks."]]},
+ {id:"ole",label:"OLE",c:"var(--slide)",ang:35,span:[10,55],d:"Object Linking and Embedding: teknologi yang memungkinkan objek dari satu aplikasi dipakai di dokumen aplikasi lain, dengan cara tertanam atau tertaut.",
+  leaf:[["Embedding","Objek disematkan di dalam dokumen sebagai salinan yang berdiri sendiri. Dapat diedit dengan aplikasi asalnya, tetapi tidak mengikuti sumber."],["Linking","Dokumen hanya menyimpan alamat berkas sumber. Tampilan dapat diperbarui bila data sumber berubah."],["Objek OLE","Potongan isi dari satu aplikasi (tabel, grafik, lembar kerja) yang ditampilkan di aplikasi lain."],["Berkas sumber","Berkas asal objek (mis. rekap_sampah.xlsx). Pada linking, berkas ini harus tetap ada di lokasinya."]]},
+ {id:"rw",label:"Merawat tautan",c:"var(--purple)",ang:145,span:[125,170],d:"Tautan perlu dirawat agar data tetap terbaru dan tidak putus.",
+  leaf:[["Perbarui tautan","Update Link atau Update Now: mengambil data terbaru dari berkas sumber. Di Word dapat dengan F9."],["Ubah sumber","Change Source: mengarahkan tautan ke lokasi atau berkas yang baru bila berkas sumber dipindah atau diganti nama."],["Putuskan tautan","Break Link: isi tetap tampil tetapi tidak lagi mengikuti sumber (menjadi statis atau tertanam)."],["Tautan putus","Terjadi bila berkas sumber dipindah, diganti nama, atau dihapus, atau bila dokumen dikirim tanpa berkas sumbernya."]]}];
+function polar(a,rx,ry){var r=a*Math.PI/180;return [400+rx*Math.cos(r),280+ry*Math.sin(r)]}
+function buildMM(){
+  var svg=$("#mmSvg"),h="",nodes={};
+  var rootInfo="Integrasi antaraplikasi: memakai data atau objek dari satu aplikasi di aplikasi lain. Caranya: salin-tempel (salinan statis), fitur integrasi seperti Insert Chart, dan OLE (embedding atau linking). Rujukan: Buku Siswa Bab 3 B, bagian integrasi dan OLE.";
+  nodes.root={t:"Integrasi dan OLE",d:rootInfo};
+  var lines="",nds="";
+  MM.forEach(function(b){
+    var mp=polar(b.ang,175,125);
+    var steps=b.leaf.length,a0=b.span[0],a1=b.span[1];
+    b.leaf.forEach(function(lf,i){
+      var a=a0+(a1-a0)*i/(steps-1);var p=polar(a,330,240);
+      var w=lf[0].length*6.4+22;var x=Math.max(w/2+6,Math.min(800-w/2-6,p[0])),y=p[1];
+      var id=b.id+i;nodes[id]={t:lf[0],d:lf[1],br:b.id};
+      lines+='<path class="ln" data-br="'+b.id+'" d="M'+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+' Q'+((mp[0]+x)/2).toFixed(1)+' '+((mp[1]+y)/2-8).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'" style="stroke:'+b.c+'"/>';
+      nds+='<g class="nd leaf" data-id="'+id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(lf[0])+'"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-13)+'" width="'+w.toFixed(1)+'" height="26" rx="13" style="stroke:'+b.c+'"/><text x="'+x.toFixed(1)+'" y="'+(y+4.5)+'">'+esc(lf[0])+'</text></g>';
+    });
+    nodes[b.id]={t:b.label,d:b.d,br:b.id};
+    lines='<path class="ln" data-br="'+b.id+'" d="M400 280 Q'+((400+mp[0])/2).toFixed(1)+' '+((280+mp[1])/2).toFixed(1)+' '+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+'" style="stroke:'+b.c+';stroke-width:4"/>'+lines;
+    nds+='<g class="nd main" data-id="'+b.id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(b.label)+'" style="--c:'+b.c+'"><rect x="'+(mp[0]-78).toFixed(1)+'" y="'+(mp[1]-19).toFixed(1)+'" width="156" height="38" rx="19"/><text x="'+mp[0].toFixed(1)+'" y="'+(mp[1]+5).toFixed(1)+'">'+esc(b.label)+'</text></g>';
+  });
+  h=lines+'<g class="nd root" data-id="root" tabindex="0" role="button" aria-label="Integrasi dan OLE"><circle cx="400" cy="280" r="60"/><text x="400" y="274">Integrasi</text><text x="400" y="292">dan OLE</text></g>'+nds;
+  svg.innerHTML=h;
+  var cur=null;
+  function sel(id){
+    cur=id;var n=nodes[id];
+    $$(".nd",svg).forEach(function(g){g.classList.toggle("on",g.dataset.id===id);});
+    var br=n.br;
+    $$(".ln",svg).forEach(function(l){l.classList.toggle("dim",!!br&&l.dataset.br!==br)});
+    $$(".nd.leaf,.nd.main",svg).forEach(function(g){g.classList.toggle("dim",!!br&&g.dataset.br!==br)});
+    if(!br){$$(".ln,.nd",svg).forEach(function(g){g.classList.remove("dim")})}
+    $("#mmInfo").innerHTML='<b class="t">'+esc(n.t)+'</b><br>'+esc(n.d);
+  }
+  $$(".nd",svg).forEach(function(g){
+    g.addEventListener("click",function(){sel(g.dataset.id)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g.dataset.id)}});
+  });
+}
+buildMM();
+
+/* ===== anatomi kotak dialog ===== */
+function R(x,y,w,h,c,st){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+(c||"")+'"'+(st?' style="'+st+'"':"")+'/>'}
+function T(x,y,t,c){return '<text x="'+x+'" y="'+y+'" class="wtx '+(c||"")+'">'+esc(t)+'</text>'}
+function L(x1,y1,x2,y2,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||"wln")+'"/>'}
+function frame(color,title,tabs){
+  var s=R(8,6,584,318,"wbg","rx:12")+'<path d="M8 34V18a12 12 0 0 1 12-12h560a12 12 0 0 1 12 12v16z" style="fill:'+color+'"/>'+T(22,25,title,"w");
+  s+='<circle cx="540" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="558" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="576" cy="20" r="5" fill="#fff" opacity=".5"/>';
+  s+=R(8,34,584,24,"wtab");
+  var x=16;tabs.forEach(function(t,i){var w=t.length*6.4+18;if(i===0)s+=R(x-4,36,w,22,"wrib","rx:5");s+=T(x+4,50,t,i===0?"":"g");x+=w+4});
+  return s;
+}
+function HS(id,n,x,y,w,h,label,bx,by){
+  var cx=(bx!==undefined)?bx:x+w-10,cy=(by!==undefined)?by:(h>26?y+h-10:y+h/2);
+  return '<g class="hs" data-id="'+id+'" tabindex="0" role="button" aria-label="'+n+'. '+esc(label)+'"><rect class="hit" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/><circle class="bdg" cx="'+cx+'" cy="'+cy+'" r="8"/><text class="bdgt" x="'+cx+'" y="'+(cy+4)+'">'+n+'</text></g>';
+}
+function dlgFrame(color,title){
+  var s=R(8,6,584,318,"wgray","rx:12")+R(56,14,488,304,"wbg","rx:8");
+  s+='<path d="M56 42V22a8 8 0 0 1 8-8h472a8 8 0 0 1 8 8v20z" style="fill:'+color+'"/>'+T(70,33,title,"w")+T(522,33,"✕","w");
+  return s;
+}
+function radio(x,y,on){return '<circle cx="'+x+'" cy="'+y+'" r="7" class="cell"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="3.5" style="fill:var(--accent)"/>':"")}
+function chk(x,y,on){return R(x-7,y-7,14,14,"cell","rx:2")+(on?'<path d="M'+(x-4)+' '+y+'l3 3 5-6" fill="none" stroke="var(--good)" stroke-width="2.5"/>':"")}
+var ANA={
+ pst:{name:"Kotak dialog Paste Special (Word)",cls:"d",color:"var(--doc)",
+  parts:[["src","Source (Sumber)","Menunjukkan asal isi yang disalin: aplikasi, berkas, lembar, dan rentang sel. Untuk tempel tautan, berkas sumber harus sudah tersimpan dan tidak boleh berpindah tempat."],
+   ["pst","Paste (Tempel)","Menempelkan salinan. Bila dipilih bentuk “Microsoft Excel Worksheet Object”, hasilnya objek tertanam (embedding): dapat diedit dengan Excel dari dalam dokumen, tetapi tidak terhubung ke berkas sumber."],
+   ["lnk","Paste link (Tempel tautan)","Menempelkan objek tertaut (linking): dokumen menyimpan alamat berkas sumber sehingga tampilan dapat diperbarui bila data sumber berubah. Pada gambar, pilihan inilah yang aktif."],
+   ["as","Daftar As (Sebagai)","Memilih bentuk hasil: objek lembar kerja, teks berformat (RTF), teks tanpa format, gambar, atau HTML. Hanya objek lembar kerja yang tetap dapat dibuka dengan Excel; teks dan gambar tidak."],
+   ["ico","Display as icon","Menampilkan objek sebagai ikon, bukan isi tabelnya. Klik dua kali ikon untuk membukanya. Berguna agar halaman tetap ringkas."],
+   ["res","Result (Hasil)","Keterangan singkat tentang apa yang akan terjadi sesuai pilihanmu. Bacalah sebelum menekan OK."],
+   ["ok","OK dan Cancel","OK menyisipkan sesuai pilihan; Cancel membatalkan."]],
+  svg:function(){var s=dlgFrame("var(--doc)","Paste Special");
+   s+=T(70,62,"Source: Microsoft Excel Worksheet","")+T(70,77,"rekap_sampah.xlsx!Sheet1!R1C1:R5C2","g");
+   s+=radio(78,106,false)+T(92,110,"Paste:","")+radio(78,134,true)+T(92,138,"Paste link:","");
+   s+=T(250,98,"As:","g")+R(250,102,280,92,"wpg","rx:4")+R(252,104,276,17,"wrib")+T(258,116,"Microsoft Excel Worksheet Object","")+T(258,133,"Formatted Text (RTF)","")+T(258,150,"Unformatted Text","")+T(258,167,"Picture (Enhanced Metafile)","")+T(258,184,"HTML Format","");
+   s+=chk(78,168,false)+T(92,172,"Display as icon","");
+   s+=R(70,202,460,56,"wpg","rx:4")+T(78,217,"Result","g")+T(78,233,"Inserts a shortcut to the source file. Changes to the source file","")+T(78,249,"will be reflected in your document.","");
+   s+=R(346,274,84,28,"cell","rx:5")+T(388,292,"OK","c")+R(442,274,84,28,"cell","rx:5")+T(484,292,"Cancel","c");
+   s+=HS("src",1,64,50,468,32,"Source")+HS("pst",2,66,94,160,24,"Paste")+HS("lnk",3,66,122,170,24,"Paste link")+HS("as",4,246,88,288,110,"Daftar As",524,100)+HS("ico",5,66,156,170,24,"Display as icon")+HS("res",6,66,200,468,60,"Result",524,212)+HS("ok",7,342,270,190,36,"OK dan Cancel");return s}},
+ obj:{name:"Kotak dialog Insert Object (PowerPoint)",cls:"p",color:"var(--slide)",
+  parts:[["new","Create new","Membuat objek baru yang kosong (misalnya lembar kerja baru) dengan aplikasi yang dipilih. Objek tidak berasal dari berkas yang sudah ada."],
+   ["file","Create from file","Membuat objek dari berkas yang sudah ada, misalnya rekap_sampah.xlsx. Objek menampilkan lembar kerja yang aktif saat berkas itu terakhir disimpan. Pada gambar, pilihan inilah yang aktif."],
+   ["fp","Kotak nama berkas","Menunjukkan lokasi dan nama berkas yang dipilih. Untuk objek tertaut, alamat inilah yang disimpan di dalam presentasi."],
+   ["brw","Browse","Menelusuri folder untuk memilih berkas."],
+   ["link","Link","Dicentang: objek tertaut (linking). Tidak dicentang: objek tertanam (embedding), yaitu salinan berkas ikut disematkan ke presentasi sehingga ukuran presentasi bertambah."],
+   ["ico","Display as icon","Menampilkan ikon berkas saja, bukan isi tabelnya. Klik dua kali untuk membukanya."],
+   ["res","Result (Hasil)","Keterangan hasil sesuai pilihanmu. Untuk Link, perubahan pada berkas sumber dapat tercermin di presentasi setelah diperbarui."],
+   ["ok","OK dan Cancel","OK menyisipkan objek; Cancel membatalkan."]],
+  svg:function(){var s=dlgFrame("var(--slide)","Insert Object");
+   s+=radio(78,66,false)+T(92,70,"Create new","")+radio(78,92,true)+T(92,96,"Create from file","");
+   s+=T(70,120,"File:","g")+R(70,126,340,24,"wpg","rx:4")+T(76,142,"C:\\Adiwiyata\\Data\\rekap_sampah.xlsx","")+R(422,126,104,24,"cell","rx:5")+T(474,142,"Browse…","c");
+   s+=chk(78,170,true)+T(92,174,"Link","")+chk(78,196,false)+T(92,200,"Display as icon","");
+   s+=R(70,214,460,50,"wpg","rx:4")+T(78,229,"Result","g")+T(78,245,"Inserts a picture of the file contents. The picture will be linked to the file","")+T(78,259,"so changes in the file will be reflected in your presentation.","");
+   s+=R(346,274,84,28,"cell","rx:5")+T(388,292,"OK","c")+R(442,274,84,28,"cell","rx:5")+T(484,292,"Cancel","c");
+   s+=HS("new",1,66,54,170,24,"Create new")+HS("file",2,66,80,190,24,"Create from file")+HS("fp",3,66,124,348,28,"Kotak nama berkas")+HS("brw",4,418,124,112,28,"Browse")+HS("link",5,66,158,100,24,"Link")+HS("ico",6,66,184,170,24,"Display as icon")+HS("res",7,66,212,468,54,"Result",524,222)+HS("ok",8,342,270,190,36,"OK dan Cancel");return s}}
+};
+var anaKind="pst",anaSel=null;
+function paintAna(){
+  var a=ANA[anaKind];
+  $("#anaSvg").innerHTML=a.svg();
+  $("#anaSvg").setAttribute("aria-label","Gambar "+a.name);
+  var ch=$("#anaChips");ch.innerHTML="";
+  a.parts.forEach(function(p,i){var b=mk('<button type="button" data-id="'+p[0]+'" aria-pressed="false">'+(i+1)+'. '+esc(p[1])+'</button>');b.addEventListener("click",function(){selAna(p[0])});ch.appendChild(b)});
+  $$("#anaSvg .hs").forEach(function(g){g.addEventListener("click",function(){selAna(g.dataset.id)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selAna(g.dataset.id)}})});
+  $("#anaInfo").innerHTML='<b class="t">'+a.name+'</b><br>Pilih salah satu bagian kotak dialog.';anaSel=null;
+}
+function selAna(id){
+  anaSel=id;var a=ANA[anaKind];
+  var i=a.parts.findIndex(function(p){return p[0]===id});if(i<0)return;
+  $$("#anaSvg .hs").forEach(function(g){g.classList.toggle("on",g.dataset.id===id)});
+  $$("#anaChips button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===id?"true":"false")});
+  $("#anaInfo").innerHTML='<b class="t">'+(i+1)+'. '+esc(a.parts[i][1])+'</b><br>'+esc(a.parts[i][2]);
+}
+(function(){
+  var seg=$("#anaSeg");
+  [["pst","Paste Special (Word)","d","i-doc"],["obj","Insert Object (PowerPoint)","p","i-slide"]].forEach(function(x){
+    var b=mk('<button type="button" class="'+x[2]+'" data-k="'+x[0]+'" aria-pressed="'+(x[0]==="pst")+'"><svg class="ic" aria-hidden="true"><use href="#'+x[3]+'"/></svg>'+x[1]+'</button>');
+    b.addEventListener("click",function(){anaKind=x[0];$$("#anaSeg button").forEach(function(y){y.setAttribute("aria-pressed",y===b?"true":"false")});paintAna()});
+    seg.appendChild(b)});
+  paintAna();
+})();
+
+/* ===== resep integrasi ===== */
+var RESEP={
+ dok:{c:"d",title:"Excel ke Word: tempel, embedding, dan linking",
+  fitur:[["Tempel biasa (Ctrl + V)","Tabel Excel menjadi tabel Word biasa","Salinan statis; tidak ikut berubah"],["Keep Source Formatting / Use Destination Styles","Mengikuti tampilan Excel atau gaya Word","Dipilih lewat ikon opsi tempel yang muncul setelah menempel"],["Picture (gambar)","Tabel menjadi gambar","Tidak dapat disunting; hanya untuk dilihat"],["Tempel Khusus ▸ Paste ▸ Microsoft Excel Worksheet Object","Objek Excel tertanam (embedding)","Klik dua kali untuk mengedit salinan; ukuran dokumen bertambah"],["Tempel Khusus ▸ Paste link ▸ Microsoft Excel Worksheet Object","Objek Excel tertaut (linking)","Berkas Excel harus sudah tersimpan"],["Link &amp; Keep Source Formatting / Link &amp; Use Destination Styles","Tempel tautan lewat opsi tempel","Dua pilihan tampilan untuk objek tertaut"],["Update Link (klik kanan) atau F9","Memperbarui objek tertaut","Lakukan setelah sumber diubah dan disimpan"]],
+  steps:["Simpan berkas Excel (misalnya <code>rekap_sampah.xlsx</code>) di folder proyek.","Di Excel, blok tabel termasuk judul kolom, lalu salin (<code>Ctrl + C</code>).","Di Word, letakkan kursor pada tempat tabel akan muncul.","Buka <b>Beranda ▸ Tempel ▸ Tempel Khusus</b> (<code>Ctrl + Alt + V</code>).","Pilih <b>Paste</b> untuk objek tertanam, atau <b>Paste link</b> untuk objek tertaut; pilih bentuk <b>Microsoft Excel Worksheet Object</b>, lalu <b>OK</b>.","Untuk uji: ubah angka di Excel, simpan, lalu di Word klik kanan objek ▸ <b>Update Link</b> (atau tekan <code>F9</code>).","Simpan Word dan Excel di folder yang sama; jangan memindahkan atau mengganti nama berkas sumber."],
+  ex:"Laporan Bank Sampah: tabel rekap dari Excel dibuat tertaut agar angka laporan selalu sama dengan data terbaru. Salinan akhir untuk arsip dibuat tertanam atau diekspor ke PDF. Coba di Praktik 2."},
+ sl:{c:"p",title:"Excel ke PowerPoint: Insert Object",
+  fitur:[["Insert ▸ Object ▸ Create from file","Menyisipkan berkas Excel sebagai objek","Tampil lembar kerja yang aktif saat berkas terakhir disimpan"],["Browse","Memilih berkas sumber","Simpan berkas Excel lebih dulu"],["Link (dicentang)","Objek tertaut (linking)","Berkas sumber harus tetap berada di lokasinya"],["Link (tidak dicentang)","Objek tertanam (embedding)","Ukuran presentasi bertambah"],["Display as icon","Menampilkan ikon, bukan isi tabel","Klik dua kali untuk membuka"],["Opsi tempel: Embed, Picture, Keep Text Only","Memasukkan sebagian sel (rentang)","Embed = salinan tertanam; Picture = gambar"],["Update Link (klik kanan)","Memperbarui data tertaut","Kelola lewat File ▸ Info ▸ Edit Links to Files"]],
+  steps:["Simpan berkas Excel; pastikan lembar yang ingin tampil adalah yang aktif saat berkas disimpan.","Di PowerPoint, pilih slide tujuan.","Buka tab <b>Insert ▸ Object</b>.","Pilih <b>Create from file</b>, klik <b>Browse</b>, lalu pilih berkas Excel.","Centang <b>Link</b> bila ingin objek tertaut; biarkan kosong untuk objek tertanam. Klik <b>OK</b>.","Atur ukuran dan posisi objek pada slide.","Setelah data sumber berubah dan disimpan: klik kanan objek ▸ <b>Update Link</b>; saat membuka presentasi, perhatikan pertanyaan pembaruan tautan."],
+  ex:"Paparan Tim Adiwiyata: tabel hasil bulanan di slide dibuat tertaut ke rekap Excel sehingga setiap bulan cukup memperbarui tautan, bukan menyalin ulang. Coba di Praktik 3."},
+ sh:{c:"s",title:"Grafik baru dengan Insert Chart",
+  fitur:[["Insert ▸ Chart","Memilih jenis grafik (batang, garis, lingkaran)","Tersedia di Word, PowerPoint, dan Excel"],["Lembar data","Terbuka otomatis untuk mengisi data grafik","Data tersimpan di dalam berkas dokumen atau presentasi itu"],["Chart Design / Format","Mengubah gaya, warna, judul, dan label","Beri judul dan label agar mudah dibaca"],["Edit Data","Membuka kembali lembar data grafik","Klik kanan grafik ▸ Edit Data"],["Salin grafik dari Excel lalu tempel","Grafik dari berkas Excel ke dokumen","Pilih embed atau link pada opsi tempel"],["Google Docs/Slides: Insert ▸ Chart ▸ From Sheets","Grafik dari Google Sheets dengan opsi Link to spreadsheet","Tombol Update memperbarui grafik tertaut"]],
+  steps:["Di Word atau PowerPoint, letakkan kursor pada tempat grafik akan muncul.","Buka <b>Insert ▸ Chart</b>, lalu pilih jenis grafik, misalnya batang.","Isi data pada lembar data yang terbuka otomatis (jenis sampah dan beratnya), lalu tutup lembar data.","Ubah judul grafik dan beri label seperlunya.","Untuk mengubah data kelak, klik kanan grafik ▸ <b>Edit Data</b>.","Bila grafik sudah ada di Excel, salin dan tempel dengan opsi <b>embed</b> atau <b>link</b> sesuai kebutuhan.","Simpan; periksa apakah angka pada grafik sama dengan sumbernya."],
+  ex:"Grafik batang perbandingan sampah plastik, kertas, logam, dan kaca dibuat di laporan dengan Insert Chart; datanya tersimpan di laporan itu. Bila data sering berubah, pertimbangkan grafik tertaut dari Excel."}
+};
+function paintResep(k){
+  var r=RESEP[k];
+  var h='<div class="card '+({d:"doc",s:"sheet",p:"slide"}[r.c])+'" style="margin:8px 0 0"><h3 style="margin-top:0">'+r.title+'</h3><div class="tablebox"><table class="t"><tr><th>Opsi atau menu</th><th>Hasil atau fungsi</th><th>Catatan</th></tr>';
+  r.fitur.forEach(function(f){h+='<tr><td><b>'+f[0]+'</b></td><td>'+f[1]+'</td><td>'+f[2]+'</td></tr>'});
+  h+='</table></div><h3>Langkah kerja</h3><ol>';r.steps.forEach(function(s){h+='<li>'+s+'</li>'});
+  h+='</ol><div class="callout green"><b class="h">Contoh pada proyek Adiwiyata</b><p>'+r.ex+'</p></div></div>';
+  $("#resepBox").innerHTML=h;
+}
+(function(){
+  var seg=$("#resepSeg");
+  [["dok","Excel ke Word","d","i-doc"],["sl","Excel ke PowerPoint","p","i-slide"],["sh","Grafik (Insert Chart)","s","i-sheet"]].forEach(function(x){
+    var b=mk('<button type="button" class="'+x[2]+'" aria-pressed="'+(x[0]==="dok")+'"><svg class="ic" aria-hidden="true"><use href="#'+x[3]+'"/></svg>'+x[1]+'</button>');
+    b.addEventListener("click",function(){$$("#resepSeg button").forEach(function(y){y.setAttribute("aria-pressed",y===b?"true":"false")});paintResep(x[0])});
+    seg.appendChild(b)});
+  paintResep("dok");
+})();
+
+/* ===== ciri embedding dan linking ===== */
+var TD=[["Dokumen menyimpan salinan data","Embedding","Data objek ikut tersimpan di dalam berkas dokumen."],["Dokumen menyimpan alamat berkas sumber","Linking","Yang disimpan hanya rujukan (alamat) ke berkas sumber, mirip pointer."],["Ukuran dokumen cenderung membesar","Embedding","Karena salinan data (bahkan berkas lengkap) ikut tersimpan."],["Data ikut berubah bila berkas sumber diedit","Linking","Objek menampilkan data dari sumber, setelah tautan diperbarui."],["Dokumen tetap utuh walau berkas sumber dihapus","Embedding","Salinan berdiri sendiri, tidak bergantung pada berkas sumber."],["Dapat putus bila sumber dipindah atau diganti nama","Linking","Alamat yang tersimpan tidak lagi menunjuk ke berkas."],["Mengedit objek dari dokumen tidak mengubah berkas sumber","Embedding","Yang diedit hanyalah salinan di dalam dokumen."],["Beberapa dokumen dapat diperbarui dari satu sumber","Linking","Satu berkas sumber dapat dirujuk banyak dokumen."]];
+(function(){
+  var box=$("#tdBox");
+  TD.forEach(function(t,i){var b=mk('<button type="button" class="btn ghost small">'+esc(t[0])+'</button>');
+    b.addEventListener("click",function(){var n=$("#tdInfo");n.classList.add("show");n.innerHTML='<b>'+esc(t[0])+'</b> → <b>'+t[1]+'</b>. '+esc(t[2])});box.appendChild(b)});
+})();
+
+/* ===== tabel pintasan ===== */
+var SC=[["Ctrl + C","Salin","Semua aplikasi"],["Ctrl + X","Potong","Semua aplikasi"],["Ctrl + V","Tempel","Semua aplikasi"],["Ctrl + Alt + V","Tempel Khusus (Paste Special)","Word, Excel, PowerPoint (Windows)"],["Ctrl + Shift + V","Tempel tanpa format","Google Docs dan banyak aplikasi web"],["Ctrl + Z","Urungkan","Semua aplikasi"],["Ctrl + Y","Ulangi","Semua aplikasi"],["F9","Memperbarui tautan atau bidang yang dipilih","Word (Windows)"],["Ctrl + Shift + F9","Memutus tautan bidang yang dipilih","Word (Windows)"],["Ctrl + S","Simpan (lakukan sebelum memperbarui tautan)","Semua aplikasi"]];
+(function(){var t=$("#scTable");SC.forEach(function(r){var tr=document.createElement("tr");tr.innerHTML='<td>'+r[0].split(" ").map(function(x){return x==="+"||x==="/"?x:'<kbd>'+x+'</kbd>'}).join(" ")+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td>';t.appendChild(tr)})})();
+
+/* ===== kartu istilah ===== */
+var CARDS=[["Integrasi aplikasi","Penggunaan data atau objek dari satu aplikasi di aplikasi lain tanpa membuatnya dari awal.","Contoh: tabel Excel di laporan Word."],["Clipboard","Memori sementara yang dikelola sistem operasi untuk menampung isi yang disalin atau dipotong.","Hanya menyimpan isi terakhir."],["Salin (Copy)","Membuat salinan isi ke clipboard; isi di sumber tetap ada.","Ctrl + C"],["Potong (Cut)","Memindahkan isi ke clipboard; di sumber isi hilang.","Ctrl + X"],["Tempel (Paste)","Menaruh isi clipboard di tujuan.","Ctrl + V"],["Tempel Khusus","Paste Special: memilih bentuk hasil tempel dan memilih tempel biasa atau tempel tautan.","Ctrl + Alt + V di Word."],["Objek","Potongan isi dari suatu aplikasi yang dapat dipakai di aplikasi lain.","Contoh: tabel, grafik, lembar kerja."],["OLE","Object Linking and Embedding: teknologi yang memungkinkan objek dari satu aplikasi dipakai di aplikasi lain.","Dua cara: embedding dan linking."],["Embedding (tertanam)","Objek disematkan di dalam dokumen sebagai salinan yang berdiri sendiri.","Tidak mengikuti perubahan sumber."],["Linking (tertaut)","Dokumen hanya menyimpan alamat berkas sumber; tampilan dapat diperbarui.","Berkas sumber harus tetap ada."],["Berkas sumber","Berkas asal objek yang disisipkan.","Contoh: rekap_sampah.xlsx."],["Berkas tujuan","Dokumen atau presentasi tempat objek ditampilkan.","Contoh: Laporan.docx."],["Perbarui tautan","Mengambil data terbaru dari berkas sumber ke objek tertaut.","Update Link, Update Now, F9."],["Ubah sumber","Change Source: mengarahkan tautan ke lokasi atau berkas baru.","Dipakai bila sumber dipindah."],["Putuskan tautan","Break Link: memutus hubungan; isi tetap tampil tetapi menjadi statis atau tertanam.","Berguna sebelum mengirim dokumen."],["Tautan putus","Tautan yang tidak dapat diperbarui karena berkas sumber tidak ditemukan.","Sebab: dipindah, diganti nama, dihapus."],["Insert Chart","Fitur untuk membuat grafik langsung di dokumen atau slide dengan lembar data bawaan.","Data tersimpan di dokumen itu."],["Pointer (rujukan)","Konsep pemrograman: variabel yang menyimpan alamat data, bukan datanya sendiri.","Mirip objek tertaut."]];
+var fcOrder=CARDS.map(function(c,i){return i}),fcI=0,fcSeen={};
+function paintCard(){
+  var c=CARDS[fcOrder[fcI]];
+  $("#fcard").classList.remove("flip");
+  $("#fcNo").textContent="Kartu "+(fcI+1)+" dari "+CARDS.length;
+  $("#fcTerm").textContent=c[0];$("#fcDef").textContent=c[1];$("#fcEx").textContent=c[2];
+  fcSeen[fcOrder[fcI]]=1;if(Object.keys(fcSeen).length>=CARDS.length)mark("kartu","Semua kartu istilah sudah dibuka ✓");
+}
+$("#fcard").addEventListener("click",function(){this.classList.toggle("flip")});
+$("#fcNext").addEventListener("click",function(){fcI=(fcI+1)%CARDS.length;paintCard()});
+$("#fcPrev").addEventListener("click",function(){fcI=(fcI-1+CARDS.length)%CARDS.length;paintCard()});
+$("#fcShuf").addEventListener("click",function(){fcOrder=shuffle(fcOrder);fcI=0;paintCard();toast("Kartu diacak")});
+paintCard();
+
+/* ===== util praktik ===== */
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function chalRender(ul,items){ul.innerHTML=items.map(function(i){return '<li'+(i.b?' class="bonus"':'')+'><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tx">'+i.t+'</span></li>'}).join("")}
+function chalSet(ul,flags){var seen=ul._seen||(ul._seen=[]);$$("li",ul).forEach(function(li,k){var f=!!flags[k];li.classList.toggle("done",f);if(f&&!seen[k]){seen[k]=1;if(ul._ready)toast("Misi tercapai ✓")}if(!f)seen[k]=0});ul._ready=true}
+var JN=["Plastik","Kertas","Logam","Kaca"],J0=[56,85,22,18];
+function sumA(a){return a.reduce(function(x,y){return x+y},0)}
+function sameA(a,b){return a.length===b.length&&a.every(function(v,i){return v===b[i]})}
+function tblH(vals){var h='<table><tr><th>Jenis</th><th>kg</th></tr>';JN.forEach(function(n,i){h+='<tr><td>'+n+'</td><td class="n">'+vals[i]+'</td></tr>'});return h+'<tr class="tot"><td>Jumlah</td><td class="n">'+sumA(vals)+'</td></tr></table>'}
+function barsH(vals){var mx=Math.max.apply(null,vals.concat([1]));return '<div class="bars" aria-hidden="true">'+vals.map(function(v,i){return '<i style="height:'+Math.max(6,Math.round(v/mx*100))+'%" data-l="'+JN[i].slice(0,3)+'"></i>'}).join("")+'</div>'}
+function objBody(vals){return tblH(vals)+barsH(vals)}
+function srcEd(tbl,get,cb){
+  var vals=get();
+  tbl.innerHTML='<tr><th>Jenis</th><th>Berat (kg)</th></tr>'+JN.map(function(n,i){return '<tr><td>'+n+'</td><td><input type="number" min="0" max="999" step="1" value="'+vals[i]+'" data-i="'+i+'" aria-label="'+n+' (kg)"></td></tr>'}).join("")+'<tr class="tot"><td>Jumlah</td><td class="n" data-t>'+sumA(vals)+'</td></tr>';
+  $$("input",tbl).forEach(function(ip){ip.addEventListener("input",function(){var v=parseInt(ip.value,10);if(isNaN(v)||v<0)v=0;if(v>999)v=999;var a=get();a[+ip.dataset.i]=v;$("[data-t]",tbl).textContent=sumA(a);cb(+ip.dataset.i)})})}
+function setMsg(el,t,ok){el.className="msg show"+(ok?" okk":"");el.innerHTML=t}
+
+/* ===== Praktik 1: salin, potong, tempel ===== */
+var cp,cpUl=$("#l1Chal");
+chalRender(cpUl,[{t:"Salin satu baris lalu tempel: baris tetap ada di Excel dan muncul di Word."},{t:"Potong satu baris lalu tempel: baris hilang dari Excel dan pindah ke Word."},{t:"Tempel isi yang sama dua kali tanpa menyalin ulang."},{t:"Salin satu baris, lalu salin baris lain, lalu tempel: hanya isi terakhir yang tertempel.",b:1}]);
+function cpInit(){cp={src:JN.map(function(n,i){return {id:i,n:n,v:J0[i]}}),sel:{},clip:null,dst:[],fl:[false,false,false,false]};cpPaint();setMsg($("#cpMsg"),"",0);$("#cpMsg").className="msg"}
+function cpPaint(){
+  var t=$("#cpSrc");t.innerHTML='<tr><th>Jenis</th><th>kg</th></tr>';
+  if(!cp.src.length)t.innerHTML+='<tr><td colspan="2"><i>(kosong, tekan Reset)</i></td></tr>';
+  cp.src.forEach(function(r){var tr=document.createElement("tr");tr.className="rowb"+(cp.sel[r.id]?" pick":"");tr.tabIndex=0;tr.setAttribute("role","checkbox");tr.setAttribute("aria-checked",String(!!cp.sel[r.id]));tr.innerHTML='<td>'+r.n+'</td><td class="n">'+r.v+'</td>';
+    function tg(){cp.sel[r.id]=!cp.sel[r.id];cpPaint()}
+    tr.addEventListener("click",tg);tr.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}});t.appendChild(tr)});
+  var c=$("#cpClip");
+  if(!cp.clip)c.innerHTML="kosong";
+  else c.innerHTML='<span class="k">'+(cp.clip.kind==="copy"?"Salinan":"Potongan")+'</span>'+cp.clip.rows.map(function(r){return '<span class="ci">'+r.n+' · '+r.v+'</span>'}).join("")+'<small>ditempel '+cp.clip.n+' kali</small>';
+  var d=$("#cpDst");
+  d.innerHTML=cp.dst.length?'<div class="hd" style="font-weight:800;color:#1F3864">Hasil bank sampah</div>'+cp.dst.map(function(r){return '<div class="ln">'+r.n+' · '+r.v+' kg</div>'}).join(""):'<div class="ph">Belum ada isi. Tempel di sini.</div>';
+  chalSet(cpUl,cp.fl);
+  if(cp.fl[0]&&cp.fl[1]&&cp.fl[2])mark("lab1","Praktik 1 selesai ✓");
+}
+function cpPick(){return cp.src.filter(function(r){return cp.sel[r.id]})}
+function cpDo(kind){
+  var m=$("#cpMsg"),p=cpPick();
+  if(!p.length){setMsg(m,"Pilih dulu satu baris atau lebih pada tabel Excel (ketuk barisnya).",0);return}
+  var rep=cp.clip&&cp.clip.n===0;
+  cp.clip={rows:clone(p),kind:kind,n:0,rep:rep};
+  if(kind==="cut")cp.src=cp.src.filter(function(r){return !cp.sel[r.id]});
+  cp.sel={};
+  setMsg(m,kind==="copy"?"<b>Disalin.</b> Isi masuk ke clipboard; baris di Excel tetap ada."+(rep?" Isi clipboard sebelumnya (belum ditempel) tertimpa.":""):"<b>Dipotong.</b> Isi masuk ke clipboard dan hilang dari Excel. Tempel agar tidak terlupa."+(rep?" Isi clipboard sebelumnya tertimpa.":""),1);
+  cpPaint();
+}
+function cpPaste(){
+  var m=$("#cpMsg");
+  if(!cp.clip){setMsg(m,"Clipboard masih kosong. Salin atau potong dulu.",0);return}
+  cp.clip.rows.forEach(function(r){cp.dst.push({n:r.n,v:r.v})});cp.clip.n++;
+  if(cp.clip.kind==="copy"&&cp.clip.rows.every(function(r){return cp.src.some(function(s){return s.id===r.id})}))cp.fl[0]=true;
+  if(cp.clip.kind==="cut")cp.fl[1]=true;
+  if(cp.clip.n>=2)cp.fl[2]=true;
+  if(cp.clip.rep&&cp.clip.n===1)cp.fl[3]=true;
+  setMsg(m,"<b>Ditempel</b> ke Word ("+cp.clip.n+" kali dari isi clipboard yang sama).",1);
+  cpPaint();
+}
+$("#cpCopy").addEventListener("click",function(){cpDo("copy")});$("#cpCut").addEventListener("click",function(){cpDo("cut")});$("#cpPaste").addEventListener("click",cpPaste);$("#cpRst").addEventListener("click",function(){cpInit();toast("Latihan diulang")});
+$("#cpLab").addEventListener("keydown",function(e){if(!(e.ctrlKey||e.metaKey)||e.altKey||!e.key)return;var k=e.key.toLowerCase();if(k==="c"){e.preventDefault();cpDo("copy")}else if(k==="x"){e.preventDefault();cpDo("cut")}else if(k==="v"){e.preventDefault();cpPaste()}});
+cpInit();
+
+/* ===== Praktik 2: Excel ke Word ===== */
+var l2,l2Ul=$("#l2Chal");
+chalRender(l2Ul,[{t:"Sisipkan satu objek tertanam (Embed) dan satu objek tertaut (Link)."},{t:"Ubah angka di Excel: objek tertaut ikut berubah, objek tertanam tetap."},{t:"Edit objek tertanam dari dalam Word: data di Excel tidak berubah."},{t:"Atur pembaruan Manual, ubah data Excel (objek tertaut menjadi usang), lalu tekan Perbarui tautan.",b:1}]);
+function l2Init(){l2={src:J0.slice(),objs:[],mode:"auto",nid:0,changed:false,fl:[false,false,false,false],hasE:false,hasL:false};$("#l2Mode").value="auto";srcEd($("#l2T"),function(){return l2.src},l2Src);l2Paint()}
+function l2Src(){
+  l2.changed=true;
+  l2.objs.forEach(function(o){if(o.k==="l"&&l2.mode==="auto")o.vals=l2.src.slice()});
+  l2Paint();
+}
+function l2Stale(o){return o.k==="l"&&!sameA(o.vals,l2.src)}
+function l2Paint(){
+  var d=$("#l2Doc"),h='<div class="hd">Laporan Bank Sampah Adiwiyata</div>';
+  if(!l2.objs.length)h+='<div class="none">Belum ada objek. Gunakan tombol Tempel Khusus di bawah.</div>';
+  l2.objs.forEach(function(o){
+    var ed=o.editing;
+    h+='<div class="oleobj '+o.k+'" tabindex="0" data-id="'+o.id+'" role="button" aria-label="'+(o.k==="e"?"Objek tertanam":"Objek tertaut")+'. Tekan Enter untuk mengedit"><span class="tg">'+(o.k==="e"?"TERTANAM (embedding)":"TERTAUT ke rekap_sampah.xlsx")+'</span>'+(l2Stale(o)?'<span class="tg stale">usang</span>':"")+(ed?"":'<button class="eb" type="button" data-eb="'+o.id+'">Edit objek</button>');
+    if(ed){h+='<table><tr><th>Jenis</th><th>kg</th></tr>'+JN.map(function(n,i){return '<tr><td>'+n+'</td><td><input type="number" min="0" max="999" value="'+o.vals[i]+'" data-ei="'+i+'" aria-label="'+n+' (salinan)"></td></tr>'}).join("")+'</table><div style="margin-top:4px"><button class="eb" style="position:static" type="button" data-done="'+o.id+'">Selesai</button> <small>Mengedit salinan di dalam Word.</small></div>'}
+    else h+=objBody(o.vals);
+    h+='</div>'});
+  d.innerHTML=h;
+  var ne=l2.objs.filter(function(o){return o.k==="e"}).length,nl=l2.objs.length-ne;
+  var st=$("#l2Stat");st.textContent=l2.objs.length?ne+" tertanam · "+nl+" tertaut":"";
+  var kb=12+ne*22+nl*1;
+  $("#l2Size").innerHTML='<div class="sr"><span>Laporan.docx</span><div class="tr"><i style="width:'+Math.round(kb/100*100)+'%"></i></div><b>≈ '+kb+' KB</b></div><small>Ukuran ilustrasi: objek tertanam menyimpan salinan data (lebih besar); objek tertaut hanya menyimpan alamat (kecil).</small>';
+  var E=l2.objs.filter(function(o){return o.k==="e"}),Ln=l2.objs.filter(function(o){return o.k==="l"});
+  l2.hasE=l2.hasE||!!E.length;l2.hasL=l2.hasL||!!Ln.length;
+  l2.fl[0]=E.length>0&&Ln.length>0;
+  if(l2.changed&&E.length&&Ln.length&&Ln.every(function(o){return sameA(o.vals,l2.src)})&&E.some(function(o){return !sameA(o.vals,l2.src)}))l2.fl[1]=true;
+  chalSet(l2Ul,l2.fl);
+  if(l2.fl[0]&&l2.fl[1]&&l2.fl[2])mark("lab2","Praktik 2 selesai ✓");
+}
+function l2Add(k){if(l2.objs.length>=4){toast("Dokumen sudah memuat 4 objek. Tekan Reset untuk mengulang.");return}l2.objs.push({id:l2.nid++,k:k,vals:l2.src.slice()});l2Paint();toast(k==="e"?"Objek tertanam disisipkan":"Objek tertaut disisipkan")}
+$("#l2Emb").addEventListener("click",function(){l2Add("e")});$("#l2Lnk").addEventListener("click",function(){l2Add("l")});
+$("#l2Mode").addEventListener("change",function(){l2.mode=this.value;if(l2.mode==="auto"){l2.objs.forEach(function(o){if(o.k==="l")o.vals=l2.src.slice()})}l2Paint();toast(l2.mode==="auto"?"Pembaruan otomatis":"Pembaruan manual: tekan Perbarui tautan")});
+$("#l2Upd").addEventListener("click",function(){
+  var Ln=l2.objs.filter(function(o){return o.k==="l"});
+  if(!Ln.length){toast("Belum ada objek tertaut");return}
+  var stale=Ln.some(l2Stale);
+  Ln.forEach(function(o){o.vals=l2.src.slice()});
+  if(stale&&l2.mode==="manual")l2.fl[3]=true;
+  l2Paint();toast(stale?"Tautan diperbarui":"Tautan sudah terbaru")});
+$("#l2Rst").addEventListener("click",function(){l2Init();toast("Latihan diulang")});
+function l2Open(id){
+  var o=l2.objs.filter(function(x){return x.id===id})[0];if(!o)return;
+  if(o.k==="e"){o.editing=true;l2Paint();var ip=$('#l2Doc input');if(ip)ip.focus()}
+  else{toast("Membuka berkas sumber rekap_sampah.xlsx …");var f=$("#l2T input");f.classList.remove("flash");void f.offsetWidth;f.classList.add("flash");f.focus()}
+}
+$("#l2Doc").addEventListener("click",function(e){
+  var t=e.target.closest("[data-done]");
+  if(t){var o=l2.objs.filter(function(x){return x.id===+t.dataset.done})[0];$$("#l2Doc input").forEach(function(ip){o.vals[+ip.dataset.ei]=Math.max(0,Math.min(999,parseInt(ip.value,10)||0))});o.editing=false;if(!sameA(o.vals,l2.src))l2.fl[2]=true;l2Paint();return}
+  var b=e.target.closest("[data-eb]");if(b){l2Open(+b.dataset.eb)}});
+$("#l2Doc").addEventListener("dblclick",function(e){var o=e.target.closest(".oleobj");if(o&&!e.target.closest("input"))l2Open(+o.dataset.id)});
+$("#l2Doc").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("oleobj"))l2Open(+e.target.dataset.id)});
+l2Init();
+
+/* ===== Praktik 3: Excel ke PowerPoint ===== */
+var l3,l3Ul=$("#l3Chal");
+chalRender(l3Ul,[{t:"Sisipkan satu objek tanpa mencentang Link (tertanam)."},{t:"Sisipkan satu objek dengan mencentang Link (tertaut)."},{t:"Ubah data Excel, buka ulang presentasi, lalu pilih Perbarui: hanya objek tertaut yang berubah."},{t:"Pilih Jangan perbarui saat dibuka ulang: slide menampilkan data lama.",b:1}]);
+function l3Init(){l3={src:J0.slice(),objs:[],changed:false,fl:[false,false,false,false]};srcEd($("#l3T"),function(){return l3.src},function(){l3.changed=true;l3Paint()});$("#l3Prompt").hidden=true;$("#l3Msg").className="msg";$("#l3Link").checked=false;$("#l3Icon").checked=false;l3Paint()}
+function l3Paint(){
+  var h='<div class="st1">Hasil Bank Sampah Adiwiyata</div><div class="objs">';
+  if(!l3.objs.length)h+='<div style="color:#777;font-style:italic">Slide masih kosong. Isi kotak Insert Object lalu tekan OK.</div>';
+  l3.objs.forEach(function(o){
+    h+='<div class="oleobj '+o.k+'"><span class="tg">'+(o.k==="e"?"TERTANAM":"TERTAUT")+'</span>'+(o.k==="l"&&!sameA(o.vals,l3.src)?'<span class="tg stale">usang</span>':"")+(o.icon?'<div class="icobox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>rekap_sampah.xlsx</span></div><small>(ikon; klik dua kali untuk membuka)</small>':objBody(o.vals))+'</div>'});
+  $("#l3Slide").innerHTML=h+'</div>';
+  var E=l3.objs.some(function(o){return o.k==="e"}),Ln=l3.objs.some(function(o){return o.k==="l"});
+  l3.fl[0]=l3.fl[0]||E;l3.fl[1]=l3.fl[1]||Ln;
+  chalSet(l3Ul,l3.fl);
+  if(l3.fl[0]&&l3.fl[1]&&l3.fl[2])mark("lab3","Praktik 3 selesai ✓");
+}
+$("#l3Ok").addEventListener("click",function(){
+  if(l3.objs.length>=2){toast("Slide sudah memuat dua objek. Tekan Reset untuk mengulang.");return}
+  var lk=$("#l3Link").checked,ic=$("#l3Icon").checked;
+  l3.objs.push({k:lk?"l":"e",icon:ic,vals:l3.src.slice()});l3Paint();setMsg($("#l3Msg"),lk?"<b>Objek tertaut</b> disisipkan: presentasi menyimpan alamat berkas sumber.":"<b>Objek tertanam</b> disisipkan: salinan berkas ikut disematkan ke presentasi.",1)});
+$("#l3Reopen").addEventListener("click",function(){
+  var Ln=l3.objs.filter(function(o){return o.k==="l"});
+  if(!Ln.length){setMsg($("#l3Msg"),"Presentasi dibuka ulang. Tidak ada tautan, jadi tidak ada pertanyaan pembaruan. Isi tetap seperti saat disisipkan.",0);return}
+  if(Ln.every(function(o){return sameA(o.vals,l3.src)})){setMsg($("#l3Msg"),"Presentasi dibuka ulang. Data sumber belum berubah, jadi tampilan sudah terbaru.",1);return}
+  $("#l3Prompt").hidden=false;setMsg($("#l3Msg"),"Presentasi dibuka ulang. Pilih Perbarui atau Jangan perbarui pada peringatan di atas.",0);
+});
+$("#l3Yes").addEventListener("click",function(){
+  l3.objs.forEach(function(o){if(o.k==="l")o.vals=l3.src.slice()});$("#l3Prompt").hidden=true;
+  var E=l3.objs.filter(function(o){return o.k==="e"});
+  if(l3.changed&&E.length&&E.some(function(o){return !sameA(o.vals,l3.src)}))l3.fl[2]=true;
+  setMsg($("#l3Msg"),"<b>Tautan diperbarui.</b> Objek tertaut kini menampilkan data terbaru"+(E.length?"; objek tertanam tetap menampilkan data lama.":"."),1);l3Paint()});
+$("#l3No").addEventListener("click",function(){$("#l3Prompt").hidden=true;l3.fl[3]=true;setMsg($("#l3Msg"),"Tautan <b>tidak diperbarui</b>. Slide masih menampilkan data lama walau berkas sumber sudah berubah.",0);l3Paint()});
+$("#l3Rst").addEventListener("click",function(){l3Init();toast("Latihan diulang")});
+l3Init();
+
+/* ===== Praktik 4: tautan putus ===== */
+var l4,l4Ul=$("#l4Chal"),L4P=["Data/rekap_sampah.xlsx","Arsip/rekap_sampah.xlsx","Data/rekap_sampah_Nov.xlsx","Arsip/rekap_sampah_Nov.xlsx"];
+chalRender(l4Ul,[{t:"Pindahkan atau ganti nama berkas sumber sampai tautan putus."},{t:"Perbaiki tautan (Ubah sumber, atau kembalikan berkas) sampai berstatus baik."},{t:"Ubah data sumber (+10 kg), lalu Update Now: angka plastik di laporan ikut naik."},{t:"Putuskan tautan (Break Link), lalu ubah data sumber: laporan tidak ikut berubah."},{t:"Simulasikan pengiriman Laporan.docx saja ke komputer lain.",b:1}]);
+function l4Path(){return l4.loc+"/"+l4.name}
+function l4OK(){return l4.linked&&l4Path()===l4.linkPath}
+function l4Init(){l4={loc:"Data",name:"rekap_sampah.xlsx",linkPath:"Data/rekap_sampah.xlsx",linked:true,src:J0.slice(),doc:J0.slice(),broke:false,fl:[false,false,false,false,false]};$("#l4Msg").className="msg";l4Paint()}
+function l4Paint(){
+  if(l4.linked&&!l4OK())l4.broke=true;
+  if(l4.broke&&l4OK())l4.fl[1]=true;
+  if(l4.broke)l4.fl[0]=true;
+  var fs="";
+  ["Data","Arsip","Laporan"].forEach(function(f){
+    fs+='<div class="fo"><b>'+f+'/</b>';
+    if(f==="Laporan")fs+='<div class="fi2">Laporan.docx</div>';
+    else if(l4.loc===f)fs+='<div class="fi2 hl">'+l4.name+'</div>';
+    else fs+='<div class="fi2" style="color:var(--muted)">(kosong)</div>';
+    fs+='</div>'});
+  $("#l4Fs").innerHTML=fs;
+  var st=$("#l4Stat"),d=$("#l4Doc"),ok=l4OK();
+  if(!l4.linked){st.className="st warn";st.textContent="Statis (tautan diputus)"}
+  else if(ok){st.className="st";st.textContent="Tautan baik"}
+  else{st.className="st bad";st.textContent="Tautan putus"}
+  var cls=!l4.linked?"x":"l",tag=!l4.linked?"TIDAK TERTAUT (isi statis)":"TERTAUT ke "+l4.linkPath;
+  d.innerHTML='<div class="hd">Laporan Bank Sampah Adiwiyata</div><div class="oleobj '+cls+'" style="cursor:default"><span class="tg">'+tag+'</span>'+(l4.linked&&!ok?'<span class="tg stale">putus</span>':"")+objBody(l4.doc)+(l4.linked&&!ok?'<div class="err">Galat: berkas sumber tidak ditemukan pada alamat tautan.</div>':"")+'</div>';
+  $("#l4Links").innerHTML=(l4.linked?'Alamat tautan: '+esc(l4.linkPath)+'<br>Berkas sebenarnya: '+esc(l4Path())+'<br>Status: '+(ok?'baik':'putus (alamat tidak cocok)'):'Tidak ada tautan. Objek berisi isi statis.');
+  var sel=$("#l4Src");if(!sel.options.length)sel.innerHTML=L4P.map(function(p){return '<option>'+p+'</option>'}).join("");
+  chalSet(l4Ul,l4.fl);
+  if(l4.fl[0]&&l4.fl[1]&&l4.fl[2]&&l4.fl[3])mark("lab4","Praktik 4 selesai ✓");
+}
+$("#l4Move").addEventListener("click",function(){l4.loc=l4.loc==="Data"?"Arsip":"Data";setMsg($("#l4Msg"),"Berkas sumber kini berada di <b>"+l4Path()+"</b>.",0);l4Paint()});
+$("#l4Ren").addEventListener("click",function(){l4.name=l4.name==="rekap_sampah.xlsx"?"rekap_sampah_Nov.xlsx":"rekap_sampah.xlsx";setMsg($("#l4Msg"),"Nama berkas sumber kini <b>"+l4.name+"</b>.",0);l4Paint()});
+$("#l4Edit").addEventListener("click",function(){l4.src[0]=Math.min(999,l4.src[0]+10);if(!l4.linked)l4.fl[3]=true;setMsg($("#l4Msg"),"Data di berkas sumber berubah: plastik kini <b>"+l4.src[0]+" kg</b>. Isi laporan"+(l4.linked?" belum otomatis berubah; tekan Update Now.":" tidak ikut berubah karena tautan sudah diputus."),!l4.linked);l4Paint()});
+$("#l4Upd").addEventListener("click",function(){
+  if(!l4.linked){setMsg($("#l4Msg"),"Tidak ada tautan untuk diperbarui.",0);return}
+  if(!l4OK()){setMsg($("#l4Msg"),"<b>Gagal memperbarui.</b> Berkas sumber tidak ada di <b>"+esc(l4.linkPath)+"</b>. Kembalikan berkas atau gunakan Change Source.",0);return}
+  var chg=!sameA(l4.doc,l4.src);l4.doc=l4.src.slice();if(chg&&l4.src[0]!==J0[0])l4.fl[2]=true;
+  setMsg($("#l4Msg"),chg?"<b>Berhasil diperbarui.</b> Tabel laporan menampilkan data terbaru.":"Tautan sudah terbaru.",1);l4Paint()});
+$("#l4Chg").addEventListener("click",function(){
+  if(!l4.linked){setMsg($("#l4Msg"),"Tidak ada tautan.",0);return}
+  var p=$("#l4Src").value;
+  if(p===l4Path()){l4.linkPath=p;setMsg($("#l4Msg"),"<b>Sumber diubah</b> ke "+esc(p)+". Tautan kembali baik.",1)}
+  else setMsg($("#l4Msg"),"Berkas tidak ditemukan di <b>"+esc(p)+"</b>. Pilih lokasi tempat berkas benar-benar berada (lihat Penjelajah berkas).",0);
+  l4Paint()});
+$("#l4Brk").addEventListener("click",function(){if(!l4.linked)return;l4.linked=false;setMsg($("#l4Msg"),"<b>Tautan diputus.</b> Isi tetap tampil, tetapi menjadi statis dan tidak lagi mengikuti sumber.",1);l4Paint()});
+$("#l4Send").addEventListener("click",function(){
+  l4.fl[4]=true;
+  setMsg($("#l4Msg"),l4.linked?"<b>Di komputer lain:</b> folder <code>"+esc(l4.linkPath)+"</code> tidak ada, sehingga tautan <b>putus</b> dan data tidak dapat diperbarui. Solusi: kirim berkas sumber juga, ekspor ke PDF, atau putuskan tautan sebelum mengirim.":"<b>Di komputer lain:</b> karena tautan sudah diputus, tabel tetap tampil dan dapat dibaca (isinya statis).",!l4.linked);l4Paint()});
+$("#l4Rst").addEventListener("click",function(){l4Init();toast("Latihan diulang")});
+l4Init();
+
+/* ===== Praktik 5: detektif metode ===== */
+var DT=[["Menyalin satu kalimat catatan dari dokumen ke slide; kalimat itu tidak akan berubah lagi.","c","Cukup salin-tempel biasa: tidak perlu hubungan dengan sumber."],["Tabel rekap di laporan harus selalu sama dengan berkas Excel bendahara yang diperbarui tiap minggu.","l","Data harus mengikuti sumber, jadi gunakan objek tertaut (linking)."],["Laporan akan dikirim sebagai satu berkas ke kepala sekolah. Angkanya tidak boleh berubah sendiri dan penerima tidak memiliki berkas Excel, tetapi tabel tetap ingin dapat diedit.","e","Embedding menyimpan salinan di dalam dokumen sehingga berdiri sendiri dan tetap dapat diedit dengan Excel."],["Membuat grafik langsung di Word lewat menu Insert, lalu mengisi data pada lembar data yang terbuka otomatis.","f","Itu fitur Insert Chart: grafik baru dibuat di dokumen dengan lembar data bawaan."],["Memindahkan sebuah paragraf dari bagian akhir ke bagian awal dokumen yang sama.","c","Potong dan tempel biasa sudah cukup untuk memindahkan teks."],["Slide paparan bulanan memuat tabel dari Excel. Setiap bulan Excel diperbarui dan slide harus mengikutinya tanpa menyalin ulang.","l","Tautan menjaga slide tetap mengikuti sumber setelah diperbarui."],["Arsip laporan akhir tahun harus menyimpan data tepat seperti saat laporan dibuat, tidak ikut berubah ketika Excel tahun depan diperbarui.","e","Salinan tertanam tidak terpengaruh perubahan sumber, cocok untuk arsip."],["Menempel tabel Excel ke surat edaran hanya sebagai gambar untuk dilihat, tanpa perlu disunting.","c","Tempel sebagai gambar adalah salinan statis biasa."]];
+var dtOK={};
+var DN={c:"Salin-tempel biasa",e:"Embedding",l:"Linking",f:"Fitur Insert Chart"},DI={c:"i-list",e:"i-doc",l:"i-link",f:"i-table"};
+function dtBuild(){
+  var box=$("#dtBox");box.innerHTML="";dtOK={};
+  DT.forEach(function(t,i){
+    var sc=mk('<div class="sc"><div class="tx">'+(i+1)+". "+esc(t[0])+'</div><div class="bt"></div><div class="why"></div></div>');
+    ["c","e","l","f"].forEach(function(k){
+      var b=mk('<button type="button" class="'+k+'"><svg class="ic" aria-hidden="true"><use href="#'+DI[k]+'"/></svg>'+DN[k]+"</button>");
+      b.addEventListener("click",function(){
+        if(dtOK[i])return;
+        var why=$(".why",sc);
+        if(k===t[1]){dtOK[i]=1;sc.classList.remove("no");sc.classList.add("ok");b.classList.add("right");$$(".bt button",sc).forEach(function(x){x.disabled=true});why.innerHTML="<b>Tepat.</b> "+esc(t[2])}
+        else{sc.classList.add("no");b.classList.add("wrong");b.disabled=true;why.innerHTML="<b>Belum tepat.</b> Tanyakan: apakah data harus mengikuti sumber? Apakah dokumen akan dikirim ke orang lain?"}
+        var n=Object.keys(dtOK).length;$("#dtScore").textContent="Benar: "+n+" / "+DT.length;
+        if(n===DT.length)mark("lab5","Praktik 5 selesai ✓");
+      });
+      $(".bt",sc).appendChild(b);
+    });
+    box.appendChild(sc);
+  });
+  $("#dtScore").textContent="Benar: 0 / "+DT.length;
+}
+dtBuild();$("#dtRst").addEventListener("click",dtBuild);
+
+/* ===== latihan ===== */
+var MCQ=[
+ {lv:"L1",q:"Kepanjangan <b>OLE</b> adalah …",o:["Object Linking and Embedding","Online Learning Environment","Office Link Extension","Open Linked Excel"],a:0,w:"OLE = <i>Object Linking and Embedding</i>: teknologi yang memungkinkan objek dari satu aplikasi dipakai di aplikasi lain."},
+ {lv:"L1",q:"Pintasan keyboard untuk <b>menempel</b> isi clipboard adalah …",o:["Ctrl + C","Ctrl + X","Ctrl + V","Ctrl + Z"],a:2,w:"Ctrl + C menyalin, Ctrl + X memotong, Ctrl + V menempel, Ctrl + Z mengurungkan."},
+ {lv:"L1",q:"Pada <b>embedding</b>, data objek disimpan di …",o:["Berkas sumber saja","Dalam berkas dokumen tujuan","Clipboard","Internet saja"],a:1,w:"Objek tertanam menjadi bagian dari dokumen tujuan sehingga berdiri sendiri."},
+ {lv:"L2",q:"Tabel di Word tertaut ke Excel dan pembaruan diatur manual. Setelah angka di Excel diubah dan disimpan, langkah agar Word menampilkan angka baru adalah …",o:["Mengetik ulang tabel","Menekan Update Link (atau F9)","Menutup Excel tanpa menyimpan","Menghapus tabel lalu menempel biasa"],a:1,w:"Pada pembaruan manual, objek tertaut baru berubah setelah tautan diperbarui."},
+ {lv:"L2",q:"Dokumen berisi objek <b>tertanam</b>, lalu berkas Excel sumbernya dihapus. Akibatnya …",o:["Objek hilang dari dokumen","Objek tetap tampil karena salinannya ada di dalam dokumen","Objek berubah menjadi pesan galat","Dokumen tidak dapat dibuka"],a:1,w:"Objek tertanam tidak bergantung pada berkas sumber."},
+ {lv:"L2",q:"Menu untuk memilih bentuk tempel (objek, teks, gambar) sekaligus tempel tautan di Word adalah …",o:["Tempel Khusus (<i>Paste Special</i>)","Cari dan Ganti","Pemeriksa ejaan","Tata Letak Halaman"],a:0,w:"Paste Special (Ctrl + Alt + V) menyediakan pilihan Paste dan Paste link."},
+ {lv:"L3",q:"Laporan berisi tabel tertaut akan dikirim lewat surel kepada kepala sekolah yang tidak memiliki berkas Excel sumbernya. Langkah paling aman adalah …",o:["Mengirim apa adanya","Memutuskan tautan atau mengekspor ke PDF sebelum mengirim","Menghapus berkas Excel","Mengganti nama berkas Word"],a:1,w:"Tautan menyimpan alamat yang tidak ada di komputer penerima. Putuskan tautan atau ekspor PDF agar isi tetap terbaca."},
+ {lv:"L3",q:"Mengapa objek tertaut umumnya membuat dokumen lebih kecil daripada objek tertanam?",o:["Karena datanya dikompres otomatis","Karena dokumen hanya menyimpan alamat berkas sumber, bukan salinan datanya","Karena datanya dihapus","Karena objek tertaut hanya berupa gambar"],a:1,w:"Yang disimpan hanya rujukan (alamat) ke berkas sumber."},
+ {lv:"L3",q:"Dalam pemrograman, variabel yang menyimpan <b>alamat</b> data (bukan datanya) paling mirip dengan …",o:["Objek tertanam","Objek tertaut","Salinan statis","Gambar hasil tempel"],a:1,w:"Pointer atau referensi menyimpan alamat data, seperti tautan yang menyimpan alamat berkas sumber."}];
+var MULTI=[
+ {lv:"L1",q:"Pilih <b>semua</b> ciri objek tertaut (<i>linking</i>).",o:["Dokumen menyimpan alamat berkas sumber","Dapat diperbarui bila data sumber berubah","Dapat putus bila berkas sumber dipindah","Selalu membuat dokumen jauh lebih besar","Sama sekali tidak memerlukan berkas sumber"],a:[0,1,2],w:"Objek tertaut bergantung pada berkas sumber; ukurannya justru cenderung kecil."},
+ {lv:"L2",q:"Pilih <b>semua</b> penyebab tautan putus.",o:["Berkas sumber dipindah ke folder lain","Berkas sumber diganti nama","Berkas sumber dihapus","Teks di dokumen ditebalkan","Dokumen dikirim tanpa berkas sumbernya"],a:[0,1,2,4],w:"Tautan menyimpan alamat. Bila alamat tidak lagi menunjuk ke berkas, tautan putus."},
+ {lv:"L3",q:"Pilih <b>semua</b> tindakan yang tepat sebelum mengirim laporan berisi objek tertaut kepada orang lain.",o:["Memutuskan tautan (<i>Break Link</i>)","Mengekspor laporan ke PDF","Menyertakan berkas sumber dengan struktur folder yang sama","Mengganti nama berkas sumber agar lebih pendek","Menghapus tabel dari laporan"],a:[0,1,2],w:"Tiga cara itu menjaga isi tetap terbaca di komputer penerima."}];
+var TFQ=[
+ {lv:"L1",q:"Tempel biasa (Ctrl + V) pada tabel Excel membuat tabel yang ikut berubah saat Excel diubah.",o:["Benar","Salah"],a:1,w:"Tempel biasa hanya membuat salinan statis."},
+ {lv:"L1",q:"Clipboard menyimpan isi terakhir yang disalin atau dipotong.",o:["Benar","Salah"],a:0,w:"Menyalin lagi sebelum menempel akan menimpa isi sebelumnya."},
+ {lv:"L1",q:"Potong (<i>Cut</i>) membuat salinan dan membiarkan isi tetap di tempat asal.",o:["Benar","Salah"],a:1,w:"Potong memindahkan isi; di tempat asal isi hilang. Yang membiarkan isi tetap adalah Salin."},
+ {lv:"L1",q:"Objek tertanam dapat dibuka dan diedit dengan aplikasi asalnya dari dalam dokumen.",o:["Benar","Salah"],a:0,w:"Misalnya klik dua kali tabel Excel tertanam di Word."},
+ {lv:"L2",q:"Mengedit objek tertanam akan mengubah berkas sumbernya.",o:["Benar","Salah"],a:1,w:"Yang berubah hanyalah salinan di dalam dokumen."},
+ {lv:"L2",q:"Memindahkan berkas sumber ke folder lain dapat membuat tautan putus.",o:["Benar","Salah"],a:0,w:"Alamat yang tersimpan di dokumen tidak lagi menunjuk ke berkas."},
+ {lv:"L2",q:"<i>Break Link</i> membuat isi objek hilang dari dokumen.",o:["Benar","Salah"],a:1,w:"Isi tetap tampil, tetapi menjadi statis dan tidak lagi mengikuti sumber."}];
+var MATCH=[["Tabel ditempel sebagai gambar hanya untuk dilihat","s"],["Dokumen menyimpan alamat berkas sumber","l"],["Salinan objek Excel disematkan dan dapat diedit di dalam Word","e"],["Dapat putus bila berkas sumber diganti nama","l"],["Tetap utuh walau berkas sumber dihapus","e"],["Teks dipotong dari satu paragraf lalu ditempel di paragraf lain","s"]];
+var SHORT=[["Pintasan untuk memotong adalah Ctrl + …",["x"],"Ctrl + X."],["Penampung sementara isi yang disalin atau dipotong disebut …",["clipboard"],"Clipboard."],["Cara OLE yang menyimpan salinan objek di dalam dokumen disebut …",["embedding","embed","tertanam"],"Embedding (tertanam)."],["Cara OLE yang menyimpan alamat berkas sumber disebut …",["linking","link","tertaut","tautan"],"Linking (tertaut)."],["Pada kotak Edit Links, tombol untuk memutus hubungan dengan sumber bernama … Link.",["break","putuskan"],"Break Link."]];
+var ORDER=[
+ {q:"Urutkan langkah menyisipkan tabel Excel sebagai objek tertaut ke Word.",s:["Simpan berkas Excel","Blok dan salin tabel di Excel","Letakkan kursor di Word, lalu buka Tempel Khusus","Pilih Paste link dan Microsoft Excel Worksheet Object, lalu OK","Ubah data di Excel, simpan, lalu perbarui tautan di Word"]},
+ {q:"Urutkan langkah memperbaiki tautan yang putus karena berkas sumber dipindah.",s:["Buka File ▸ Info ▸ Edit Links to Files","Pilih tautan yang putus pada daftar","Klik Change Source","Cari dan pilih berkas di lokasi barunya, lalu Open","Klik Update Now dan periksa tabelnya"]}];
+var URAIAN=[
+ {lv:"L2",q:"Jelaskan perbedaan <i>embedding</i> dan <i>linking</i>, lengkap dengan satu contoh penggunaan masing-masing.",key:"Embedding: objek disimpan di dalam dokumen sebagai salinan yang berdiri sendiri; tidak ikut berubah bila sumber diubah; dokumen lebih besar. Contoh: laporan akhir tahun yang dikirim sebagai arsip. Linking: dokumen hanya menyimpan alamat berkas sumber; tampilan dapat diperbarui bila data sumber berubah; dokumen lebih kecil tetapi bergantung pada berkas sumber. Contoh: tabel rekap bulanan di slide yang selalu mengikuti berkas Excel.",rub:["Embedding: salinan di dalam dokumen, tidak mengikuti sumber","Linking: menyimpan alamat sumber, dapat diperbarui","Perbedaan ukuran atau ketergantungan pada berkas sumber","Satu contoh penggunaan yang sesuai untuk masing-masing"]},
+ {lv:"L3",q:"Tim Adiwiyata memakai tabel rekap bank sampah di laporan untuk kepala sekolah dan di slide rapat bulanan. Pilih metode integrasi untuk masing-masing, jelaskan alasannya, serta sebutkan satu risiko dan cara mengatasinya.",key:"Slide rapat bulanan: linking, karena data berubah tiap bulan dan slide harus mengikuti berkas Excel tanpa menyalin ulang. Laporan untuk kepala sekolah: embedding atau linking lalu putuskan tautan/ekspor PDF sebelum dikirim, karena penerima tidak memiliki berkas sumber dan angka tidak boleh berubah sendiri. Risiko linking: tautan putus bila berkas dipindah atau diganti nama; atasi dengan menyimpan berkas dalam satu folder proyek, tidak mengganti nama, dan memakai Change Source bila perlu.",rub:["Memilih metode untuk slide beserta alasan (data berubah, linking)","Memilih metode untuk laporan beserta alasan (dikirim, berdiri sendiri)","Menyebut risiko tautan putus","Menyebut cara mengatasi (satu folder, Change Source, Break Link, PDF)"]},
+ {lv:"L3",q:"Saat membuka laporan, muncul pesan bahwa berkas sumber tautan tidak ditemukan. Susun langkah penelusuran dan perbaikan, serta satu kebiasaan untuk mencegahnya.",key:"Periksa apakah berkas sumber masih ada, apakah dipindah atau diganti nama. Buka File ▸ Info ▸ Edit Links to Files, pilih tautan yang putus, klik Change Source, pilih berkas di lokasi baru, lalu Update Now. Bila tidak lagi diperlukan, gunakan Break Link. Pencegahan: simpan berkas sumber dan dokumen dalam satu folder proyek dan jangan mengganti nama atau memindahkannya.",rub:["Memeriksa keberadaan, lokasi, dan nama berkas sumber","Memakai Edit Links to Files dan Change Source lalu Update Now","Menyebut Break Link sebagai alternatif","Menyebut kebiasaan pencegahan (satu folder, nama tetap, cadangan)"]},
+ {lv:"L3",q:"Jelaskan hubungan antara objek tertaut dan konsep <i>pointer</i> (rujukan) pada pemrograman.",key:"Objek tertaut tidak menyimpan datanya, melainkan alamat berkas sumber, seperti pointer yang menyimpan alamat data. Mengubah data asli terlihat lewat semua rujukannya (setelah diperbarui). Bila alamat tidak lagi valid, rujukan gagal, seperti tautan putus. Objek tertanam mirip menyalin nilai: perubahan salinan tidak memengaruhi data asli.",rub:["Menyebut bahwa tautan menyimpan alamat, bukan data","Menjelaskan perubahan pada data asli terlihat lewat rujukan","Menjelaskan akibat bila alamat tidak valid","Membandingkan dengan salinan nilai (embedding)"]}];
+
+function setScore(id,t){var e=$("#sc-"+id);if(e)e.textContent=t}
+/* pilihan ganda */
+function buildMCQ(){var box=$("#qb-mcq");box.innerHTML="";setScore("mcq","");
+  MCQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+/* benar-salah */
+function buildTF(){var box=$("#qb-tf");box.innerHTML="";setScore("tf","");
+  TFQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+/* periksa per bagian (pilihan ganda dan benar-salah) */
+function chkSection(id,total,msg){
+  var qs=$$("#qb-"+id+" .q");
+  if(qs.some(function(d){return d.dataset.sel===undefined&&!d.dataset.ans})){toast("Jawab semua soal pada bagian ini dulu");return}
+  var c=0;qs.forEach(function(d){if(d.dataset.ans){if(d.classList.contains("ok"))c++}else if(d.reveal())c++});
+  setScore(id,"Skor: "+c+" / "+total);mark(id,msg)}
+function chkMCQ(){chkSection("mcq",MCQ.length,"Pilihan ganda selesai ✓")}
+function chkTF(){chkSection("tf",TFQ.length,"Benar-salah selesai ✓")}
+/* kompleks */
+function buildMulti(){var box=$("#qb-multi");box.innerHTML="";setScore("multi","");
+  MULTI.forEach(function(q,i){var d=mk('<div class="q" data-i="'+i+'"><div class="qt">'+(i+1)+". "+q.q+'<span class="lv">'+q.lv+'</span></div><div class="ops"></div><div class="fb"></div></div>');
+    q.o.forEach(function(t,j){var b=mk('<button class="op" type="button" aria-pressed="false" data-j="'+j+'"><span class="l">'+LETTERS[j]+"</span><span>"+t+"</span></button>");b.addEventListener("click",function(){if(d.dataset.chk)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});$(".ops",d).appendChild(b)});box.appendChild(d)})}
+function chkMulti(){var c=0;
+  $$("#qb-multi .q").forEach(function(d){var q=MULTI[+d.dataset.i],sel=[];d.dataset.chk="1";
+    $$(".op",d).forEach(function(b,j){var on=b.getAttribute("aria-pressed")==="true";if(on)sel.push(j);b.disabled=true;if(q.a.indexOf(j)>=0)b.classList.add("right");else if(on)b.classList.add("wrong")});
+    var ok=sel.length===q.a.length&&sel.every(function(x){return q.a.indexOf(x)>=0});if(ok)c++;d.classList.add(ok?"ok":"no");
+    var fb=$(".fb",d);fb.innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> Jawaban benar: "+q.a.map(function(x){return LETTERS[x]}).join(", ")+". ")+q.w;fb.classList.add("show")});
+  setScore("multi","Skor: "+c+" / "+MULTI.length);mark("multi","Ganda kompleks selesai ✓")}
+/* menjodohkan */
+function buildMatch(){var box=$("#qb-match");box.innerHTML="";setScore("match","");
+  MATCH.forEach(function(m,i){var r=mk('<div class="mrow"><span>'+(i+1)+". "+m[0]+'</span><select class="msel" data-i="'+i+'" aria-label="Pasangan butir '+(i+1)+'"><option value="">— pilih —</option><option value="s">Salinan statis</option><option value="e">Embedding</option><option value="l">Linking</option></select></div>');box.appendChild(r)})}
+function chkMatch(){var sels=$$("#qb-match select"),c=0;
+  if(sels.some(function(s){return !s.value})){toast("Lengkapi semua pasangan dulu");return}
+  sels.forEach(function(s){var ok=s.value===MATCH[+s.dataset.i][1];s.classList.remove("okf","nof");s.classList.add(ok?"okf":"nof");if(ok)c++});
+  setScore("match","Skor: "+c+" / "+MATCH.length);mark("match","Menjodohkan selesai ✓")}
+/* isian */
+function norm(s){return String(s).toLowerCase().replace(/[\s.…]+/g,"").replace(/^\./,"")}
+function buildShort(){var box=$("#qb-short");box.innerHTML="";setScore("short","");
+  SHORT.forEach(function(q,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+esc(q[0])+'</div><input class="in-t" type="text" data-i="'+i+'" autocomplete="off" aria-label="Jawaban nomor '+(i+1)+'" style="max-width:340px;width:100%"><div class="fb"></div></div>');box.appendChild(d)});
+  $$("#qb-short input").forEach(function(ip){ip.addEventListener("keydown",function(e){if(e.key==="Enter")chkShort()})})}
+function chkShort(){var c=0;
+  $$("#qb-short .q").forEach(function(d){var ip=$("input",d),q=SHORT[+ip.dataset.i],v=norm(ip.value);var ok=q[1].some(function(a){return norm(a)===v})&&v!=="";if(ok)c++;d.classList.remove("ok","no");d.classList.add(ok?"ok":"no");var fb=$(".fb",d);fb.innerHTML=ok?"<b>Tepat.</b>":"<b>Belum tepat.</b> Jawaban: "+esc(q[2]);fb.classList.add("show")});
+  setScore("short","Skor: "+c+" / "+SHORT.length);mark("short","Isian singkat selesai ✓")}
+/* mengurutkan */
+var ordState=[];
+function buildOrder(){var box=$("#qb-order");box.innerHTML="";setScore("order","");ordState=[];
+  ORDER.forEach(function(o,si){var idx=o.s.map(function(x,i){return i}),sh2=shuffle(idx),tries=0;while(sh2.every(function(v,i){return v===i})&&tries++<10)sh2=shuffle(idx);ordState[si]=sh2;
+    var d=mk('<div class="q" data-s="'+si+'"><div class="qt">'+(si+1)+". "+esc(o.q)+'</div><div class="list"></div></div>');box.appendChild(d);paintOrder(si)})}
+function paintOrder(si){var d=$('#qb-order .q[data-s="'+si+'"] .list'),o=ORDER[si];d.innerHTML="";
+  ordState[si].forEach(function(v,pos){var r=mk('<div class="ar"><span class="no">'+(pos+1)+'</span><span class="nm">'+esc(o.s[v])+'</span><button type="button" aria-label="Naik">▲</button><button type="button" aria-label="Turun">▼</button></div>');
+    var bs=$$("button",r);bs[0].addEventListener("click",function(){mv(si,pos,-1)});bs[1].addEventListener("click",function(){mv(si,pos,1)});d.appendChild(r)})}
+function mv(si,pos,dir){var a=ordState[si],n=pos+dir;if(n<0||n>=a.length)return;var t=a[pos];a[pos]=a[n];a[n]=t;paintOrder(si)}
+function chkOrder(){var c=0,tot=0;
+  ORDER.forEach(function(o,si){var rows=$$('#qb-order .q[data-s="'+si+'"] .ar');ordState[si].forEach(function(v,pos){tot++;var ok=v===pos;if(ok)c++;rows[pos].classList.remove("ok","bad");rows[pos].classList.add(ok?"ok":"bad")})});
+  setScore("order","Skor: "+c+" / "+tot+" langkah di tempat yang benar");mark("order","Mengurutkan selesai ✓")}
+/* uraian */
+var urState={};
+function buildUraian(){var box=$("#qb-uraian");box.innerHTML="";
+  URAIAN.forEach(function(u,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+esc(u.q)+'<span class="lv">'+u.lv+'</span></div><textarea class="in-t" rows="4" placeholder="Tulis jawabanmu di sini…" aria-label="Jawaban uraian '+(i+1)+'"></textarea><div class="btnrow"><button class="btn small" type="button">Lihat kunci dan rubrik</button></div><div class="rv2" hidden><div class="callout green"><b class="h">Kunci (contoh jawaban)</b><p>'+esc(u.key)+'</p></div><b>Rubrik penilaian diri</b> <small>(ketuk butir yang sudah kamu penuhi)</small><ul class="chal rub"></ul><b class="uscore"></b></div></div>');
+    var ta=$("textarea",d),btn=$("button",d),rv=$(".rv2",d),ul=$(".rub",d);chalRender(ul,u.rub.map(function(t){return {t:esc(t)}}));
+    function upd(){var n=$$("li.done",ul).length;$(".uscore",d).textContent="Butir terpenuhi: "+n+" / "+u.rub.length}
+    $$("li",ul).forEach(function(li){li.tabIndex=0;li.setAttribute("role","checkbox");li.setAttribute("aria-checked","false");function tg(){li.classList.toggle("done");li.setAttribute("aria-checked",li.classList.contains("done")?"true":"false");upd()}li.addEventListener("click",tg);li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tg()}})});
+    upd();
+    btn.addEventListener("click",function(){if(ta.value.trim().length<20){toast("Tulis jawabanmu dulu (minimal beberapa kalimat)");return}rv.hidden=false;btn.disabled=true;urState[i]=1;if(Object.keys(urState).length===URAIAN.length)mark("uraian","Soal uraian selesai ✓")});
+    box.appendChild(d)})}
+/* tantangan 90 detik */
+var pool=MCQ.concat(TFQ),tt=null,tgm={};
+function buildTantang(){
+  var box=$("#qb-tantang"),best=sget("best",0);
+  box.innerHTML='<div class="row"><div>Waktu <span class="timer" id="tmr">90</span> detik</div><div>Benar: <b id="tgOk">0</b> · Terjawab: <b id="tgN">0</b> · Terbaik: <b id="tgBest">'+best+'</b></div></div><div id="tgQ"></div><div class="btnrow"><button class="btn warn" type="button" id="tgGo">Mulai tantangan</button></div><div class="msg" id="tgRes"></div>';
+  $("#tgGo").addEventListener("click",startTG);
+}
+function startTG(){
+  clearInterval(tt);tgm={t:90,ok:0,n:0,q:shuffle(pool),i:0};$("#tgRes").className="msg";$("#tgGo").disabled=true;$("#tmr").textContent="90";$("#tgOk").textContent="0";$("#tgN").textContent="0";
+  nextTG();
+  tt=setInterval(function(){tgm.t--;$("#tmr").textContent=tgm.t;if(tgm.t<=0)endTG()},1000);
+}
+function nextTG(){
+  var host=$("#tgQ");host.innerHTML="";
+  if(tgm.i>=tgm.q.length){endTG();return}
+  var q=tgm.q[tgm.i];
+  var e=mcEl(q,tgm.i,function(i2,j,ok){tgm.n++;if(ok)tgm.ok++;$("#tgOk").textContent=tgm.ok;$("#tgN").textContent=tgm.n;setTimeout(function(){if(tgm.t>0){tgm.i++;nextTG()}},850)},{noNum:true});
+  host.appendChild(e);
+}
+function endTG(){
+  clearInterval(tt);$("#tmr").textContent="0";$("#tgQ").innerHTML="";$("#tgGo").disabled=false;$("#tgGo").textContent="Main lagi";
+  var best=sget("best",0);if(tgm.ok>best){best=tgm.ok;sset("best",best)}$("#tgBest").textContent=best;
+  var r=$("#tgRes");r.className="msg show okk";r.innerHTML="<b>Waktu habis.</b> Kamu menjawab benar "+tgm.ok+" dari "+tgm.n+" soal."+(tgm.ok>=5?" Target tercapai ✓":" Target: 5 jawaban benar. Coba lagi!");
+  if(tgm.ok>=5)mark("tantang","Tantangan 90 detik tercapai ✓");
+}
+var BUILD={mcq:buildMCQ,multi:buildMulti,tf:buildTF,match:buildMatch,short:buildShort,order:buildOrder};
+var CHECK={mcq:chkMCQ,tf:chkTF,multi:chkMulti,match:chkMatch,short:chkShort,order:chkOrder};
+Object.keys(BUILD).forEach(function(k){BUILD[k]()});buildUraian();buildTantang();
+$$("[data-rst]").forEach(function(b){b.addEventListener("click",function(){BUILD[b.dataset.rst]();toast("Soal diulang")})});
+$$("[data-chk]").forEach(function(b){b.addEventListener("click",function(){CHECK[b.dataset.chk]()})});
+var SUBS=[["mcq","Pilihan ganda"],["multi","Ganda kompleks"],["tf","Benar-salah"],["match","Menjodohkan"],["short","Isian singkat"],["order","Mengurutkan"],["uraian","Uraian"],["tantang","Tantangan 90 detik"]];
+(function(){var seg=$("#subSeg");SUBS.forEach(function(s,i){var b=mk('<button type="button" aria-pressed="'+(i===0)+'">'+s[1]+"</button>");b.addEventListener("click",function(){$$("#subSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});SUBS.forEach(function(t){$("#sub-"+t[0]).hidden=(t[0]!==s[0])})});seg.appendChild(b)})})();
+
+/* ===== refleksi ===== */
+var REFQ=["Metode integrasi mana (salin-tempel, embedding, atau linking) yang paling sering akan kamu pakai, dan mengapa?", "Bagian mana yang masih membingungkan (misalnya perbedaan embedding dan linking, atau memperbaiki tautan putus)? Apa rencanamu?", "Bagaimana integrasi data dapat membantu program Adiwiyata di sekolah kita (misalnya laporan bank sampah yang selalu terbaru)?"];
+var RATE=["Saya dapat menjelaskan fungsi clipboard dan perbedaan salin, potong, dan tempel.", "Saya dapat menjelaskan konsep OLE: embedding dan linking.", "Saya dapat menyisipkan tabel Excel ke Word atau PowerPoint sebagai objek tertanam atau tertaut.", "Saya dapat memperbarui tautan ketika data sumber berubah.", "Saya dapat memperbaiki atau memutuskan tautan yang putus.", "Saya dapat memilih metode integrasi yang tepat dan mengelola berkas dengan rapi."];
+var LEVELS=["Belum","Mulai paham","Paham","Bisa mengajarkan"];
+var PLEDGE=["Saya akan menyimpan berkas sumber dan dokumen dalam satu folder proyek.", "Saya akan memberi nama berkas yang jelas dan tidak mengganti namanya setelah ditautkan.", "Saya akan memutuskan tautan atau mengekspor PDF sebelum mengirim laporan.", "Saya akan memperbarui tautan hanya untuk dokumen dari sumber tepercaya.", "Saya akan membantu temanku yang masih bingung membedakan embedding dan linking."];
+var REF=sget("ref",{who:"",kls:"",t:{},r:{},p:{}});
+(function(){
+  var rb=$("#refBox");
+  rb.innerHTML='<div class="fld"><label>Nama<input type="text" id="rfName" maxlength="60" autocomplete="off"></label><label>Kelas<input type="text" id="rfKls" maxlength="20" autocomplete="off" style="width:110px"></label></div>';
+  REFQ.forEach(function(q,i){rb.appendChild(mk('<div style="margin:8px 0"><b>'+(i+1)+". "+esc(q)+'</b><textarea class="in-t" rows="3" data-i="'+i+'" aria-label="Refleksi '+(i+1)+'"></textarea></div>'))});
+  $("#rfName").value=REF.who||"";$("#rfKls").value=REF.kls||"";
+  $$("#refBox textarea").forEach(function(t){t.value=REF.t[t.dataset.i]||"";t.addEventListener("input",function(){REF.t[t.dataset.i]=t.value;sset("ref",REF)})});
+  $("#rfName").addEventListener("input",function(){REF.who=this.value;sset("ref",REF)});$("#rfKls").addEventListener("input",function(){REF.kls=this.value;sset("ref",REF)});
+  var rt=$("#rateBox");
+  RATE.forEach(function(r,i){var h='<div class="rw"><div>'+esc(r)+'</div><div class="ch" role="radiogroup" aria-label="'+esc(r)+'">';LEVELS.forEach(function(l,j){h+='<label><input type="radio" name="rt'+i+'" value="'+j+'"'+(REF.r[i]===j?" checked":"")+">"+l+"</label>"});h+="</div></div>";var e=mk(h);$$("input",e).forEach(function(x){x.addEventListener("change",function(){REF.r[i]=+x.value;sset("ref",REF)})});rt.appendChild(e)});
+  var pb=$("#protBox"),seg=mk('<div class="seg" style="flex-direction:column;align-items:stretch"></div>');
+  PLEDGE.forEach(function(p,i){var b=mk('<button type="button" aria-pressed="'+(REF.p[i]?"true":"false")+'" style="border-radius:12px;text-align:left;justify-content:flex-start">'+esc(p)+"</button>");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");REF.p[i]=on;sset("ref",REF)});seg.appendChild(b)});pb.appendChild(seg);
+})();
+$("#refSave").addEventListener("click",function(){
+  var tn=Object.keys(REF.t).filter(function(k){return (REF.t[k]||"").trim().length>=10}).length,rn=Object.keys(REF.r).length;
+  if(tn>=2&&rn>=3){sset("ref",REF);mark("refleksi","Refleksi tersimpan ✓")}else toast("Isi minimal 2 pertanyaan refleksi dan 3 penilaian diri")
+});
+$("#refDl").addEventListener("click",function(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  var t="REFLEKSI LD4-TM2 · INTEGRASI APLIKASI PERKANTORAN DAN OLE\nInformatika Fase E · Kelas X\n\nNama : "+(REF.who||"-")+"\nKelas: "+(REF.kls||"-")+"\nKemajuan: "+n+" / "+PROG.length+"\n\n";
+  REFQ.forEach(function(q,i){t+=(i+1)+". "+q+"\n   "+((REF.t[i]||"-").replace(/\n/g,"\n   "))+"\n\n"});
+  t+="PENILAIAN DIRI\n";RATE.forEach(function(r,i){t+="- "+r+": "+(REF.r[i]!==undefined?LEVELS[REF.r[i]]:"-")+"\n"});
+  t+="\nRENCANA TINDAK LANJUT\n";var any=false;PLEDGE.forEach(function(p,i){if(REF.p[i]){t+="- "+p+"\n";any=true}});if(!any)t+="-\n";
+  t+="\nMateri disusun oleh Parida Indrawati, S.Pd., Guru Biologi dan Informatika, SMA Negeri 2 Tanjung Raja.\n";
+  try{var blob=new Blob([t],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Refleksi LD4-TM2.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast("Catatan diunduh")}catch(e){toast("Peramban tidak mendukung unduhan")}
+});
+
+/* ===== pencarian sumber ===== */
+var srcItems=$$("#p-sumber .src .it");
+function srcFilter(){var q=$("#srcQ").value.trim().toLowerCase(),n=0;srcItems.forEach(function(it){var m=!q||it.textContent.toLowerCase().indexOf(q)>=0;it.style.display=m?"":"none";if(m)n++});$("#srcN").textContent=q?n+" sumber cocok":""}
+$("#srcQ").addEventListener("input",srcFilter);
+
+/* ===== mulai ===== */
+updProg();
+(function(){var h=(location.hash||"").replace("#","");showTab(TABS.indexOf(h)>=0?h:"diagnostik",true);window.scrollTo(0,0)})();
+window.addEventListener("hashchange",function(){var h=(location.hash||"").replace("#","");if(TABS.indexOf(h)>=0)showTab(h,true)});
+
+})();
+</script>
+<script src="../assets/js/daftar-materi.js"></script>
+<script src="../assets/js/script.js"></script>
+</body>
+</html>

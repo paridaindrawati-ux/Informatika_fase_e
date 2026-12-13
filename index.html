@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Belajar Informatika - Fase E | SMA Negeri 2 Tanjung Raja</title>
+  <meta name="description" content="Situs belajar Informatika Fase E (Kelas X) SMA Negeri 2 Tanjung Raja. Disusun oleh Herman Jaya dan Parida Indrawati.">
+  <link rel="icon" href="./assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#materi">Langsung ke daftar materi</a>
+
+  <header class="hero">
+    <div class="wadah">
+      <div class="hero-atas">
+        <img src="./assets/images/logo.svg" alt="" width="56" height="56">
+        <button type="button" class="tombol-tema" data-tombol-tema>Mode gelap</button>
+      </div>
+      <p class="instansi">SMA Negeri 2 Tanjung Raja</p>
+      <h1>E-Belajar Informatika - Fase E</h1>
+      <p class="penyusun">Disusun oleh <strong>Herman Jaya</strong> &amp; <strong>Parida Indrawati</strong></p>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <section class="ringkasan" aria-labelledby="judul-ringkasan">
+      <h2 id="judul-ringkasan">Tentang mata pelajaran</h2>
+      <p>
+        Informatika Fase E (Kelas X) melatih peserta didik memecahkan masalah secara
+        sistematis melalui <strong>Berpikir Komputasional</strong> serta menggunakan teknologi
+        secara cakap, aman, dan bertanggung jawab melalui <strong>Literasi Digital</strong>.
+      </p>
+      <ul class="cara-belajar">
+        <li>Pilih materi sesuai pertemuan.</li>
+        <li>Baca, lalu coba latihan dan praktiknya.</li>
+        <li>Isi refleksi di akhir materi.</li>
+      </ul>
+    </section>
+
+    <section id="materi" aria-labelledby="judul-materi">
+      <h2 id="judul-materi">Daftar materi</h2>
+
+      <div class="alat-cari">
+        <label class="sr" for="cari">Cari materi</label>
+        <input type="search" id="cari" placeholder="Cari materi, misalnya: sistem operasi">
+        <div class="saring" id="saring" role="group" aria-label="Saring berdasarkan elemen"></div>
+      </div>
+
+      <!-- Kartu dibuat otomatis dari assets/js/daftar-materi.js -->
+      <div class="kisi-kartu" id="daftar-materi"></div>
+      <p class="kosong" id="kosong" hidden>Materi tidak ditemukan. Coba kata kunci lain.</p>
+      <noscript><p class="catatan">Aktifkan JavaScript untuk menampilkan daftar materi.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>E-Belajar Informatika - Fase E &middot; SMA Negeri 2 Tanjung Raja</p>
+      <p>Penyusun: Herman Jaya &amp; Parida Indrawati</p>
+      <p><a href="./materi/topik-1.html">Templat materi (untuk guru)</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/daftar-materi.js"></script>
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>
